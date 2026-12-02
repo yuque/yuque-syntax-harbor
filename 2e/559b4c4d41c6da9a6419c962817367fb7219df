@@ -1,0 +1,4324 @@
+.env.ymd.example
+  h_e71c5f234cc147 1-9
+.gitignore
+  h_e71c5f234cc147 1-12
+README.md
+  h_e71c5f234cc147 1-58
+agents/pi-syntax/Dockerfile
+  h_e71c5f234cc147 1-9
+agents/pi-syntax/package-lock.json
+  h_e71c5f234cc147 1-1168
+agents/pi-syntax/package.json
+  h_e71c5f234cc147 1-12
+agents/pi-syntax/prompts/directive-md.txt
+  h_e71c5f234cc147 1-2
+agents/pi-syntax/prompts/json.txt
+  h_e71c5f234cc147 1-2
+agents/pi-syntax/prompts/lake.txt
+  h_e71c5f234cc147 1-2
+agents/pi-syntax/prompts/ymd.txt
+  h_e71c5f234cc147 1-2
+agents/pi-syntax/run.mjs
+  h_e71c5f234cc147 1-320
+agents/pi-syntax/run.test.mjs
+  h_e71c5f234cc147 1-122
+agents/pi-syntax/skills/directive-md-syntax/SKILL.md
+  h_e71c5f234cc147 1-13
+agents/pi-syntax/skills/directive-md-syntax/references/colors.md
+  h_e71c5f234cc147 1-20
+agents/pi-syntax/skills/directive-md-syntax/references/directive-md-syntax-reference.md
+  h_e71c5f234cc147 1-59
+agents/pi-syntax/skills/json-syntax/SKILL.md
+  h_e71c5f234cc147 1-13
+agents/pi-syntax/skills/json-syntax/references/colors.md
+  h_e71c5f234cc147 1-20
+agents/pi-syntax/skills/json-syntax/references/json-syntax-reference.md
+  h_e71c5f234cc147 1-74
+agents/pi-syntax/skills/lake-syntax/SKILL.md
+  h_e71c5f234cc147 1-13
+agents/pi-syntax/skills/lake-syntax/references/colors.md
+  h_e71c5f234cc147 1-20
+agents/pi-syntax/skills/lake-syntax/references/lake-syntax-reference.md
+  h_e71c5f234cc147 1-50
+agents/pi-syntax/skills/ymd-syntax/SKILL.md
+  h_e71c5f234cc147 1-13
+agents/pi-syntax/skills/ymd-syntax/references/colors.md
+  h_e71c5f234cc147 1-20
+agents/pi-syntax/skills/ymd-syntax/references/ymd-syntax-reference.md
+  h_e71c5f234cc147 1-233
+configs/syntax-comparison.toml
+  h_e71c5f234cc147 1-16
+docs/assets/capability-benchmark-dark.svg
+  h_e71c5f234cc147 1-44
+docs/assets/capability-benchmark.svg
+  h_e71c5f234cc147 1-44
+docs/assets/efficiency-benchmark-dark.svg
+  h_e71c5f234cc147 1-39
+docs/assets/efficiency-benchmark.svg
+  h_e71c5f234cc147 1-39
+format-core/Dockerfile
+  h_e71c5f234cc147 1-7
+format-core/package-lock.json
+  h_e71c5f234cc147 1-1306
+format-core/package.json
+  h_e71c5f234cc147 1-15
+format-core/src/checks-selection.cjs
+  h_e71c5f234cc147 1-440
+format-core/src/checks-syntax.cjs
+  h_e71c5f234cc147 1-285
+format-core/src/codecs.cjs
+  h_e71c5f234cc147 1-231
+format-core/src/directive-md.cjs
+  h_e71c5f234cc147 1-598
+format-core/src/judge.cjs
+  h_e71c5f234cc147 1-124
+format-core/src/semantic-inode.cjs
+  h_e71c5f234cc147 1-481
+format-core/src/verifier.cjs
+  h_e71c5f234cc147 1-161
+format-core/test/codecs.test.cjs
+  h_e71c5f234cc147 1-115
+format-core/test/oracle-204.test.cjs
+  h_e71c5f234cc147 1-48
+harbor_agents/__init__.py
+  h_e71c5f234cc147 1-3
+harbor_agents/pi_syntax.py
+  h_e71c5f234cc147 1-186
+pyproject.toml
+  h_e71c5f234cc147 1-18
+scripts/generate_readme_charts.py
+  h_e71c5f234cc147 1-402
+scripts/materialize_tasks.mjs
+  h_e71c5f234cc147 1-474
+scripts/run_syntax.py
+  h_e71c5f234cc147 1-395
+scripts/run_syntax_suite.py
+  h_e71c5f234cc147 1-483
+scripts/syntax_viewer.html
+  h_e71c5f234cc147 1-741
+scripts/view_syntax.py
+  h_e71c5f234cc147 1-162
+source-tasks/ymd-51.json
+  h_e71c5f234cc147 1-2039
+tasks/directive-md/attachment-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-card-semantics/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/attachment-card-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/attachment-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/attachment-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/attachment-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/attachment-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/attachment-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/attachment-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/attachment-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/attachment-selection/response-format.json
+  h_e71c5f234cc147 1-66
+tasks/directive-md/attachment-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/attachment-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/attachment-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/attachment-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/attachment-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/attachment-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-title-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-title-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/attachment-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/attachment-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/attachment-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/attachment-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/attachment-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/audio-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-card-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/audio-card-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/audio-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/audio-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/audio-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/audio-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/audio-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/audio-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/audio-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/audio-card-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/audio-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/audio-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/audio-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/audio-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/audio-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/audio-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/audio-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/audio-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/audio-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/audio-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/audio-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/audio-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/block-attrs-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-selection/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/block-attrs-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/block-attrs-selection/solution/answer.md
+  h_e71c5f234cc147 1-18
+tasks/directive-md/block-attrs-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/block-attrs-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/block-attrs-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/block-attrs-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/block-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/block-attrs-semantics/solution/answer.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/block-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/block-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/block-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/block-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1-3
+tasks/directive-md/block-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/block-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/block-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/directive-md/block-attrs-syntax/solution/answer.md
+  h_e71c5f234cc147 1-5
+tasks/directive-md/block-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/block-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/block-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/block-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/block-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/calendar-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/calendar-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/calendar-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/calendar-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/calendar-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/calendar-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/calendar-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/calendar-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/calendar-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/calendar-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/calendar-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/calendar-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/calendar-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/calendar-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/calendar-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/calendar-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/calendar-syntax/solution/answer.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/calendar-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/calendar-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/calendar-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/calendar-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/directive-md/calendar-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/callout-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/directive-md/callout-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/callout-selection/solution/answer.md
+  h_e71c5f234cc147 1-18
+tasks/directive-md/callout-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/callout-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/callout-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/callout-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/callout-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/callout-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/callout-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/callout-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/callout-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/callout-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/callout-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/callout-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/callout-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/directive-md/callout-syntax/solution/answer.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/callout-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/callout-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/callout-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/callout-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/directive-md/callout-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/columns-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/directive-md/columns-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/columns-selection/solution/answer.md
+  h_e71c5f234cc147 1-18
+tasks/directive-md/columns-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/columns-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/columns-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/directive-md/columns-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/columns-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-semantics/instruction.md
+  h_e71c5f234cc147 1-32
+tasks/directive-md/columns-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/columns-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/columns-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/columns-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-32
+tasks/directive-md/columns-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/columns-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/columns-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/columns-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-syntax/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/columns-syntax/solution/answer.md
+  h_e71c5f234cc147 1-18
+tasks/directive-md/columns-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/columns-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/columns-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/columns-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/directive-md/columns-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/date-card-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/date-card-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/date-card-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/date-card-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/date-card-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/date-card-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/date-card-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/date-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/date-card-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/date-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/date-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/date-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/date-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/date-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/date-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/date-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/date-card-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/date-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/date-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/date-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/date-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/directive-md/date-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/details-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/details-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/details-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/details-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/details-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/details-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/details-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/details-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-semantics/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/details-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/details-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/details-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/details-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/details-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/details-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/details-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/details-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-syntax/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/directive-md/details-syntax/solution/answer.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/details-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/details-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/details-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/details-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/directive-md/details-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/external-link-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/external-link-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/external-link-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/external-link-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/external-link-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/external-link-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/external-link-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/external-link-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-semantics/instruction.md
+  h_e71c5f234cc147 1-11
+tasks/directive-md/external-link-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/external-link-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/external-link-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/external-link-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-11
+tasks/directive-md/external-link-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/external-link-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/external-link-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/external-link-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/external-link-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/external-link-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/external-link-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/external-link-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/external-link-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/directive-md/external-link-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/image-gallery-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/image-gallery-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/image-gallery-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/image-gallery-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/image-gallery-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-gallery-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/image-gallery-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/image-gallery-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/image-gallery-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/image-gallery-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/image-gallery-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-gallery-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/image-gallery-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/image-gallery-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/image-gallery-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/image-gallery-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-gallery-syntax/solution/answer.md
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-gallery-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-gallery-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/image-gallery-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-gallery-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/directive-md/image-gallery-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/image-width-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/image-width-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/image-width-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/image-width-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/image-width-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-width-selection/tests/spec.json
+  h_e71c5f234cc147 1-22
+tasks/directive-md/image-width-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/image-width-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/image-width-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/image-width-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/image-width-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-width-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/image-width-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/image-width-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/image-width-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/image-width-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/directive-md/image-width-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/image-width-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/image-width-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/image-width-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/image-width-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/image-width-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/label-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/label-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/label-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/label-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/label-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/label-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/label-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/label-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/label-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/label-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/label-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/label-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/label-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/directive-md/label-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/label-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/label-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/label-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/label-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/directive-md/label-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/math-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/math-card-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/math-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/math-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/math-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/math-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/math-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/math-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/math-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/math-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/math-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/math-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/directive-md/math-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/math-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/math-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/math-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/math-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/math-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/math-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/math-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/math-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/page-reference-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-reference-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-reference-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/page-reference-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/page-reference-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/page-reference-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-reference-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/page-reference-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/page-reference-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/page-reference-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/page-reference-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-reference-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-reference-semantics/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/page-reference-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/page-reference-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-reference-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/page-reference-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/page-reference-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-reference-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/page-reference-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/page-reference-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/page-reference-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/page-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-title-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/page-title-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/page-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/page-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/page-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/page-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/directive-md/page-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/table-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/directive-md/table-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/table-selection/solution/answer.md
+  h_e71c5f234cc147 1-14
+tasks/directive-md/table-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/table-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/table-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/directive-md/table-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/table-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/table-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/table-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/table-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/table-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/directive-md/table-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/table-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/table-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/table-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/directive-md/table-syntax/solution/answer.md
+  h_e71c5f234cc147 1-3
+tasks/directive-md/table-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/table-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/table-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/table-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/directive-md/table-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/text-attrs-gradient/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-gradient/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-gradient/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-gradient/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/text-attrs-gradient/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-gradient/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/text-attrs-gradient/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/text-attrs-gradient/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/directive-md/text-attrs-gradient/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/text-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/directive-md/text-attrs-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/text-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/text-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/text-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/directive-md/text-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/text-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/directive-md/text-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/text-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/directive-md/text-attrs-syntax/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/text-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/text-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/text-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/directive-md/text-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/text-diagram-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/directive-md/text-diagram-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/directive-md/text-diagram-selection/solution/answer.md
+  h_e71c5f234cc147 1-18
+tasks/directive-md/text-diagram-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/directive-md/text-diagram-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/text-diagram-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/directive-md/text-diagram-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/text-diagram-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/directive-md/text-diagram-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/text-diagram-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/text-diagram-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/text-diagram-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/directive-md/text-diagram-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/text-diagram-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/text-diagram-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/text-diagram-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/directive-md/text-diagram-syntax/solution/answer.md
+  h_e71c5f234cc147 1-6
+tasks/directive-md/text-diagram-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/text-diagram-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/directive-md/text-diagram-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/text-diagram-syntax/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/directive-md/text-diagram-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/directive-md/video-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/directive-md/video-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/video-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/video-semantics/solution/answer.md
+  h_e71c5f234cc147 1
+tasks/directive-md/video-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/directive-md/video-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/directive-md/video-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/directive-md/video-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/directive-md/video-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/directive-md/video-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/directive-md/video-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/directive-md/video-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/attachment-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-card-semantics/instruction.md
+  h_e71c5f234cc147 1-120
+tasks/json/attachment-card-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/attachment-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/attachment-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/attachment-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-120
+tasks/json/attachment-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/attachment-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/attachment-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/attachment-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/attachment-selection/response-format.json
+  h_e71c5f234cc147 1-66
+tasks/json/attachment-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/attachment-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/attachment-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/attachment-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/attachment-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/attachment-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-title-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-title-syntax/solution/answer.json
+  h_e71c5f234cc147 1-55
+tasks/json/attachment-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/attachment-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/attachment-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/attachment-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/attachment-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/audio-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/audio-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/audio-card-semantics/instruction.md
+  h_e71c5f234cc147 1-50
+tasks/json/audio-card-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/audio-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/audio-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/audio-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/audio-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/audio-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-50
+tasks/json/audio-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/audio-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/audio-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/audio-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/audio-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/audio-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/json/audio-card-syntax/solution/answer.json
+  h_e71c5f234cc147 1-42
+tasks/json/audio-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/audio-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/audio-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/audio-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/audio-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/audio-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/audio-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/audio-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/audio-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/audio-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/audio-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/audio-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/audio-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/audio-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/audio-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/block-attrs-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-selection/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/json/block-attrs-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/block-attrs-selection/solution/answer.json
+  h_e71c5f234cc147 1-18
+tasks/json/block-attrs-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/block-attrs-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/block-attrs-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/block-attrs-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/block-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-83
+tasks/json/block-attrs-semantics/solution/answer.json
+  h_e71c5f234cc147 1-3
+tasks/json/block-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/block-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/block-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-83
+tasks/json/block-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1-3
+tasks/json/block-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/block-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/block-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/json/block-attrs-syntax/solution/answer.json
+  h_e71c5f234cc147 1-73
+tasks/json/block-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/block-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/block-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/block-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/block-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/calendar-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/calendar-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/calendar-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/calendar-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/calendar-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/calendar-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/calendar-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/calendar-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-semantics/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/calendar-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/calendar-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/calendar-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/calendar-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/calendar-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/calendar-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/calendar-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/calendar-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/json/calendar-syntax/solution/answer.json
+  h_e71c5f234cc147 1-47
+tasks/json/calendar-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/calendar-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/calendar-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/calendar-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/json/calendar-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/callout-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/callout-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/callout-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/json/callout-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/callout-selection/solution/answer.json
+  h_e71c5f234cc147 1-18
+tasks/json/callout-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/callout-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/callout-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/callout-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/callout-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/callout-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/callout-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/callout-semantics/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/callout-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/callout-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/callout-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/callout-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/callout-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/callout-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/callout-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/callout-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/callout-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/callout-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/callout-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/callout-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/json/callout-syntax/solution/answer.json
+  h_e71c5f234cc147 1-47
+tasks/json/callout-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/callout-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/callout-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/callout-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/json/callout-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/columns-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/columns-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/columns-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/json/columns-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/columns-selection/solution/answer.json
+  h_e71c5f234cc147 1-18
+tasks/json/columns-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/columns-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/columns-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/columns-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/json/columns-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/columns-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/columns-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/columns-semantics/instruction.md
+  h_e71c5f234cc147 1-165
+tasks/json/columns-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/columns-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/columns-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/columns-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/columns-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/columns-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-165
+tasks/json/columns-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/columns-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/columns-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/columns-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/columns-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/columns-syntax/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/columns-syntax/solution/answer.json
+  h_e71c5f234cc147 1-174
+tasks/json/columns-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/columns-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/columns-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/columns-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/json/columns-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/date-card-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/date-card-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/date-card-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/date-card-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/date-card-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/date-card-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/date-card-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/date-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-semantics/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/date-card-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/date-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/date-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/date-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/date-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/date-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/date-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/date-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/json/date-card-syntax/solution/answer.json
+  h_e71c5f234cc147 1-48
+tasks/json/date-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/date-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/date-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/date-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/json/date-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/details-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/details-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/details-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/details-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/details-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/details-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/details-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/details-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/details-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/details-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/details-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/details-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/details-semantics/instruction.md
+  h_e71c5f234cc147 1-77
+tasks/json/details-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/details-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/details-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/details-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/details-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/details-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-77
+tasks/json/details-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/details-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/details-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/details-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/details-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/details-syntax/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/json/details-syntax/solution/answer.json
+  h_e71c5f234cc147 1-76
+tasks/json/details-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/details-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/details-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/details-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/json/details-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/external-link-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/external-link-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/external-link-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/external-link-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/external-link-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/external-link-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/external-link-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/external-link-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-semantics/instruction.md
+  h_e71c5f234cc147 1-89
+tasks/json/external-link-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/external-link-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/external-link-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/external-link-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-89
+tasks/json/external-link-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/external-link-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/external-link-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/external-link-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/json/external-link-syntax/solution/answer.json
+  h_e71c5f234cc147 1-41
+tasks/json/external-link-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/external-link-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/external-link-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/external-link-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/json/external-link-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/image-gallery-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/image-gallery-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/image-gallery-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/image-gallery-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/image-gallery-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/image-gallery-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/image-gallery-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/image-gallery-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-semantics/instruction.md
+  h_e71c5f234cc147 1-106
+tasks/json/image-gallery-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/image-gallery-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/image-gallery-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/image-gallery-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-106
+tasks/json/image-gallery-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/image-gallery-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/image-gallery-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/image-gallery-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/json/image-gallery-syntax/solution/answer.json
+  h_e71c5f234cc147 1-121
+tasks/json/image-gallery-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/image-gallery-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/image-gallery-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/image-gallery-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/json/image-gallery-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/image-width-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/image-width-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/image-width-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/image-width-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/image-width-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/image-width-selection/tests/spec.json
+  h_e71c5f234cc147 1-22
+tasks/json/image-width-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/image-width-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-semantics/instruction.md
+  h_e71c5f234cc147 1-60
+tasks/json/image-width-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/image-width-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/image-width-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/image-width-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-60
+tasks/json/image-width-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/image-width-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/image-width-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/image-width-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/json/image-width-syntax/solution/answer.json
+  h_e71c5f234cc147 1-52
+tasks/json/image-width-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/image-width-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/image-width-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/image-width-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/image-width-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/label-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/label-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/label-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/label-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/label-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/label-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/label-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/label-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/label-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/label-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/label-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/label-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/label-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/json/label-syntax/solution/answer.json
+  h_e71c5f234cc147 1-49
+tasks/json/label-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/label-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/label-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/label-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/json/label-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/math-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-semantics/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/math-card-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/math-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/math-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/math-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/math-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/math-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/math-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/math-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-syntax/solution/answer.json
+  h_e71c5f234cc147 1-48
+tasks/json/math-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/math-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/math-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/math-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/json/math-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/math-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/math-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/math-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/math-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/math-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/math-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/math-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/math-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/math-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/math-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/page-reference-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/page-reference-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/page-reference-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/page-reference-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/page-reference-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/page-reference-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/page-reference-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/page-reference-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/page-reference-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/page-reference-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/page-reference-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/page-reference-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/page-reference-semantics/instruction.md
+  h_e71c5f234cc147 1-135
+tasks/json/page-reference-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/page-reference-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/page-reference-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/page-reference-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/page-reference-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/page-reference-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-135
+tasks/json/page-reference-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/page-reference-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/page-reference-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/page-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/page-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/page-title-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/json/page-title-syntax/solution/answer.json
+  h_e71c5f234cc147 1-60
+tasks/json/page-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/page-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/page-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/page-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/json/page-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/table-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/table-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/table-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/json/table-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/table-selection/solution/answer.json
+  h_e71c5f234cc147 1-14
+tasks/json/table-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/table-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/table-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/table-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/json/table-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/table-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/table-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/table-semantics/instruction.md
+  h_e71c5f234cc147 1-142
+tasks/json/table-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/table-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/table-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/table-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/table-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/table-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-142
+tasks/json/table-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/table-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/table-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/table-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/table-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/table-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/json/table-syntax/solution/answer.json
+  h_e71c5f234cc147 1-132
+tasks/json/table-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/table-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/table-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/table-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/json/table-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/text-attrs-gradient/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-gradient/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-gradient/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-gradient/solution/answer.json
+  h_e71c5f234cc147 1-31
+tasks/json/text-attrs-gradient/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-gradient/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/text-attrs-gradient/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/text-attrs-gradient/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/json/text-attrs-gradient/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/text-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/text-attrs-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/text-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/text-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/text-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-56
+tasks/json/text-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/text-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/json/text-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/text-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/json/text-attrs-syntax/solution/answer.json
+  h_e71c5f234cc147 1-47
+tasks/json/text-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/text-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/text-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/text-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/json/text-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/text-diagram-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/json/text-diagram-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/json/text-diagram-selection/solution/answer.json
+  h_e71c5f234cc147 1-18
+tasks/json/text-diagram-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/json/text-diagram-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/text-diagram-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/json/text-diagram-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/text-diagram-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-semantics/instruction.md
+  h_e71c5f234cc147 1-37
+tasks/json/text-diagram-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/text-diagram-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/text-diagram-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/text-diagram-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-37
+tasks/json/text-diagram-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/text-diagram-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/text-diagram-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/text-diagram-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/json/text-diagram-syntax/solution/answer.json
+  h_e71c5f234cc147 1-38
+tasks/json/text-diagram-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/text-diagram-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/json/text-diagram-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/text-diagram-syntax/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/json/text-diagram-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/json/video-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/json/video-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/video-semantics/instruction.md
+  h_e71c5f234cc147 1-52
+tasks/json/video-semantics/solution/answer.json
+  h_e71c5f234cc147 1
+tasks/json/video-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/json/video-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/json/video-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/json/video-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/json/video-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-52
+tasks/json/video-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/json/video-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/json/video-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/attachment-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-card-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/attachment-card-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/attachment-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/attachment-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/attachment-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/attachment-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/attachment-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/attachment-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/attachment-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/attachment-selection/response-format.json
+  h_e71c5f234cc147 1-66
+tasks/lake/attachment-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/attachment-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/attachment-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/attachment-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/attachment-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/attachment-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-title-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-title-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/attachment-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/attachment-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/attachment-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/attachment-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/attachment-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/audio-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-card-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/audio-card-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/audio-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/audio-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/audio-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/audio-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/audio-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/audio-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/audio-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/lake/audio-card-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/audio-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/audio-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/audio-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/audio-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/audio-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/audio-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/audio-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/audio-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/audio-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/audio-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/audio-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/audio-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/block-attrs-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-selection/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/block-attrs-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/block-attrs-selection/solution/answer.lake
+  h_e71c5f234cc147 1-18
+tasks/lake/block-attrs-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/block-attrs-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/block-attrs-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/block-attrs-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/block-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/block-attrs-semantics/solution/answer.lake
+  h_e71c5f234cc147 1-3
+tasks/lake/block-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/block-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/block-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/block-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1-3
+tasks/lake/block-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/block-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/block-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/lake/block-attrs-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/block-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/block-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/block-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/block-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/block-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/calendar-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/calendar-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/calendar-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/calendar-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/calendar-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/calendar-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/calendar-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/calendar-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/calendar-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/calendar-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/calendar-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/calendar-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/calendar-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/calendar-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/calendar-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/calendar-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/lake/calendar-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/calendar-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/calendar-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/calendar-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/calendar-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/lake/calendar-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/callout-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/lake/callout-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/callout-selection/solution/answer.lake
+  h_e71c5f234cc147 1-18
+tasks/lake/callout-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/callout-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/callout-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/callout-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/callout-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/callout-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/callout-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/callout-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/callout-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/callout-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/callout-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/callout-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/callout-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/lake/callout-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/callout-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/callout-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/callout-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/callout-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/lake/callout-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/columns-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/lake/columns-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/columns-selection/solution/answer.lake
+  h_e71c5f234cc147 1-18
+tasks/lake/columns-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/columns-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/columns-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/lake/columns-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/columns-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/columns-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/columns-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/columns-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/columns-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/columns-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/columns-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/columns-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/columns-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-syntax/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/columns-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/columns-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/columns-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/columns-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/columns-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/lake/columns-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/date-card-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/date-card-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/date-card-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/date-card-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/date-card-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/date-card-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/date-card-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/date-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/date-card-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/date-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/date-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/date-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/date-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/date-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/date-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/date-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/lake/date-card-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/date-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/date-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/date-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/date-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/lake/date-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/details-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/details-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/details-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/details-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/details-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/details-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/details-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/details-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/details-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/details-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/details-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/details-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/details-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/details-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/details-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/details-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/details-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/details-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/details-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/details-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/details-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/details-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/details-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/details-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/details-syntax/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/lake/details-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/details-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/details-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/details-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/details-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/lake/details-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/external-link-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/external-link-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/external-link-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/external-link-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/external-link-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/external-link-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/external-link-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/external-link-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/external-link-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/external-link-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/external-link-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/external-link-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/external-link-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/external-link-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/external-link-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/external-link-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/lake/external-link-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/external-link-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/external-link-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/external-link-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/external-link-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/lake/external-link-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/image-gallery-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/image-gallery-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/image-gallery-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/image-gallery-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/image-gallery-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/image-gallery-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/image-gallery-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/image-gallery-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/image-gallery-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/image-gallery-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/image-gallery-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/image-gallery-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/image-gallery-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/image-gallery-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/image-gallery-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/image-gallery-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/lake/image-gallery-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/image-gallery-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/image-gallery-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/image-gallery-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/image-gallery-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/lake/image-gallery-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/image-width-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/image-width-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/image-width-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/image-width-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/image-width-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/image-width-selection/tests/spec.json
+  h_e71c5f234cc147 1-22
+tasks/lake/image-width-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/image-width-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/image-width-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/image-width-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/image-width-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/image-width-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/image-width-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/image-width-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/image-width-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/image-width-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/lake/image-width-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/image-width-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/image-width-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/image-width-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/image-width-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/image-width-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/label-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/label-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/label-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/label-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/label-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/label-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/label-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/label-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/label-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/label-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/label-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/label-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/label-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/lake/label-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/label-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/label-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/label-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/label-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/lake/label-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/math-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/math-card-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/math-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/math-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/math-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/math-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/math-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/math-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/math-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/math-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/math-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/math-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/math-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/lake/math-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/math-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/math-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/math-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/math-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/math-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/math-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/math-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/math-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/math-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/math-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/page-reference-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/page-reference-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/page-reference-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/page-reference-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/page-reference-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/page-reference-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/page-reference-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/page-reference-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/page-reference-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/page-reference-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/page-reference-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/page-reference-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/page-reference-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/page-reference-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/page-reference-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/page-reference-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/page-reference-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/page-reference-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/page-reference-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/page-reference-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/page-reference-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/page-reference-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/page-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/page-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/page-title-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/lake/page-title-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/page-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/page-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/page-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/page-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/lake/page-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/table-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/table-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/table-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/lake/table-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/table-selection/solution/answer.lake
+  h_e71c5f234cc147 1-14
+tasks/lake/table-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/table-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/table-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/table-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/lake/table-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/table-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/table-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/table-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/table-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/table-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/table-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/table-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/table-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/table-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/table-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/table-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/table-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/table-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/table-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/table-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/lake/table-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/table-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/table-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/table-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/table-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/lake/table-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/text-attrs-gradient/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-gradient/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-gradient/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-gradient/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/text-attrs-gradient/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-gradient/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/text-attrs-gradient/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/text-attrs-gradient/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/lake/text-attrs-gradient/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/text-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/text-attrs-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/text-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/text-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/text-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/lake/text-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/text-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/lake/text-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/text-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/lake/text-attrs-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/text-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/text-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/text-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/text-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/lake/text-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/text-diagram-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/lake/text-diagram-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/lake/text-diagram-selection/solution/answer.lake
+  h_e71c5f234cc147 1-18
+tasks/lake/text-diagram-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/lake/text-diagram-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/text-diagram-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/lake/text-diagram-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/text-diagram-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/text-diagram-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/text-diagram-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/text-diagram-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/text-diagram-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/text-diagram-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/text-diagram-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/text-diagram-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/text-diagram-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/lake/text-diagram-syntax/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/text-diagram-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/text-diagram-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/lake/text-diagram-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/text-diagram-syntax/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/lake/text-diagram-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/lake/video-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/lake/video-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/video-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/video-semantics/solution/answer.lake
+  h_e71c5f234cc147 1
+tasks/lake/video-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/lake/video-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/lake/video-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/lake/video-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/lake/video-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/lake/video-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/lake/video-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/lake/video-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/manifest.json
+  h_e71c5f234cc147 1-1671
+tasks/ymd/attachment-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-card-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/attachment-card-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/attachment-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/attachment-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/attachment-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/attachment-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/attachment-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/attachment-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/attachment-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/attachment-selection/response-format.json
+  h_e71c5f234cc147 1-66
+tasks/ymd/attachment-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/attachment-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/attachment-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/attachment-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/attachment-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/attachment-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-title-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-title-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/attachment-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/attachment-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/attachment-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/attachment-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/attachment-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/audio-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-card-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/audio-card-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/audio-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/audio-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/audio-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/audio-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/audio-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/audio-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/audio-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/ymd/audio-card-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/audio-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/audio-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/audio-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/audio-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/audio-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/audio-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/audio-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/audio-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/audio-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/audio-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/audio-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/audio-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/block-attrs-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-selection/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/block-attrs-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/block-attrs-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-18
+tasks/ymd/block-attrs-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/block-attrs-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/block-attrs-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/block-attrs-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/block-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/ymd/block-attrs-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1-3
+tasks/ymd/block-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/block-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/block-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-14
+tasks/ymd/block-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1-3
+tasks/ymd/block-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/block-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/block-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/block-attrs-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-5
+tasks/ymd/block-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/block-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/block-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/block-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/block-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/calendar-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/calendar-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/calendar-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/calendar-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/calendar-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/calendar-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/calendar-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/calendar-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/calendar-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/calendar-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/calendar-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/calendar-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/calendar-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/calendar-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/calendar-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/calendar-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/ymd/calendar-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-3
+tasks/ymd/calendar-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/calendar-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/calendar-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/calendar-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/ymd/calendar-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/callout-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/ymd/callout-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/callout-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-18
+tasks/ymd/callout-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/callout-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/callout-selection/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/callout-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/callout-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/callout-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/callout-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/callout-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/callout-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/callout-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/callout-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/callout-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/callout-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/ymd/callout-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-3
+tasks/ymd/callout-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/callout-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/callout-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/callout-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/ymd/callout-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/columns-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/ymd/columns-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/columns-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-18
+tasks/ymd/columns-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/columns-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/columns-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/ymd/columns-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/columns-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-semantics/instruction.md
+  h_e71c5f234cc147 1-32
+tasks/ymd/columns-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/columns-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/columns-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/columns-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-32
+tasks/ymd/columns-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/columns-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/columns-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/columns-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-syntax/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/columns-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-18
+tasks/ymd/columns-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/columns-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/columns-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/columns-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/ymd/columns-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/date-card-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/date-card-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/date-card-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/date-card-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/date-card-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/date-card-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/date-card-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/date-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-semantics/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/date-card-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/date-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/date-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/date-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/date-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/date-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/date-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/date-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/ymd/date-card-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/date-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/date-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/date-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/date-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/ymd/date-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/details-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/details-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/details-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/details-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/details-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/details-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/details-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/details-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-semantics/instruction.md
+  h_e71c5f234cc147 1-15
+tasks/ymd/details-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/details-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/details-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/details-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-15
+tasks/ymd/details-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/details-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/details-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/details-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-syntax/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/ymd/details-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-8
+tasks/ymd/details-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/details-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/details-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/details-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/ymd/details-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/external-link-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/external-link-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/external-link-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/external-link-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/external-link-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/external-link-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/external-link-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/external-link-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/external-link-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/external-link-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/external-link-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/external-link-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/external-link-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/external-link-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/external-link-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/external-link-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/ymd/external-link-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/external-link-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/external-link-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/external-link-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/external-link-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/ymd/external-link-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/image-gallery-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/image-gallery-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/image-gallery-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/image-gallery-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/image-gallery-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-gallery-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/image-gallery-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/image-gallery-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-semantics/instruction.md
+  h_e71c5f234cc147 1-13
+tasks/ymd/image-gallery-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/image-gallery-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/image-gallery-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-gallery-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-13
+tasks/ymd/image-gallery-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/image-gallery-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/image-gallery-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/image-gallery-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-gallery-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-gallery-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-gallery-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/image-gallery-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-gallery-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/ymd/image-gallery-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/image-width-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/image-width-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/image-width-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/image-width-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/image-width-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-width-selection/tests/spec.json
+  h_e71c5f234cc147 1-22
+tasks/ymd/image-width-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/image-width-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/image-width-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/image-width-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/image-width-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-width-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/image-width-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/image-width-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/image-width-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/image-width-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/ymd/image-width-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/image-width-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/image-width-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/image-width-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/image-width-syntax/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/image-width-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/label-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/label-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/label-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/label-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/label-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/label-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/label-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/label-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/label-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/label-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/label-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/label-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/label-syntax/instruction.md
+  h_e71c5f234cc147 1-6
+tasks/ymd/label-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/label-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/label-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/label-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/label-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/ymd/label-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/math-card-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-semantics/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/math-card-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/math-card-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/math-card-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/math-card-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/math-card-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/math-card-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/math-card-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/math-card-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-syntax/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/math-card-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-card-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/math-card-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/math-card-syntax/tests/spec.json
+  h_e71c5f234cc147 1-17
+tasks/ymd/math-card-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/math-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/math-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/math-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/math-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/math-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/math-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/math-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/math-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/page-reference-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-reference-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-reference-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/page-reference-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/page-reference-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/page-reference-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-reference-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/page-reference-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/page-reference-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/page-reference-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/page-reference-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-reference-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-reference-semantics/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/page-reference-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/page-reference-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-reference-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/page-reference-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/page-reference-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-reference-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-12
+tasks/ymd/page-reference-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/page-reference-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/page-reference-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/page-title-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-title-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-title-syntax/instruction.md
+  h_e71c5f234cc147 1-3
+tasks/ymd/page-title-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/page-title-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/page-title-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/page-title-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/page-title-syntax/tests/spec.json
+  h_e71c5f234cc147 1-21
+tasks/ymd/page-title-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/table-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-selection/instruction.md
+  h_e71c5f234cc147 1-7
+tasks/ymd/table-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/table-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-14
+tasks/ymd/table-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/table-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/table-selection/tests/spec.json
+  h_e71c5f234cc147 1-18
+tasks/ymd/table-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/table-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-semantics/instruction.md
+  h_e71c5f234cc147 1-22
+tasks/ymd/table-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/table-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/table-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/table-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-22
+tasks/ymd/table-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/table-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/table-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/table-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/ymd/table-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-13
+tasks/ymd/table-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/table-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/table-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/table-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/ymd/table-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/text-attrs-gradient/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-gradient/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-gradient/instruction.md
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-gradient/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/text-attrs-gradient/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-gradient/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/text-attrs-gradient/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/text-attrs-gradient/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/ymd/text-attrs-gradient/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/text-attrs-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/ymd/text-attrs-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/text-attrs-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/text-attrs-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/text-attrs-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/ymd/text-attrs-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/text-attrs-semantics/tests/spec.json
+  h_e71c5f234cc147 1-29
+tasks/ymd/text-attrs-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/text-attrs-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-syntax/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/text-attrs-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/text-attrs-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-attrs-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/text-attrs-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/text-attrs-syntax/tests/spec.json
+  h_e71c5f234cc147 1-25
+tasks/ymd/text-attrs-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/text-diagram-selection/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-selection/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-selection/instruction.md
+  h_e71c5f234cc147 1-8
+tasks/ymd/text-diagram-selection/response-format.json
+  h_e71c5f234cc147 1-26
+tasks/ymd/text-diagram-selection/solution/answer.ymd
+  h_e71c5f234cc147 1-18
+tasks/ymd/text-diagram-selection/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-selection/task.toml
+  h_e71c5f234cc147 1-31
+tasks/ymd/text-diagram-selection/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/text-diagram-selection/tests/spec.json
+  h_e71c5f234cc147 1-19
+tasks/ymd/text-diagram-selection/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/text-diagram-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-semantics/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/ymd/text-diagram-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/text-diagram-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/text-diagram-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/text-diagram-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-10
+tasks/ymd/text-diagram-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/text-diagram-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/text-diagram-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/text-diagram-syntax/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-syntax/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-syntax/instruction.md
+  h_e71c5f234cc147 1-5
+tasks/ymd/text-diagram-syntax/solution/answer.ymd
+  h_e71c5f234cc147 1-6
+tasks/ymd/text-diagram-syntax/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/text-diagram-syntax/task.toml
+  h_e71c5f234cc147 1-29
+tasks/ymd/text-diagram-syntax/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/text-diagram-syntax/tests/spec.json
+  h_e71c5f234cc147 1-13
+tasks/ymd/text-diagram-syntax/tests/test.sh
+  h_e71c5f234cc147 1-3
+tasks/ymd/video-semantics/environment/Dockerfile
+  h_e71c5f234cc147 1-4
+tasks/ymd/video-semantics/environment/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/video-semantics/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/video-semantics/solution/answer.ymd
+  h_e71c5f234cc147 1
+tasks/ymd/video-semantics/solution/solve.sh
+  h_e71c5f234cc147 1-4
+tasks/ymd/video-semantics/task.toml
+  h_e71c5f234cc147 1-32
+tasks/ymd/video-semantics/tests/Dockerfile
+  h_e71c5f234cc147 1-5
+tasks/ymd/video-semantics/tests/docker-compose.yaml
+  h_e71c5f234cc147 1-4
+tasks/ymd/video-semantics/tests/instruction.md
+  h_e71c5f234cc147 1-9
+tasks/ymd/video-semantics/tests/reference.txt
+  h_e71c5f234cc147 1
+tasks/ymd/video-semantics/tests/spec.json
+  h_e71c5f234cc147 1-23
+tasks/ymd/video-semantics/tests/test.sh
+  h_e71c5f234cc147 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "2e559b4c4d41c6da9a6419c962817367fb7219df",
+  "prompts": {},
+  "humans": {
+    "h_e71c5f234cc147": {
+      "author": "chen201724 <1227646458@qq.com>"
+    }
+  }
+}
