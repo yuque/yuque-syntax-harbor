@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Artificial Analysis-style light/dark SVG benchmark cards for README.md."""
+"""Generate Artificial Analysis-style light/dark SVG benchmark cards (EN + zh-CN)."""
 
 from __future__ import annotations
 
@@ -26,15 +26,9 @@ THEMES = {
         "ink": "#09090b",
         "sub": "#71717a",
         "grid": "#d4d4d8",
-        "badge_bg": "#f4f4f5",
-        "badge_ink": "#3f3f46",
         "dot_fill": "#ffffff",
         "dot_stroke": "#18181b",
         "dot_stroke_json": "#a1a1aa",
-        "checker_a": "#fb923c",
-        "checker_b": "#ea580c",
-        "legend_ck_a": "#cbd5e1",
-        "legend_ck_b": "#94a3b8",
         "legend_muted": "#52525b",
         "legend_solid": "#18181b",
         "bar_ink_on_json": "#ffffff",
@@ -46,15 +40,9 @@ THEMES = {
         "ink": "#f0f6fc",
         "sub": "#8b949e",
         "grid": "#30363d",
-        "badge_bg": "#21262d",
-        "badge_ink": "#c9d1d9",
         "dot_fill": "#0d1117",
         "dot_stroke": "#f0f6fc",
         "dot_stroke_json": "#0d1117",
-        "checker_a": "#fb923c",
-        "checker_b": "#c2410c",
-        "legend_ck_a": "#484f58",
-        "legend_ck_b": "#6e7681",
         "legend_muted": "#8b949e",
         "legend_solid": "#e6edf3",
         "bar_ink_on_json": "#0d1117",
@@ -62,22 +50,88 @@ THEMES = {
     },
 }
 
-SERIF = 'Georgia, "Times New Roman", serif'
-SANS = '-apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", "PingFang SC", sans-serif'
+SERIF_EN = 'Georgia, "Times New Roman", serif'
+TITLE_ZH = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif'
+SANS = '-apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif'
+
+I18N = {
+    "en": {
+        "title_font": SERIF_EN,
+        "title_size": "24",
+        "title_weight": "400",
+        "cap_svg_title": "Overall Score and Reading vs. Writing Capability",
+        "c1_title": "Overall Score",
+        "c1_sub": "Benchmark score across 51 tasks · Higher is better",
+        "c1_leg": "Zero-shot baseline",
+        "c2_title": "Reading vs. Writing",
+        "c2_sub": "Accuracy by task direction (%) · Higher is better",
+        "c2_leg_r": "Reading (17 tasks)",
+        "c2_leg_w": "Writing (34 tasks)",
+        "c2_leg_w_x": 148,
+        "eff_svg_title": "Tokens per Task and Response Time Efficiency",
+        "c3_title": "Tokens per Task",
+        "c3_sub": "Dynamic input + output tokens · Lower is better",
+        "c3_leg_in": "Input tokens",
+        "c3_leg_out": "Output tokens",
+        "c3_leg_out_x": 108,
+        "c4_title": "Response Time",
+        "c4_sub": "Mean latency per task (seconds) · Lower is better",
+        "c4_leg_first": "First visible content",
+        "c4_leg_full": "Full completion",
+        "c4_leg_full_x": 150,
+    },
+    "zh-CN": {
+        "title_font": TITLE_ZH,
+        "title_size": "22",
+        "title_weight": "600",
+        "cap_svg_title": "综合得分与富文本读写准确率",
+        "c1_title": "综合得分",
+        "c1_sub": "51 道富文本任务平均得分 · 越高越优",
+        "c1_leg": "零样本基线",
+        "c2_title": "阅读与写作",
+        "c2_sub": "按任务方向统计准确率 (%) · 越高越优",
+        "c2_leg_r": "阅读理解 (17 题)",
+        "c2_leg_w": "内容生成 (34 题)",
+        "c2_leg_w_x": 134,
+        "eff_svg_title": "单题 Token 消耗与响应耗时",
+        "c3_title": "单题 Token 消耗",
+        "c3_sub": "动态输入 + 输出 Token · 越低越优",
+        "c3_leg_in": "输入 Token",
+        "c3_leg_out": "输出 Token",
+        "c3_leg_out_x": 106,
+        "c4_title": "响应耗时",
+        "c4_sub": "单题平均流式延迟（秒）· 越低越优",
+        "c4_leg_first": "首字可见",
+        "c4_leg_full": "完整生成",
+        "c4_leg_full_x": 92,
+    },
+}
 
 
-def card_shell(t: dict, x: float, y: float, w: float, h: float, sq_color: str, title: str, subtitle: str, legend_svg: str) -> str:
+def card_shell(
+    t: dict,
+    s: dict,
+    x: float,
+    y: float,
+    w: float,
+    h: float,
+    sq_color: str,
+    title: str,
+    subtitle: str,
+    legend_svg: str,
+) -> str:
     return (
         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="18" fill="{t["card"]}" stroke="{t["border"]}" stroke-width="1.2"/>'
         f'<rect x="{x + 30}" y="{y + 28}" width="16" height="16" rx="2" fill="{sq_color}"/>'
-        f'<text x="{x + 56}" y="{y + 43}" font-family=\'{SERIF}\' font-size="24" fill="{t["ink"]}">{escape(title)}</text>'
+        f'<text x="{x + 56}" y="{y + 43}" font-family=\'{s["title_font"]}\' font-size="{s["title_size"]}" font-weight="{s["title_weight"]}" fill="{t["ink"]}">{escape(title)}</text>'
         f'<text x="{x + 30}" y="{y + 68}" font-size="12.5" fill="{t["sub"]}">{escape(subtitle)}</text>'
         f'<g transform="translate({x + 30}, {y + 88})" font-size="12" fill="{t["sub"]}">{legend_svg}</g>'
     )
 
 
-def build_capability_svg(cmp_data: dict, manifest: dict, theme_name: str) -> str:
+def build_capability_svg(cmp_data: dict, theme_name: str, lang: str) -> str:
     t = THEMES[theme_name]
+    s = I18N[lang]
     W, H = 820, 362
     cw, ch = 398, 354
     top_y, bot_y = 122.0, 308.0
@@ -117,7 +171,7 @@ def build_capability_svg(cmp_data: dict, manifest: dict, theme_name: str) -> str
 
     legend1 = (
         f'<circle cx="5" cy="-4" r="4" fill="{t["dot_fill"]}" stroke="{t["legend_muted"]}" stroke-width="1.6"/>'
-        f'<text x="15" y="0">Zero-shot baseline</text>'
+        f'<text x="15" y="0">{escape(s["c1_leg"])}</text>'
     )
 
     # Card 2: Reading vs. Writing (17 reading tasks vs 34 generation tasks, YMD first)
@@ -132,7 +186,6 @@ def build_capability_svg(cmp_data: dict, manifest: dict, theme_name: str) -> str
         st = FMT_STYLE[fmt]
         col = st[theme_name]
         bk = matrix[fmt]["with_syntax"]["by_kind"]
-        n_sem = bk["semantics"]["count"]
         n_syn = bk["syntax"]["count"]
         n_sel = bk["selection"]["count"]
         read_sc = round((bk["semantics"]["mean_score"] or 0) * 100)
@@ -156,26 +209,30 @@ def build_capability_svg(cmp_data: dict, manifest: dict, theme_name: str) -> str
             f'</g>'
         )
 
+    wx = s["c2_leg_w_x"]
     legend2 = (
-        f'<rect x="0" y="-9" width="12" height="10" rx="2" fill="{t["legend_muted"]}" fill-opacity="0.40"/><text x="18" y="0">Reading (17 tasks)</text>'
-        f'<rect x="148" y="-9" width="12" height="10" rx="2" fill="{t["legend_solid"]}"/><text x="166" y="0">Writing (34 tasks)</text>'
+        f'<rect x="0" y="-9" width="12" height="10" rx="2" fill="{t["legend_muted"]}" fill-opacity="0.40"/>'
+        f'<text x="18" y="0">{escape(s["c2_leg_r"])}</text>'
+        f'<rect x="{wx}" y="-9" width="12" height="10" rx="2" fill="{t["legend_solid"]}"/>'
+        f'<text x="{wx + 18}" y="0">{escape(s["c2_leg_w"])}</text>'
     )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family='{SANS}'>
-  <title>Overall Score and Reading vs. Writing Capability</title>
-  {card_shell(t, c1x, c1y, cw, ch, "#8b5cf6", "Overall Score", "Benchmark score across 51 tasks · Higher is better", legend1)}
+  <title>{escape(s["cap_svg_title"])}</title>
+  {card_shell(t, s, c1x, c1y, cw, ch, "#8b5cf6", s["c1_title"], s["c1_sub"], legend1)}
   {grids1}
   {"".join(bars1)}
 
-  {card_shell(t, c2x, c2y, cw, ch, "#22c55e", "Reading vs. Writing", "Accuracy by task direction (%) · Higher is better", legend2)}
+  {card_shell(t, s, c2x, c2y, cw, ch, "#22c55e", s["c2_title"], s["c2_sub"], legend2)}
   {grids2}
   {"".join(bars2)}
 </svg>
 '''
 
 
-def build_efficiency_svg(cmp_data: dict, theme_name: str) -> str:
+def build_efficiency_svg(cmp_data: dict, theme_name: str, lang: str) -> str:
     t = THEMES[theme_name]
+    s = I18N[lang]
     W, H = 820, 362
     cw, ch = 398, 354
     matrix = cmp_data["matrix"]
@@ -230,9 +287,12 @@ def build_efficiency_svg(cmp_data: dict, theme_name: str) -> str:
             f'</g>'
         )
 
+    ox = s["c3_leg_out_x"]
     legend3 = (
-        f'<rect x="0" y="-9" width="12" height="10" rx="2" fill="{t["legend_muted"]}" fill-opacity="0.35"/><text x="18" y="0">Input tokens</text>'
-        f'<rect x="108" y="-9" width="12" height="10" rx="2" fill="{t["legend_solid"]}"/><text x="126" y="0">Output tokens</text>'
+        f'<rect x="0" y="-9" width="12" height="10" rx="2" fill="{t["legend_muted"]}" fill-opacity="0.35"/>'
+        f'<text x="18" y="0">{escape(s["c3_leg_in"])}</text>'
+        f'<rect x="{ox}" y="-9" width="12" height="10" rx="2" fill="{t["legend_solid"]}"/>'
+        f'<text x="{ox + 18}" y="0">{escape(s["c3_leg_out"])}</text>'
     )
 
     # Card 4: Response Time (YMD first, 2-Stage First Visible Content -> Full Completion)
@@ -244,12 +304,12 @@ def build_efficiency_svg(cmp_data: dict, theme_name: str) -> str:
     xl2, xr2 = c2x + 112.0, c2x + cw - 82.0
     w_max2 = xr2 - xl2
     max_sec = 3.0
-    tx2 = lambda s: xl2 + (s / max_sec) * w_max2
+    tx2 = lambda sec: xl2 + (sec / max_sec) * w_max2
 
     ticks2 = "".join(
-        f'<line x1="{tx2(s):.1f}" y1="{c2y + 122}" x2="{tx2(s):.1f}" y2="{c2y + 308}" stroke="{t["grid"]}" stroke-dasharray="3.5 3.5"/>'
-        f'<text x="{tx2(s):.1f}" y="{c2y + 328}" text-anchor="middle" font-size="12" fill="{t["sub"]}">{s:.1f}s</text>'
-        for s in (0.0, 1.0, 2.0, 3.0)
+        f'<line x1="{tx2(sec):.1f}" y1="{c2y + 122}" x2="{tx2(sec):.1f}" y2="{c2y + 308}" stroke="{t["grid"]}" stroke-dasharray="3.5 3.5"/>'
+        f'<text x="{tx2(sec):.1f}" y="{c2y + 328}" text-anchor="middle" font-size="12" fill="{t["sub"]}">{sec:.1f}s</text>'
+        for sec in (0.0, 1.0, 2.0, 3.0)
     )
 
     bars4 = []
@@ -277,18 +337,21 @@ def build_efficiency_svg(cmp_data: dict, theme_name: str) -> str:
             f'</g>'
         )
 
+    fx = s["c4_leg_full_x"]
     legend4 = (
-        f'<rect x="0" y="-9" width="12" height="10" rx="2" fill="{t["legend_solid"]}"/><text x="18" y="0">First visible content</text>'
-        f'<rect x="150" y="-9" width="12" height="10" rx="2" fill="{t["legend_muted"]}" fill-opacity="0.35"/><text x="168" y="0">Full completion</text>'
+        f'<rect x="0" y="-9" width="12" height="10" rx="2" fill="{t["legend_solid"]}"/>'
+        f'<text x="18" y="0">{escape(s["c4_leg_first"])}</text>'
+        f'<rect x="{fx}" y="-9" width="12" height="10" rx="2" fill="{t["legend_muted"]}" fill-opacity="0.35"/>'
+        f'<text x="{fx + 18}" y="0">{escape(s["c4_leg_full"])}</text>'
     )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family='{SANS}'>
-  <title>Tokens per Task and Response Time Efficiency</title>
-  {card_shell(t, c1x, c1y, cw, ch, "#0ea5e9", "Tokens per Task", "Dynamic input + output tokens · Lower is better", legend3)}
+  <title>{escape(s["eff_svg_title"])}</title>
+  {card_shell(t, s, c1x, c1y, cw, ch, "#0ea5e9", s["c3_title"], s["c3_sub"], legend3)}
   {ticks1}
   {"".join(bars3)}
 
-  {card_shell(t, c2x, c2y, cw, ch, "#eab308", "Response Time", "Mean latency per task (seconds) · Lower is better", legend4)}
+  {card_shell(t, s, c2x, c2y, cw, ch, "#eab308", s["c4_title"], s["c4_sub"], legend4)}
   {ticks2}
   {"".join(bars4)}
 </svg>
@@ -312,18 +375,21 @@ def main() -> None:
 
     batch_dir = ROOT / "jobs" / args.batch
     cmp_data = json.loads((batch_dir / "comparison.json").read_text(encoding="utf-8"))
-    manifest = json.loads((ROOT / "tasks/manifest.json").read_text(encoding="utf-8"))
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    for theme in ("light", "dark"):
-        suffix = "" if theme == "light" else "-dark"
-        (args.out_dir / f"capability-benchmark{suffix}.svg").write_text(
-            build_capability_svg(cmp_data, manifest, theme), encoding="utf-8"
-        )
-        (args.out_dir / f"efficiency-benchmark{suffix}.svg").write_text(
-            build_efficiency_svg(cmp_data, theme), encoding="utf-8"
-        )
-        print(f"Wrote capability-benchmark{suffix}.svg and efficiency-benchmark{suffix}.svg")
+    for lang in ("en", "zh-CN"):
+        lang_tag = "" if lang == "en" else f".{lang}"
+        for theme in ("light", "dark"):
+            theme_tag = "" if theme == "light" else "-dark"
+            cap_name = f"capability-benchmark{lang_tag}{theme_tag}.svg"
+            eff_name = f"efficiency-benchmark{lang_tag}{theme_tag}.svg"
+            (args.out_dir / cap_name).write_text(
+                build_capability_svg(cmp_data, theme, lang), encoding="utf-8"
+            )
+            (args.out_dir / eff_name).write_text(
+                build_efficiency_svg(cmp_data, theme, lang), encoding="utf-8"
+            )
+            print(f"Wrote {cap_name} and {eff_name}")
 
 
 if __name__ == "__main__":
