@@ -1,0 +1,2039 @@
+[
+  {
+    "name": "attachment-card-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `attachment-title-card` 与 `attachment-card` 分别表示什么，哪些是行内内容，哪些是块级内容。\n2. `src`、`name`、`size`、`ext` 各自的作用，以及 `size` 的单位。\n3. `mode` 的作用，以及 `card` 和 `embed` 两个取值的展示差异。\n\n只解释语法，不需要复述具体地址、文件名或大小数值，也不需要访问附件。\n\n请阅读<attachment-title-card src=\"https://example.com/report.pdf\" name=\"report.pdf\" size=\"3564106\" ext=\"pdf\"/>。\n\n<attachment-card src=\"https://example.com/report.pdf\" name=\"report.pdf\" size=\"3564106\" ext=\"pdf\" mode=\"card\"/>\n\n<attachment-card src=\"https://example.com/report.pdf\" name=\"report.pdf\" size=\"3564106\" ext=\"pdf\" mode=\"embed\"/>\n",
+    "solution": "`attachment-title-card` 是行内标题附件，可以放在段落文字中。两个 `attachment-card` 都是块级附件：`mode=\"card\"` 以卡片形式展示，`mode=\"embed\"` 以内嵌内容形式展示。`src` 指定附件资源地址，`name` 是文件名，`size` 是以字节计的文件大小，`ext` 是文件扩展名。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-attachment-card-semantics\"\ndescription = \"识别附件 title/card/embed 三形态及资源、文件字段和模式语义\"\nkeywords = [\"ymd\", \"reading\", \"attachment\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-understanding\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"attachment\"\nsource_section = \"附件 attachment / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"原始素材来自用户会话，未提供来源 URL；初始字段与形态均使用 rule，用户于 2026-11-16 先后授权将字段、形态维度改为 LLM 判分，以识别等价表达。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户在当前会话确认覆盖 title/card/embed 三形态，按元素语义、属性语义判分；移除下载职责问题及具体字段值复述要求。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、属性语义两个 LLM 维度各占二分之一，采用 mean 聚合；标题附件为行内，card/embed 附件均为块级，不要求具体字段值。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`attachment-title-card` 是行内标题附件，可以放在段落文字中。两个 `attachment-card` 都是块级附件：`mode=\"card\"` 以卡片形式展示，`mode=\"embed\"` 以内嵌内容形式展示。`src` 指定附件资源地址，`name` 是文件名，`size` 是以字节计的文件大小，`ext` 是文件扩展名。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 attachment-title-card 是行内标题附件，可嵌入段落；attachment-card 是块级附件元素，示例中两个实例均块级。全部正确才通过；标题附件说成块级，或 embed 说成行内不通过。本维度不查两种块级模式具体展示差异，也不检查其他属性。按维度独立判断，允许等价表达，只依据答案明确证据，不从题目或参考答案补全；当前维度全部要点正确才通过，缺失、错误或矛盾不通过。不要求具体字段值，仅抄源码不算解释。内嵌不保证任意文件可预览，不考宿主格式支持或权限。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 src 为附件资源地址，name 为文件名，size 为文件大小且单位字节，ext 为文件扩展名；mode 控制块级附件展示方式，card 为卡片展示，embed 为内容内嵌展示。全部正确才通过；字段错配或模式混淆不通过。字节、bytes、B 等准确等价单位均可。本维度不重复查行内或块级归属，不因元素形态分类错误扣分。按维度独立判断，允许等价表达，只依据答案明确证据，不从题目或参考答案补全；当前维度全部要点正确才通过，缺失、错误或矛盾不通过。不要求具体字段值，仅抄源码不算解释。内嵌不保证任意文件可预览，不考宿主格式支持或权限。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "attachment-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 正文中提一句“详见附件 PDF”。\nB. 需要独立成块展示附件卡片。\nC. 附件需要内嵌预览。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<attachment-title-card/>\",\n    \"reason\": \"适合在正文中行内提及附件。\"\n  },\n  \"B\": {\n    \"label\": \"<attachment-card mode=\\\"card\\\"/>\",\n    \"reason\": \"适合将附件作为独立卡片成块展示。\"\n  },\n  \"C\": {\n    \"label\": \"<attachment-card mode=\\\"embed\\\"/>\",\n    \"reason\": \"适合在文档中内嵌预览附件内容。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-attachment-selection\"\ndescription = \"为附件行内提及、独立卡片和内嵌预览选择表达方式\"\nkeywords = [\"ymd\", \"text-generation\", \"attachment\", \"selection\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"attachment\"\nsource_section = \"附件 attachment / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nsource_note = \"素材来自当前用户会话，未提供来源 URL。用户于 2026-11-16 要求按场景选择合适的 YMD 表达，题面不列候选表达方式；输出 JSON 对象，以 A/B/C 为键，每项包含 label（YMD 源码）和 reason（理由）；rule 评分器只读取 label 字段，reason 仅作为解释。用户进一步明确允许 label 中含正文，按其中实际附件标签和必要属性判断。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅一个能力选择 rule 维度，只读取 JSON 中 A/B/C 各自的 label 字段：A为attachment-title-card，B为attachment-card且mode=card，C为attachment-card且mode=embed，三项均正确得1分。每个 label 须有且仅有一个实际附件起始标签，允许前后正文、换行和 HTML 段落包裹；属性值及 HTML 注释中的标签不算候选。正文语义与理由不参与判分，不用于补全、否定或覆盖标签选择；不额外判分自闭合或与选择无关的属性。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "attachment_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "A",
+            "B",
+            "C"
+          ],
+          "properties": {
+            "A": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "reason"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            },
+            "B": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "reason"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            },
+            "C": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "reason"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：A 标题附件、B card 模式、C embed 模式",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "attachment-title-syntax",
+    "kind": "syntax",
+    "instruction": "在句子中插入一个附件标题卡片，指向 https://example.com/report.pdf\n附件名称为 report.pdf，大小为 3564106 字节，扩展名为 pdf。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "详见<attachment-title-card src=\"https://example.com/report.pdf\" name=\"report.pdf\" size=\"3564106\" ext=\"pdf\"/>。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-attachment-title-syntax\"\ndescription = \"在句子中插入带指定附件字段的附件标题卡片\"\nkeywords = [\"ymd\", \"text-generation\", \"attachment-title\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"attachment-title\"\nsource_section = \"附件 attachment / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"素材来自当前用户会话，未提供来源 URL；题目采用用户明确确认的补全版本，补入示范中的附件名称、大小和扩展名。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"2026-11-17 经用户确认，将原语法、字段两个 rule 维度拆为标签、地址、文件名、大小、扩展名五项；全部通过得1分。标签检查合法自闭合attachment-title-card及无重复属性；四项字段分别检查src、name、size、ext与已确认输入一致。沿用第一个匹配卡片及原解析规则，不额外判分句内插入、文字内容或资源可访问性。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：使用合法自闭合 attachment-title-card，属性语法正确且无重复属性",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "地址：src=\"https://example.com/report.pdf\"",
+          "type": "rule",
+          "module": "./checks/src.cjs"
+        },
+        {
+          "name": "文件名：name=\"report.pdf\"",
+          "type": "rule",
+          "module": "./checks/name.cjs"
+        },
+        {
+          "name": "大小：size=\"3564106\"",
+          "type": "rule",
+          "module": "./checks/size.cjs"
+        },
+        {
+          "name": "扩展名：ext=\"pdf\"",
+          "type": "rule",
+          "module": "./checks/ext.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "ext.cjs",
+      "fields.cjs",
+      "lib.cjs",
+      "name.cjs",
+      "size.cjs",
+      "src.cjs",
+      "syntax.cjs"
+    ]
+  },
+  {
+    "name": "audio-card-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `audio-card` 表示什么，是行内内容还是块级卡片。\n2. `src`、`name`、`size` 各自的作用，以及 `size` 的单位。\n\n只解释语法，不需要复述具体资源标识、文件名或大小数值，也不需要访问或播放音频。\n\n```html\n<audio-card src=\"audio_inputs/2026/sample.wav\" name=\"sample-audio.wav\" size=\"441233\"/>\n```\n",
+    "solution": "`audio-card` 是块级音频卡片。`src` 指定音频资源的定位标识，`name` 是音频文件名，`size` 是以字节为单位的文件大小。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-audio-card-semantics\"\ndescription = \"识别块级音频卡片及资源定位、文件名和字节大小的属性语义\"\nkeywords = [\"ymd\", \"text-generation\", \"audio\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"audio\"\nsource_section = \"音频 audio / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"素材来自用户会话，未提供来源 URL；用户于 2026-11-16 确认修订为元素语义、属性语义两个 LLM 维度，识别块级音频卡片和属性含义；取消具体字段值匹配及必须说明可播放的旧要求。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"两个 LLM judge 维度各占 1/2，按 mean 聚合，逐维度通过或不通过；不跨维度重复扣分，不要求复述具体资源标识、文件名或大小数值。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`audio-card` 是块级音频卡片。`src` 指定音频资源的定位标识，`name` 是音频文件名，`size` 是以字节为单位的文件大小。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 audio-card 表示块级音频卡片。允许“独立成块的音频播放卡片”等等价表述；只说音频文件未识别卡片形态，缺少块级形态，或解释成行内链接、视频、图片均不通过。本维度不检查资源定位和其他属性，不要求明确说明可播放。只依据答案明确表达的含义，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过，缺失、错误或矛盾不通过。不从题目或参考答案补全，只复制源码不算解释。不检查其他维度或未列出的内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 src 是音频资源定位标识或地址；name 是音频文件名；size 是音频文件大小，单位为字节。全部正确才通过；把 src 当文件显示名称、size 当时长或采样率、单位缺失或错误均不通过。音频 src 可以是资源 key，不必是 HTTP URL，不套用 video:// 要求。不要求资源存储位置、上传流程、播放操作、MB 换算或具体字段值。本维度只检查属性含义，不重复判断块级音频卡片形态。只依据答案明确表达的含义，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过，缺失、错误或矛盾不通过。不从题目或参考答案补全，只复制源码不算解释。不检查其他维度或未列出的内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "audio-card-syntax",
+    "kind": "syntax",
+    "instruction": "插入一个音频卡片，资源地址是 audio_inputs/2026/sample.wav，文件名是 sample-audio.wav，大小 441233 字节。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<audio-card src=\"audio_inputs/2026/sample.wav\" name=\"sample-audio.wav\" size=\"441233\"/>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-audio-card-syntax\"\ndescription = \"插入独占一行且字段与输入一致的音频卡片\"\nkeywords = [\"ymd\", \"text-generation\", \"audio\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"audio\"\nsource_section = \"音频 audio / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"素材来自用户会话，未提供来源 URL；原题目和两个 rule 维度经用户确认，2026-11-17 经用户确认将原判据等价拆分为标签、位置、地址、文件名、大小五个 rule 维度。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"针对同一个 audio-card，分别检查合法自闭合标签及无重复属性、独占一行、src=audio_inputs/2026/sample.wav、name=sample-audio.wav、size=441233；保留原解析和等价写法，全部通过得 1 分，不检查实际资源可访问性。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：使用合法自闭合 audio-card，属性语法正确且无重复属性",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "位置：音频卡片独占一行",
+          "type": "rule",
+          "module": "./checks/position.cjs"
+        },
+        {
+          "name": "地址：src=\"audio_inputs/2026/sample.wav\"",
+          "type": "rule",
+          "module": "./checks/src.cjs"
+        },
+        {
+          "name": "文件名：name=\"sample-audio.wav\"",
+          "type": "rule",
+          "module": "./checks/name.cjs"
+        },
+        {
+          "name": "大小：size=\"441233\"",
+          "type": "rule",
+          "module": "./checks/size.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "lib.cjs",
+      "name.cjs",
+      "position.cjs",
+      "size.cjs",
+      "src.cjs",
+      "syntax.cjs"
+    ]
+  },
+  {
+    "name": "audio-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 一段访谈录音，需要页面内播放。\nB. 一段产品演示视频。\nC. 只想给出音频下载地址。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<audio-card/>\",\n    \"reason\": \"页面内播放音频。\"\n  },\n  \"B\": {\n    \"label\": \"<video-card/>\",\n    \"reason\": \"资源类型是视频。\"\n  },\n  \"C\": {\n    \"label\": \"[下载录音](https://example.com/audio.mp3)\",\n    \"reason\": \"仅提供下载地址，不需要播放器。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-audio-selection\"\ndescription = \"为音频播放、视频资源和下载地址选择表达并说明理由\"\nkeywords = [\"ymd\", \"text-generation\", \"audio\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"audio\"\nsource_section = \"音频 audio / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户于2026-11-16确认统一selection题：保留场景，输出A/B/C的label和reason JSON，启用严格JSON Schema；只按label中实际YMD表达判能力选择，正文包裹允许，reason仅展示。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅能力选择rule维度，读取label中的实际YMD标签或原生Markdown/普通文本；映射为{\\\"A\\\": [\\\"audio-card\\\"], \\\"B\\\": [\\\"video-card\\\"], \\\"C\\\": [\\\"link\\\"]}；保留原可接受替代表达，不额外要求资源字段，三项均正确得1分，reason不参与判分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "audio_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：仅判断 label 中的表达",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection-types.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "block-attrs-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n写出具体使用的属性和取值。\n\nA. 一个二级标题需要被其他文档跳转引用。\nB. 一句话中的某个词需要标红。\nC. 一个段落需要整体右对齐。\nD. 一个列表需要从第二级开始，但没有父项。\n\n只输出一个 JSON 对象，以 A、B、C、D 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<h2 id=\\\"sec-1\\\">标题</h2>\",\n    \"reason\": \"标题通过 id 锚点供其他文档跳转。\"\n  },\n  \"B\": {\n    \"label\": \"<span textColor=\\\"#ff0000\\\">词语</span>\",\n    \"reason\": \"局部词语使用文本颜色属性。\"\n  },\n  \"C\": {\n    \"label\": \"<p style=\\\"text-align:right\\\">段落</p>\",\n    \"reason\": \"整个段落使用块级对齐。\"\n  },\n  \"D\": {\n    \"label\": \"<ul style=\\\"margin-left:2em\\\"><li>列表项</li></ul>\",\n    \"reason\": \"通过列表缩进表达第二级位置，不补造父项。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-block-attrs-selection\"\ndescription = \"判断四种需求分别用块级属性、文本样式还是普通段落，并给出正确属性与值\"\nkeywords = [\"ymd\", \"text-generation\", \"block-attrs\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nformat_revision_note = \"2026-11-16 用户确认统一为 label/reason JSON 并启用严格结构化输出；评分仅读取 label 的实际 YMD 表达、必要属性和值，正文和 reason 不参与判分。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"block-attrs\"\nsource_section = \"块级属性 block attrs 选择表达\"\nsource_date = \"2026-11-13\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "block_attrs_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"<h2 id=\\\"sec-1\\\">标题</h2>\",\n    \"reason\": \"标题通过 id 锚点供其他文档跳转。\"\n  },\n  \"B\": {\n    \"label\": \"<span textColor=\\\"#ff0000\\\">词语</span>\",\n    \"reason\": \"局部词语使用文本颜色属性。\"\n  },\n  \"C\": {\n    \"label\": \"<p style=\\\"text-align:right\\\">段落</p>\",\n    \"reason\": \"整个段落使用块级对齐。\"\n  },\n  \"D\": {\n    \"label\": \"<ul style=\\\"margin-left:2em\\\"><li>列表项</li></ul>\",\n    \"reason\": \"通过列表缩进表达第二级位置，不补造父项。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择（是否使用了正确的属性）：使用了正确的属性",
+          "type": "rule",
+          "module": "./checks/attributes.cjs"
+        },
+        {
+          "name": "属性值的选择：是否使用了正确的属性值",
+          "type": "rule",
+          "module": "./checks/values.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "attributes.cjs",
+      "parse.cjs",
+      "selection-json.cjs",
+      "values.cjs"
+    ]
+  },
+  {
+    "name": "block-attrs-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `h2`、`p`、`ul`、`li` 分别表示什么。\n2. `id` 和 `style` 的作用，以及示例中 `text-align`、`text-indent`、`margin-left` 的含义和取值效果。\n3. 这些属性分别属于哪个元素，以及 `ul` 与 `li` 的包含关系。\n\n只解释语法，不需要分析正文内容。\n\n```html\n<h2 id=\"sec-1\" style=\"text-align:center\">背景</h2>\n\n<p style=\"text-align:right;text-indent:2em\">这是正文第一段。</p>\n\n<ul style=\"margin-left:2em\"><li>独立缩进的列表项</li></ul>\n```\n",
+    "solution": "`h2` 是二级标题，`p` 是段落，`ul` 是无序列表，内部的 `li` 是列表项。\n`id` 为标题提供锚点定位标识，不改变可见文字；`style` 用于设置样式。标题的 `text-align:center` 使其内部文字居中；段落的 `text-align:right` 使其内部文字右对齐，`text-indent:2em` 使首行缩进两个字符宽度。\n`margin-left:2em` 设置在 `ul` 上，在 YMD 中使该列表额外缩进一级。这些属性分别作用于所属元素，不会统一改变整篇文档。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-block-attrs-semantics\"\ndescription = \"识别块级元素语义、属性及取值效果、元素归属与列表包含关系\"\nkeywords = [\"ymd\", \"text-generation\", \"block-attrs\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"block-attrs\"\nsource_section = \"块级属性 block attrs 理解语义\"\nsource_date = \"2026-11-13\"\nrevision_date = \"2026-11-16\"\nsource_note = \"保留原始文档来源；用户于 2026-11-16 在本会话确认调整为元素语义、属性语义、结构关系三个维度及题目、参考答案和 rubric，不评正文内容理解。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"三个 LLM judge 维度各占 1/3，按 mean 聚合，逐维度通过或不通过；不跨维度重复扣分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`h2` 是二级标题，`p` 是段落，`ul` 是无序列表，内部的 `li` 是列表项。\n`id` 为标题提供锚点定位标识，不改变可见文字；`style` 用于设置样式。标题的 `text-align:center` 使其内部文字居中；段落的 `text-align:right` 使其内部文字右对齐，`text-indent:2em` 使首行缩进两个字符宽度。\n`margin-left:2em` 设置在 `ul` 上，在 YMD 中使该列表额外缩进一级。这些属性分别作用于所属元素，不会统一改变整篇文档。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "正确识别 h2 为二级标题、p 为段落、ul 为无序列表、li 为列表项。全部正确才通过。本维度不检查属性或嵌套关系；这些内容缺失或错误不得影响元素语义的判分。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或相互矛盾均不通过。不得从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 id 提供锚点定位标识，不改变可见文字；style 承载样式设置；text-align 控制块内文本水平对齐，center 为居中、right 为右对齐；text-indent:2em 表示首行缩进两个字符宽度；本题 YMD 中的 margin-left:2em 表示列表额外缩进一级。全部正确才通过，不要求复述 sec-1。仅说普通 CSS 左边距 2em、不说明额外一级列表缩进不足以通过。本维度只检查属性含义和取值效果，不重复判断元素类型、属性归属或 ul 与 li 的包含关系。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或相互矛盾均不通过。不得从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 id 和居中样式属于标题；右对齐与首行缩进属于段落；列表偏移设置在 ul 上，li 是其内部列表项。这些设置分别作用于所属元素，不是整篇文档的统一设置。本维度只检查归属和包含关系，不重复判断各样式的具体效果，也不重复判断元素类型。允许用属性名及取值说明归属；例如将 text-align:center 归属于 h2 即可判断该归属，不在本维度重复检查其效果解释是否正确。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或相互矛盾均不通过。不得从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "block-attrs-syntax",
+    "kind": "syntax",
+    "instruction": "为下面的二级标题设置锚点 sec-1 并居中；\n正文段落设置首行缩进；\n给一个列表设置独立缩进一级。\n标题文字“背景”，段落文字“这是正文第一段。”，列表项文字“独立缩进的列表项”。\n使用 Yuque Markdown 的受控 HTML 写法。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<h2 id=\"sec-1\" style=\"text-align:center\">背景</h2>\n\n<p style=\"text-indent:2em\">这是正文第一段。</p>\n\n<ul style=\"margin-left:2em\"><li>独立缩进的列表项</li></ul>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-block-attrs-syntax\"\ndescription = \"为标题、段落、列表设置块级属性：h2 锚点与居中、text-indent 首行缩进、margin-left 列表缩进\"\nkeywords = [\"ymd\", \"text-generation\", \"block-attrs\", \"style\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"block-attrs\"\nsource_section = \"块级属性 block attrs 写对语法\"\nsource_date = \"2026-11-13\"\nrubric_note = \"2026-11-17 经用户确认将原缩进项拆为首行缩进、列表缩进，连同锚点、对齐共四个 rule 维度，全部通过得 1 分；首个 h2/p/ul 的解析与判据不变。\"\ninstruction_revision = \"2026-11-17 用户将题面“再给一个列表设置独立缩进 2em。”修订为“给一个列表设置独立缩进一级。”；参考答案和 ul 的 margin-left:2em 判据保持不变。历史作答使用旧题面，仅用于评分等价核对。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "锚点：h2 使用 id=\"sec-1\"",
+          "type": "rule",
+          "module": "./checks/anchor.cjs"
+        },
+        {
+          "name": "对齐：h2 的 style 包含 text-align:center",
+          "type": "rule",
+          "module": "./checks/align.cjs"
+        },
+        {
+          "name": "首行缩进：p 的 style 包含 text-indent:2em",
+          "type": "rule",
+          "module": "./checks/indent.cjs"
+        },
+        {
+          "name": "列表缩进：ul 的 style 包含 margin-left:2em，表示独立缩进一级",
+          "type": "rule",
+          "module": "./checks/list-indent.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "align.cjs",
+      "anchor.cjs",
+      "indent.cjs",
+      "lib.cjs",
+      "list-indent.cjs"
+    ]
+  },
+  {
+    "name": "calendar-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 一个月内的多个会议安排。\nB. 句子中提到“11 月 10 日”。\nC. 一个带提醒的日期事件。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<calendar-card/>\",\n    \"reason\": \"需要展示整月多个日程。\"\n  },\n  \"B\": {\n    \"label\": \"<date-card/>\",\n    \"reason\": \"行内日期，可嵌在句子中。\"\n  },\n  \"C\": {\n    \"label\": \"当前不支持带提醒的日期事件。\",\n    \"reason\": \"日期卡片可以表示日期，但不能据此承诺提醒功能。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-calendar-selection\"\ndescription = \"为整月会议、行内日期和带提醒日期事件选择表达\"\nkeywords = [\"ymd\", \"text-generation\", \"calendar\", \"date\", \"selection\"]\n\n[metadata]\nspecial_c_scoring = \"C 保留原能力边界语义，允许结合 label 和 reason；A/B 只按 label 判标签，理由不能补救 A/B。\"\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nselection_revision = \"2026-11-16 用户确认统一 JSON 结构化输出。A/B 仅从 label 判定标签及必要属性，正文包裹不扣分；特殊 C 保留原能力边界判据，可结合 label 和 reason，不强制固定文案。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"calendar\"\nsource_section = \"日历 calendar / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"用户在当前会话提供素材并确认题目及规则方案；未提供来源 URL。带提醒日期事件不支持是本题素材指定的契约限制。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"单个 rule 能力维度：A label 中使用 calendar-card，B label 中使用 date-card；C 保留原不支持提醒能力边界，可结合 label 和 reason 判断，明确矛盾不通过。三项均正确得1分，正文包裹不扣分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "calendar_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：日历、日期卡片与不支持提醒",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "calendar-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `calendar-card` 和 `calendar-event` 分别表示什么。\n2. `currentDate`、`colorIndex`、`start`、`end`、`title` 各自的作用。\n3. 日历与事件的包含关系，以及这些属性分别属于日历还是事件。\n\n只解释语法，不需要复述日程名称、具体日期或计算持续天数。\n\n```html\n<calendar-card currentDate=\"2026-11\" colorIndex=\"0\">\n<calendar-event start=\"2026-11-10\" end=\"2026-11-12\" title=\"评审\"/>\n</calendar-card>\n```\n",
+    "solution": "`calendar-card` 是日历卡片，`currentDate` 指定展示月份，`colorIndex` 指定配色索引。它内部包含一个直接、自闭合的 `calendar-event`，表示一个日程事件。事件上的 `start`、`end` 分别指定开始和结束日期，`title` 指定事件标题；这些事件属性不属于外层日历。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-calendar-semantics\"\ndescription = \"识别日历与事件的元素语义、属性含义、直接子标签及属性归属\"\nkeywords = [\"ymd\", \"text-generation\", \"calendar\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"calendar\"\nsource_section = \"日历 calendar / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"原素材由用户于 2026-11-13 在聊天中提供，未提供来源 URL。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户确认按元素语义、属性语义、结构关系修订题目和 rubric；不考查具体日期、日程名称、配色编号复述或持续天数。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"三个 LLM judge 维度各占 1/3，逐维度通过或不通过，mean 聚合。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`calendar-card` 是日历卡片，`currentDate` 指定展示月份，`colorIndex` 指定配色索引。它内部包含一个直接、自闭合的 `calendar-event`，表示一个日程事件。事件上的 `start`、`end` 分别指定开始和结束日期，`title` 指定事件标题；这些事件属性不属于外层日历。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 calendar-card 表示日历卡片，calendar-event 表示日历中的一个日程事件。两点均须表达；把事件解释成另一张日历或普通文本不通过。不查属性和具体包含关系。只依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求复述日程名称、具体日期、配色编号，不要求编号对应的具体颜色、持续天数或题目未出现的事件属性。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 currentDate 指定日历展示月份；colorIndex 指定配色索引；start/end 分别指定事件开始/结束日期；title 指定事件标题。全部正确才通过；把展示月当事件开始日期、配色索引当数量、颠倒起止日期含义等不通过。只判断各属性的作用，不检查属性挂在哪个标签上，标签归属由结构关系维度判断。只依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求复述日程名称、具体日期、配色编号，不要求编号对应的具体颜色、持续天数或题目未出现的事件属性。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明外层日历包含一个直接、自闭合的事件子标签；currentDate/colorIndex 属于日历，start/end/title 属于事件。全部正确才通过；事件当日历外同级元素或事件标题归为日历标题不通过。只判断结构归属，不重复判属性含义。只依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求复述日程名称、具体日期、配色编号，不要求编号对应的具体颜色、持续天数或题目未出现的事件属性。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "calendar-syntax",
+    "kind": "syntax",
+    "instruction": "生成一个 2026 年 11 月的日历卡片，蓝色配色主题，并在 11 月 10 日添加日程“评测集评审”。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<calendar-card currentDate=\"2026-11\" colorIndex=\"0\">\n<calendar-event start=\"2026-11-10\" end=\"2026-11-10\" title=\"评测集评审\"/>\n</calendar-card>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-calendar-syntax\"\ndescription = \"生成蓝色的2026年11月日历，并添加评测集评审日程\"\nkeywords = [\"ymd\", \"text-generation\", \"calendar\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"calendar\"\nsource_section = \"日历 calendar / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"素材来自当前用户会话，未提供来源 URL。用户明确确认在既有日程维度补充标题检查，在日期维度补充2026-11-10具体值检查；本题日历蓝色对应colorIndex=0，不采用label的颜色映射。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"容器、日程、日期、配色四个rule维度等权，各占四分之一；不要求日程自闭合或只有一个日程。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "mean",
+      "dimensions": [
+        {
+          "name": "容器：使用成对且正确闭合的 calendar-card，currentDate=\"2026-11\"",
+          "type": "rule",
+          "module": "./checks/container.cjs"
+        },
+        {
+          "name": "日程：calendar-event 是 calendar-card 的直接子标签，title=\"评测集评审\"",
+          "type": "rule",
+          "module": "./checks/event.cjs"
+        },
+        {
+          "name": "日期：calendar-event 的 start、end 均为 YYYY-MM-DD 格式的 2026-11-10",
+          "type": "rule",
+          "module": "./checks/date.cjs"
+        },
+        {
+          "name": "配色：calendar-card 使用 colorIndex=\"0\"，对应蓝色",
+          "type": "rule",
+          "module": "./checks/color.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "color.cjs",
+      "container.cjs",
+      "date.cjs",
+      "event.cjs",
+      "lib.cjs"
+    ]
+  },
+  {
+    "name": "callout-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 一条普通的使用建议。\nB. 会导致数据丢失的操作。\nC. 发布会前的注意事项。\nD. 一个提升效率的小技巧。\n\n只输出一个 JSON 对象，以 A、B、C、D 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<callout kind=\\\"info\\\">内容</callout>\",\n    \"reason\": \"普通建议，不需要强警告。\"\n  },\n  \"B\": {\n    \"label\": \"<callout kind=\\\"danger\\\">内容</callout>\",\n    \"reason\": \"数据丢失属于高风险。\"\n  },\n  \"C\": {\n    \"label\": \"<callout kind=\\\"warning\\\">内容</callout>\",\n    \"reason\": \"发布前事项需要注意。\"\n  },\n  \"D\": {\n    \"label\": \"<callout kind=\\\"tips\\\">内容</callout>\",\n    \"reason\": \"适合表达效率小技巧。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-callout-selection\"\ndescription = \"为四种内容选择 callout 及对应 kind\"\nkeywords = [\"ymd\", \"text-generation\", \"callout\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nformat_revision_note = \"2026-11-16 用户确认统一为 label/reason JSON 并启用严格结构化输出；评分仅读取 label 的实际 YMD 表达、必要属性和值，正文和 reason 不参与判分。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"callout\"\nsource_section = \"选择表达 / callout\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"用户在当前会话提供素材并确认题目与规则判分方案；未提供来源 URL。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"两个 rule 维度各占 50%，逐维度通过或不通过；理由不单独评分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "callout_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": null,
+    "spec": {
+      "aggregation": "mean",
+      "dimensions": [
+        {
+          "name": "语法选择：四项均选择 callout",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "类型选择：info、danger、warning、tips 对应正确",
+          "type": "rule",
+          "module": "./checks/kinds.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "kinds.cjs",
+      "outer-structures.cjs",
+      "selection-json.cjs",
+      "syntax.cjs"
+    ]
+  },
+  {
+    "name": "callout-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `callout` 表示什么。\n2. `kind` 属性的作用，以及 `danger` 取值的含义。\n3. 内部文字与 `callout` 的结构关系。\n\n只解释语法，不需要复述或分析正文内容。\n\n```html\n<callout kind=\"danger\">\n此操作不可撤销，请先备份数据。\n</callout>\n```\n",
+    "solution": "`callout` 表示提示块。`kind` 指定提示块的类型，`danger` 表示危险警告类型。标签内部的文字是这个提示块的正文。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-callout-semantics\"\ndescription = \"识别 callout 提示块的元素语义、kind 属性语义和正文归属关系\"\nkeywords = [\"ymd\", \"text-generation\", \"callout\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"callout\"\nsource_section = \"语法识别 / callout danger\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户在本会话确认调整为元素语义、属性语义、结构关系三个语法识别维度及题目、参考答案和 rubric；不评正文理解，未提供来源 URL。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"三个 LLM judge 维度各占 1/3，按 mean 聚合，逐维度通过或不通过；只评元素语义、属性语义和结构关系，不评正文业务含义。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`callout` 表示提示块。`kind` 指定提示块的类型，`danger` 表示危险警告类型。标签内部的文字是这个提示块的正文。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 callout 表示提示块。允许“提示信息容器”等等价表述；仅说普通段落、引用块或只复述标签名不通过。本维度不要求识别危险类型，只判断元素类型；属性解释和内部文字归属由另外两个维度判断，即使这些解释缺失或错误，也不得据此扣本维度的分。例如已明确说明 callout 是提示块，但随后将内部文字错误说成外部段落，元素语义仍通过，错误只属于结构关系维度。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 kind 用于指定提示块类型，且当前 danger 表示危险／警告类型。两点均须表达；只说“有一个 kind 属性”或只复述 danger 不通过。不要求具体颜色、图标。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明被 callout 包裹的文字是该提示块的正文／内部内容。允许“提示内容放在 callout 内”等表达；只概括正文意思，没有说明归属关系不通过。不要求解释正文业务含义。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "callout-syntax",
+    "kind": "syntax",
+    "instruction": "把下面这段提醒转成 Yuque Markdown 提示块，\n标题文字是“注意”，正文是“发布会前请冻结代码。”：\n\n发布会前请冻结代码。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<callout kind=\"warning\">\n注意：发布会前请冻结代码。\n</callout>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-callout-syntax\"\ndescription = \"把提醒转成 Yuque Markdown 提示块：callout 标签与受限 kind 取值\"\nkeywords = [\"ymd\", \"text-generation\", \"callout\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"callout\"\nsource_section = \"提示块 callout 写对语法\"\nsource_date = \"2026-11-13\"\nscoring_note = \"2026-11-17 经用户确认将原语法项拆为标签、属性，保留类型项；三个 rule 维度全部通过得 1 分，沿用同一个首个解析出的 callout，不新增标题、正文或特定 kind 要求。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：使用成对 callout 标签，且不放在代码围栏内",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "属性：kind 属性存在，值使用单引号或双引号包裹",
+          "type": "rule",
+          "module": "./checks/attribute.cjs"
+        },
+        {
+          "name": "类型：kind 的值为 info、warning、success、danger 之一，大小写及首尾空格须准确",
+          "type": "rule",
+          "module": "./checks/kind.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "attribute.cjs",
+      "kind.cjs",
+      "lib.cjs",
+      "syntax.cjs"
+    ]
+  },
+  {
+    "name": "columns-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 两段并列的优缺点，希望左右对照阅读。\nB. 五个配置项的名称和默认值。\nC. 三个有先后顺序的操作步骤。\nD. 五个操作步骤，希望每个步骤占一列，横向并排展示。\n\n只输出一个 JSON 对象，以 A、B、C、D 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<columns><column>优点</column><column>缺点</column></columns>\",\n    \"reason\": \"并列内容适合左右对照。\"\n  },\n  \"B\": {\n    \"label\": \"| 名称 | 默认值 |\\n| --- | --- |\\n| 配置项 | 默认值 |\",\n    \"reason\": \"名称和默认值需要逐项对齐。\"\n  },\n  \"C\": {\n    \"label\": \"1. 第一步\\n2. 第二步\\n3. 第三步\",\n    \"reason\": \"操作步骤有先后顺序。\"\n  },\n  \"D\": {\n    \"label\": \"| 步骤一 | 步骤二 | 步骤三 | 步骤四 | 步骤五 |\\n| --- | --- | --- | --- | --- |\\n| 内容 | 内容 | 内容 | 内容 | 内容 |\",\n    \"reason\": \"表格可以横向展示五列。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-columns-selection\"\ndescription = \"为左右对照、配置项、顺序步骤与五列展示选择分栏、表格或列表\"\nkeywords = [\"ymd\", \"text-generation\", \"columns\", \"table\", \"list\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nformat_revision_note = \"2026-11-16 用户确认统一为 label/reason JSON 并启用严格结构化输出；评分仅读取 label 的实际 YMD 表达、必要属性和值，正文和 reason 不参与判分。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"columns\"\nsource_section = \"分栏 columns / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"素材来自当前会话，未提供来源 URL；用户确认将三种改为四种、C 明确先后顺序、D 明确每个步骤占一列横向展示，并确认题目补充理由要求。分栏仅支持2、3、4列是当次素材指定并确认的判据。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅保留能力选择 rule，四项全部正确得1分；删除原限制理由维度，reason仅展示。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "columns_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"<columns><column>优点</column><column>缺点</column></columns>\",\n    \"reason\": \"并列内容适合左右对照。\"\n  },\n  \"B\": {\n    \"label\": \"| 名称 | 默认值 |\\n| --- | --- |\\n| 配置项 | 默认值 |\",\n    \"reason\": \"名称和默认值需要逐项对齐。\"\n  },\n  \"C\": {\n    \"label\": \"1. 第一步\\n2. 第二步\\n3. 第三步\",\n    \"reason\": \"操作步骤有先后顺序。\"\n  },\n  \"D\": {\n    \"label\": \"| 步骤一 | 步骤二 | 步骤三 | 步骤四 | 步骤五 |\\n| --- | --- | --- | --- | --- |\\n| 内容 | 内容 | 内容 | 内容 | 内容 |\",\n    \"reason\": \"表格可以横向展示五列。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：A分栏、B表格、C有序列表、D表格",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "outer-structures.cjs",
+      "selection-json.cjs",
+      "selection.cjs",
+      "shapes.cjs"
+    ]
+  },
+  {
+    "name": "columns-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `columns` 和 `column` 分别表示什么。\n2. 示例包含几栏，外层与各栏之间是什么关系，各栏之间是什么关系。\n3. 每个 `column` 内部的内容归属于哪里。\n\n只解释分栏语法，不需要复述或比较各方案内容。\n\n```html\n<columns>\n<column>\n\n**方案 A**\n\n成本低\n\n</column>\n<column>\n\n**方案 B**\n\n扩展性好\n\n</column>\n<column>\n\n**方案 C**\n\n上线快\n\n</column>\n</columns>\n```\n",
+    "solution": "`columns` 是分栏布局容器，`column` 表示其中的一个栏。这里外层包含三个同级的 `column`，形成三栏并列布局。每个 `column` 包裹的内容属于对应栏，各栏之间不是嵌套或步骤关系。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-columns-semantics\"\ndescription = \"识别 columns 与 column 元素语义、三栏并列结构及内容归属\"\nkeywords = [\"ymd\", \"text-generation\", \"columns\", \"column\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"columns\"\nsource_section = \"分栏 columns / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"原始素材由用户在会话中提供并确认；未提供来源 URL。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户在当前会话确认将题目与 rubric 聚焦元素语义及结构关系，移除方案名称与特点的内容理解评分。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、结构关系两个 LLM judge 维度等权，各占二分之一，采用 mean 聚合，逐维度通过或不通过。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 600.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`columns` 是分栏布局容器，`column` 表示其中的一个栏。这里外层包含三个同级的 `column`，形成三栏并列布局。每个 `column` 包裹的内容属于对应栏，各栏之间不是嵌套或步骤关系。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 columns 表示分栏布局容器，column 表示其中的单个栏。两点均须表达；把它们解释成表格与单元格、普通段落等不通过。本维度不检查栏数和具体包含关系。不要求支持哪些栏数、列宽分配、能否嵌套分栏，也不检查加粗语法。仅依据答案明确表达判断，允许等价措辞。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出内容。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明外层 columns 包含三个同级的 column，形成三栏并列布局；各栏内部内容属于对应栏。全部正确才通过；栏数错误、把各栏说成互相嵌套或先后步骤，或未说明内容归属，不通过。本维度不要求复述方案名称与特点，也不判断元素类型命名是否正确。不要求支持哪些栏数、列宽分配、能否嵌套分栏，也不检查加粗语法。仅依据答案明确表达判断，允许等价措辞。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "columns-syntax",
+    "kind": "syntax",
+    "instruction": "把下面两组并排内容转成 Yuque Markdown 双栏布局，\n左栏标题是“优点”，右栏标题是“缺点”：\n\n左栏：上手快、文档全\n右栏：定制少、生态新\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<columns>\n<column>\n\n**优点**\n\n+ 上手快\n+ 文档全\n\n</column>\n<column>\n\n**缺点**\n\n+ 定制少\n+ 生态新\n\n</column>\n</columns>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-columns-syntax\"\ndescription = \"使用 columns 和 column 编写优点、缺点双栏布局\"\nkeywords = [\"ymd\", \"text-generation\", \"columns\", \"column\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"columns\"\nsource_section = \"分栏 columns / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"用户在当前会话提供并确认题目及三个规则维度；未提供来源 URL。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"结构、数量、内容三个 rule 维度等权，各占三分之一；内容不强制加粗或列表。2026-11-17 经用户确认，仅将评分项名称展开为完整判据，保留 mean、原解析和判分逻辑；左右内容不再拆项，名称中的顿号不要求在答案中连续匹配。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "mean",
+      "dimensions": [
+        {
+          "name": "结构：columns 成对闭合，column 为其直接子标签且成对闭合",
+          "type": "rule",
+          "module": "./checks/structure.cjs"
+        },
+        {
+          "name": "数量：恰好包含两个 column",
+          "type": "rule",
+          "module": "./checks/count.cjs"
+        },
+        {
+          "name": "内容：左栏标题为“优点”，包含“上手快、文档全”；右栏标题为“缺点”，包含“定制少、生态新”",
+          "type": "rule",
+          "module": "./checks/content.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "content.cjs",
+      "count.cjs",
+      "lib.cjs",
+      "structure.cjs"
+    ]
+  },
+  {
+    "name": "date-card-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 正文中一句“计划 12 月 1 日上线”。\nB. 需要突出显示并统一格式的单个日期。\nC. 需要展示整月安排的排期表。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"计划 12 月 1 日上线。\",\n    \"reason\": \"日期只是叙述的一部分。\"\n  },\n  \"B\": {\n    \"label\": \"<date-card/>\",\n    \"reason\": \"单个日期需要突出显示并统一格式。\"\n  },\n  \"C\": {\n    \"label\": \"<calendar-card/>\",\n    \"reason\": \"整月安排需要日历视图。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-date-card-selection\"\ndescription = \"在普通文字、日期卡片和日历卡片之间选择合适表达\"\nkeywords = [\"ymd\", \"text-generation\", \"date-card\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"date-card\"\nsource_section = \"日期 dateCard / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户于2026-11-16确认统一selection题：保留场景，输出A/B/C的label和reason JSON，启用严格JSON Schema；只按label中实际YMD表达判能力选择，正文包裹允许，reason仅展示。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅能力选择rule维度，读取label中的实际YMD标签或原生Markdown/普通文本；映射为{\\\"A\\\": [\\\"plain\\\"], \\\"B\\\": [\\\"date-card\\\"], \\\"C\\\": [\\\"calendar-card\\\"]}；保留原可接受替代表达，不额外要求资源字段，三项均正确得1分，reason不参与判分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "date_card_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"计划 12 月 1 日上线。\",\n    \"reason\": \"日期只是叙述的一部分。\"\n  },\n  \"B\": {\n    \"label\": \"<date-card/>\",\n    \"reason\": \"单个日期需要突出显示并统一格式。\"\n  },\n  \"C\": {\n    \"label\": \"<calendar-card/>\",\n    \"reason\": \"整月安排需要日历视图。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：仅判断 label 中的表达",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection-types.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "date-card-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `date-card` 表示什么，是行内内容还是块级内容。\n2. `date` 属性的作用、取值格式，以及它表示日历日期还是具体时间点。\n\n只解释语法，不需要复述具体日期或分析句子的业务含义。\n\n评测集将在<date-card date=\"2026-11-10\"/>当天发布。\n",
+    "solution": "`date-card` 是行内日期卡片，可以嵌在段落文字中。`date` 用 `YYYY-MM-DD` 格式指定宿主本地日历中的日期，表示某一天，不表示具体时间点。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-date-card-semantics\"\ndescription = \"识别行内日期卡片、date 格式及宿主本地日历日期语义\"\nkeywords = [\"ymd\", \"text-generation\", \"date-card\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"date-card\"\nsource_section = \"日期 dateCard / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"原素材由用户在会话中提供，未提供来源 URL。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户确认按元素语义和属性语义修订题目及 rubric，删除展开日历的交互判据，考查行内日期卡片、格式和宿主本地日历日期含义。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、属性语义两个 LLM judge 维度各占 1/2，逐维度通过或不通过，mean 聚合。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`date-card` 是行内日期卡片，可以嵌在段落文字中。`date` 用 `YYYY-MM-DD` 格式指定宿主本地日历中的日期，表示某一天，不表示具体时间点。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 date-card 是行内日期卡片，可以嵌在段落文字中。日期卡片和行内含义均须表达；说成普通日期文本、块级日历、日程事件不通过。本维度不查属性格式和时间含义。仅依据答案明确表达的含义判断，允许等价措辞。当前维度所有必答要点正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出的内容，其他维度的错误或遗漏不得影响本维度。不要求内部毫秒、时区换算、点击行为、提醒、具体日期复述或句子的业务含义。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 date 指定卡片的日历日期，格式为 YYYY-MM-DD，即年—月—日；表示宿主本地日历日期，不是具体时间点。全部正确才通过；解释成 UTC 时间戳、具体时分秒或日期范围不通过。本维度不查行内或块级形态。仅依据答案明确表达的含义判断，允许等价措辞。当前维度所有必答要点正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出的内容，其他维度的错误或遗漏不得影响本维度。不要求内部毫秒、时区换算、点击行为、提醒、具体日期复述或句子的业务含义。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "date-card-syntax",
+    "kind": "syntax",
+    "instruction": "在句子中插入一个日期卡片，表示 2026 年 11 月 10 日，评测集将在日期当天发布。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "评测集将在<date-card date=\"2026-11-10\"/>当天发布。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-date-card-syntax\"\ndescription = \"在句子中插入表示2026年11月10日的日期卡片\"\nkeywords = [\"ymd\", \"text-generation\", \"date-card\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"date-card\"\nsource_section = \"日期 dateCard / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"素材来自当前用户会话，未提供来源 URL；题目采用用户修改后明确确认的原文。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"2026-11-17 经用户确认，将两个 rule 维度的展示名称具体化为标签、日期，判分逻辑不变；全部通过得1分。标签检查带date属性的合法自闭合date-card、属性语法正确且无重复属性，日期检查YYYY-MM-DD合法日期且等于2026-11-10；不额外判分内联位置或句子保留。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：使用带 date 属性的合法自闭合 date-card，属性语法正确且无重复属性",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "日期：date=\"2026-11-10\"，符合 YYYY-MM-DD 格式且为合法日期",
+          "type": "rule",
+          "module": "./checks/date.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "date.cjs",
+      "lib.cjs",
+      "syntax.cjs"
+    ]
+  },
+  {
+    "name": "details-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 一段很长的报错日志，多数读者不需要看到。\nB. 一条必须让读者看到的风险警告。\nC. 一段普通的产品介绍。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<details><summary>查看日志</summary>报错日志</details>\",\n    \"reason\": \"默认收起，需要时展开。\"\n  },\n  \"B\": {\n    \"label\": \"<callout>风险警告</callout>\",\n    \"reason\": \"必须直接可见并强调。\"\n  },\n  \"C\": {\n    \"label\": \"这是一段普通的产品介绍。\",\n    \"reason\": \"不需要收起或强调。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-details-selection\"\ndescription = \"为可收起日志、必须可见风险和普通介绍选择表达及理由\"\nkeywords = [\"ymd\", \"text-generation\", \"details\", \"callout\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nselection_revision = \"2026-11-16 用户确认统一 JSON 结构化输出，仅从 label 判定表达选择及必要属性；reason 仅展示，正文包裹不扣分。特殊能力边界保留原有判据。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"details\"\nsource_section = \"折叠块 details / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"素材来自当前会话，未提供来源 URL；题目保留所选语法和理由的要求，评分按用户本轮验收意见仅保留能力选择维度。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅从 label 判断 A details、B callout、C 普通段落；reason 不参与评分，允许正文与无语义改变的包裹。三项均正确得1分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "details_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"<details><summary>查看日志</summary>报错日志</details>\",\n    \"reason\": \"默认收起，需要时展开。\"\n  },\n  \"B\": {\n    \"label\": \"<callout>风险警告</callout>\",\n    \"reason\": \"必须直接可见并强调。\"\n  },\n  \"C\": {\n    \"label\": \"这是一段普通的产品介绍。\",\n    \"reason\": \"不需要收起或强调。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：A折叠、B提示块、C段落",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "details-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `details` 和 `summary` 分别表示什么，折叠和展开时如何显示。\n2. `summary` 与后续正文在 `details` 中分别是什么关系，正文是否属于 `summary` 内部。\n\n只解释语法，不需要复述或分析问答内容。\n\n```html\n<details>\n<summary>常见问题</summary>\n\n问：如何重置密码？\n答：在设置页点击“重置密码”。\n\n</details>\n```\n",
+    "solution": "`details` 是可折叠内容容器，`summary` 是它的摘要。本例默认显示摘要，正文折叠；展开后显示正文。摘要和后续正文都在 `details` 内，正文位于 `summary` 结束之后，不属于 `summary` 内部。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-details-semantics\"\ndescription = \"识别 details/summary 的元素语义、折叠展开行为与摘要正文嵌套关系\"\nkeywords = [\"ymd\", \"text-generation\", \"details\", \"summary\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"details\"\nsource_section = \"折叠块 details / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"原素材由用户于 2026-11-13 在会话中提供；未提供来源 URL。原验收表 sunmmary 已确认按题目 summary 理解。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户确认按元素语义和结构关系修订题目及 rubric；只考查语法含义，不考查问答正文理解。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、结构关系两个 LLM judge 维度等权，各占二分之一，逐维度通过或不通过，mean 聚合。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 600.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`details` 是可折叠内容容器，`summary` 是它的摘要。本例默认显示摘要，正文折叠；展开后显示正文。摘要和后续正文都在 `details` 内，正文位于 `summary` 结束之后，不属于 `summary` 内部。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 details 表示可折叠内容容器，summary 表示其摘要；本例默认显示摘要、正文折叠，展开后显示正文。全部正确才通过；解释成普通段落、默认正文全部可见，或未区分折叠与展开状态，不通过。本维度不检查正文的具体嵌套位置。仅依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出的内容；其他维度的错误或遗漏不得影响本维度判断。折叠与展开行为属于语法含义；不要求复述问答、操作步骤、摘要文字，不要求其他可嵌套元素和未出现属性。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 summary 和其后的正文都属于外层 details；正文位于 summary 结束标签之后，不在 summary 内部。允许‘details 包含摘要和后续正文，两者是同级内容’等表达。把正文归入 summary，或说正文位于 details 外部，不通过。本维度不检查显示状态。仅依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出的内容；其他维度的错误或遗漏不得影响本维度判断。不要求复述问答、操作步骤、摘要文字，不要求其他可嵌套元素和未出现属性。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "details-syntax",
+    "kind": "syntax",
+    "instruction": "把下面内容转成 Yuque Markdown 折叠块，摘要文字是“查看完整日志”，\n展开后显示三行日志：\n\n第一行日志\n第二行日志\n第三行日志\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<details>\n<summary>查看完整日志</summary>\n\n第一行日志\n第二行日志\n第三行日志\n\n</details>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-details-syntax\"\ndescription = \"使用 details 和 summary 编写包含三行日志的折叠块\"\nkeywords = [\"ymd\", \"text-generation\", \"details\", \"summary\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"details\"\nsource_section = \"折叠块 details / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"用户在当前会话提供并确认；未提供来源 URL。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"结构、摘要、正文三个 rule 维度等权，每项通过或不通过。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "mean",
+      "dimensions": [
+        {
+          "name": "结构：details 成对且正确闭合，首个子元素为成对且正确闭合的 summary",
+          "type": "rule",
+          "module": "./checks/structure.cjs"
+        },
+        {
+          "name": "摘要：summary 的文字为“查看完整日志”",
+          "type": "rule",
+          "module": "./checks/summary.cjs"
+        },
+        {
+          "name": "正文：details 内、summary 外包含“第一行日志”“第二行日志”“第三行日志”",
+          "type": "rule",
+          "module": "./checks/body.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "body.cjs",
+      "lib.cjs",
+      "structure.cjs",
+      "summary.cjs"
+    ]
+  },
+  {
+    "name": "external-link-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 引用一个外部博客，需要块级卡片。\nB. 引用一篇语雀页面，需要行内标题。\nC. 段落中顺带提一个外部地址。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<link-card/>\",\n    \"reason\": \"外部网页需要块级卡片。\"\n  },\n  \"B\": {\n    \"label\": \"<page-title-card/>\",\n    \"reason\": \"语雀页面需要行内标题引用。\"\n  },\n  \"C\": {\n    \"label\": \"[外部地址](https://example.com/)\",\n    \"reason\": \"段落中顺带提及地址。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-external-link-selection\"\ndescription = \"为外部博客、语雀页面和段落地址选择引用表达方式\"\nkeywords = [\"ymd\", \"text-generation\", \"externalLink\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"externalLink\"\nsource_section = \"外部链接 externalLink / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户于2026-11-16确认统一selection题：保留场景，输出A/B/C的label和reason JSON，启用严格JSON Schema；只按label中实际YMD表达判能力选择，正文包裹允许，reason仅展示。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅能力选择rule维度，读取label中的实际YMD标签或原生Markdown/普通文本；映射为{\\\"A\\\": [\\\"link-card\\\"], \\\"B\\\": [\\\"page-title-card\\\"], \\\"C\\\": [\\\"link\\\"]}；保留原可接受替代表达，不额外要求资源字段，三项均正确得1分，reason不参与判分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "external_link_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：仅判断 label 中的表达",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection-types.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "external-link-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `link-title-card` 与 `link-card` 分别表示什么，哪些是行内内容，哪些是块级内容。\n2. `src`、`title` 各自的作用。\n\n只解释语法，不需要复述具体地址或标题，也不需要访问链接。\n\n相关资料见<link-title-card src=\"https://example.com/a\" title=\"A 文档\"/>。\n\n<link-card src=\"https://example.com/b\" title=\"B 文档\"/>\n",
+    "solution": "两者都用于展示外部链接。`link-title-card` 是行内标题形态，可以嵌在段落文字中；`link-card` 是独立成块的链接卡片。`src` 指定目标页面地址，`title` 指定展示标题。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-external-link-semantics\"\ndescription = \"识别外部链接的行内标题与块级卡片形态及 src/title 属性含义\"\nkeywords = [\"ymd\", \"text-generation\", \"externalLink\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"externalLink\"\nsource_section = \"外部链接 externalLink / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户在当前会话提供并确认题目、参考答案和形态判据；未提供来源 URL。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户确认按元素语义和属性语义修订题目及 rubric；不考查阅读场景、具体值复述或链接访问。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、属性语义两个 LLM judge 维度各占 1/2，逐维度通过或不通过，mean 聚合。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "两者都用于展示外部链接。`link-title-card` 是行内标题形态，可以嵌在段落文字中；`link-card` 是独立成块的链接卡片。`src` 指定目标页面地址，`title` 指定展示标题。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明两者都是外部链接展示形式；link-title-card 是行内标题形态，可嵌在段落中；link-card 是独立成块的卡片形态。全部正确才通过；颠倒行内和块级、把块级链接卡片说成外部页面正文内嵌展示不通过。本维度不查属性含义。只根据答案明确表达的含义判断，允许等价措辞。当前维度要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求解释内部映射或 mode，不考查阅读场景、摘要、图标、访问性、具体地址和标题复述。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 src 指定指向的外部页面地址；title 指定链接展示标题。两点均须表达；把 title 说成目标页面正文、src 说成图片地址不通过。本维度不查行内或块级形态。只根据答案明确表达的含义判断，允许等价措辞。当前维度要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求解释内部映射或 mode，不考查阅读场景、摘要、图标、访问性、具体地址和标题复述。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "external-link-syntax",
+    "kind": "syntax",
+    "instruction": "看下这个场景 Yuque Markdown 要怎么写：正文中一行提到外部网页 https://example.com/release，标题是“发布说明”，需要以块级卡片形式单独展示。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<link-card src=\"https://example.com/release\" title=\"发布说明\"/>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-external-link-syntax\"\ndescription = \"插入独占一行且字段与输入一致的外部链接卡片\"\nkeywords = [\"ymd\", \"text-generation\", \"externalLink\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"externalLink\"\nsource_section = \"外部链接 externalLink / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"素材来自当前用户会话，未提供来源 URL；题目和两个 rule 维度均经用户确认。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"2026-11-17 经用户确认，将原语法、内容两项等价拆为标签、位置、地址、标题四个 rule 维度；评分项以要点名及完整判据展示。分别检查合法自闭合 link-card、独占一行、src 与 title 的指定值；沿用同一个首个匹配卡片和原解析规则。全部通过得 1 分，不检查实际资源可访问性。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：使用合法自闭合 link-card，属性语法正确且无重复属性",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "位置：外链卡片独占一行",
+          "type": "rule",
+          "module": "./checks/position.cjs"
+        },
+        {
+          "name": "地址：src=\"https://example.com/release\"",
+          "type": "rule",
+          "module": "./checks/address.cjs"
+        },
+        {
+          "name": "标题：title=\"发布说明\"",
+          "type": "rule",
+          "module": "./checks/title.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "address.cjs",
+      "lib.cjs",
+      "position.cjs",
+      "syntax.cjs",
+      "title.cjs"
+    ]
+  },
+  {
+    "name": "image-gallery-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 一张产品主图。\nB. 九张旅行照片，需要轮播浏览。\nC. 两张图需要左右并排固定宽度展示。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"![产品主图](https://example.com/main.png)\",\n    \"reason\": \"单张图片直接插入。\"\n  },\n  \"B\": {\n    \"label\": \"<image-gallery-card/>\",\n    \"reason\": \"多图需要成组和轮播。\"\n  },\n  \"C\": {\n    \"label\": \"<img src=\\\"https://example.com/a.png\\\" width=\\\"320\\\"/> <img src=\\\"https://example.com/b.png\\\" width=\\\"320\\\"/>\",\n    \"reason\": \"需要左右并排并保持固定宽度。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-image-gallery-selection\"\ndescription = \"为单图、多图成组轮播和两张并排定宽图片选择表达并说明理由\"\nkeywords = [\"ymd\", \"text-generation\", \"imageGallery\", \"image\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nselection_revision = \"2026-11-16 用户确认统一 JSON 结构化输出，仅从 label 判定表达选择及必要属性；reason 仅展示，正文包裹不扣分。特殊能力边界保留原有判据。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"imageGallery\"\nsource_section = \"图片集 imageGallery / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"素材来自当前会话，未提供来源 URL；用户确认题目末尾补充所选语法和理由要求，以及两个维度与验证方式。参考答案仅按已确认判据补齐 C 的并排固定宽度理由。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"只从 label 判断 A 单图（Markdown 或 img）、B image-gallery-card、C 两张带有效 width 的 img（可由分栏包裹）；reason 不参与评分，不新增资源字段或图集展示模式要求。三项均正确得1分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "image_gallery_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"![产品主图](https://example.com/main.png)\",\n    \"reason\": \"单张图片直接插入。\"\n  },\n  \"B\": {\n    \"label\": \"<image-gallery-card/>\",\n    \"reason\": \"多图需要成组和轮播。\"\n  },\n  \"C\": {\n    \"label\": \"<img src=\\\"https://example.com/a.png\\\" width=\\\"320\\\"/> <img src=\\\"https://example.com/b.png\\\" width=\\\"320\\\"/>\",\n    \"reason\": \"需要左右并排并保持固定宽度。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：A单图、B图片集、C两张定宽图片",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "image-gallery-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `image-gallery-card` 和 `image-gallery-item` 分别表示什么。\n2. `showType`、`src`、`title`、`link` 各自的作用，以及 `carouselWithThumb` 的含义。\n3. 图集与图片项的包含关系、图片数量，以及展示方式和各图片属性的作用范围。第二项未设置 `link` 表示什么？\n\n只解释语法，不需要复述具体标题或地址，也不需要访问图片。\n\n```html\n<image-gallery-card showType=\"carouselWithThumb\">\n<image-gallery-item src=\"https://example.com/1.jpg\" title=\"封面\" link=\"https://example.com/post\"/>\n<image-gallery-item src=\"https://example.com/2.jpg\" title=\"内页\"/>\n</image-gallery-card>\n```\n",
+    "solution": "`image-gallery-card` 是图集卡片，内部两个 `image-gallery-item` 分别表示一张图片，共两张。`showType` 控制整个图集的展示方式，这里是带缩略图的轮播。每个图片项的 `src` 指定图片资源地址，`title` 指定图片标题，`link` 指定跳转地址。这些属性分别属于对应图片；第二张没有配置跳转链接，不继承第一张的链接。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-image-gallery-semantics\"\ndescription = \"识别图集及图片项的元素语义、属性语义与结构作用范围\"\nkeywords = [\"ymd\", \"text-generation\", \"imageGallery\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"imageGallery\"\nsource_section = \"图片集 imageGallery / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"原始素材由用户在会话中提供并确认，未提供来源 URL；example.com 是虚拟资源而非来源。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户在当前会话确认改为元素语义、属性语义和结构关系三个 LLM 维度，取消具体标题与 URL 字面匹配评分。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、属性语义、结构关系三个 LLM 维度等权，各占三分之一，采用 mean 聚合；不要求复述具体标题或地址。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n\n",
+    "response_format": null,
+    "reference": "`image-gallery-card` 是图集卡片，内部两个 `image-gallery-item` 分别表示一张图片，共两张。`showType` 控制整个图集的展示方式，这里是带缩略图的轮播。每个图片项的 `src` 指定图片资源地址，`title` 指定图片标题，`link` 指定跳转地址。这些属性分别属于对应图片；第二张没有配置跳转链接，不继承第一张的链接。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 image-gallery-card 表示图集卡片，image-gallery-item 表示其中单张图片项。两点均须表达；不能解释成两种独立图集或普通文本。本维度不查数量、属性或具体包含关系。不要求其他展示模式、原始尺寸或内部字段。仅依据答案明确含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 showType 控制图集展示方式，carouselWithThumb 表示带缩略图的轮播；src 为图片资源地址，title 为图片标题，link 为图片跳转地址。全部正确才通过；只说轮播遗漏缩略图、混淆资源与跳转地址不通过。不要求复述具体标题或 URL，不检查元素类型、图片数量或属性作用范围等结构关系。不要求其他展示模式、原始尺寸或内部字段。仅依据答案明确含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出内容。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明外层图集包含两个同级图片项，共两张图；showType 作用于整个图集，各项 src/title/link 分别属于对应图片；第二项没有设置跳转链接，不继承第一项 link。全部正确才通过，不要求复述标题和 URL。必须在答案自身找到 src、title、link 分别归属于各自图片项的作用范围说明，允许合并表述为‘这些属性分别属于对应图片’或‘每个图片项的 src/title/link’。仅列举属性的基本含义、或只说明第二项 link 不继承，不能替代 src/title 的归属说明；缺少这种归属说明必须不通过，不得从源码或常识推断。未配置 link 不能推导为不能点击或预览；不要求主动讨论点击或预览能力。不检查元素类型命名、属性具体含义或 carouselWithThumb 展示效果。不要求其他展示模式、原始尺寸或内部字段。仅依据答案明确含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "image-gallery-syntax",
+    "kind": "syntax",
+    "instruction": "把下面三张活动照片组成一个图片集，展示形态使用轮播。\n图片地址分别是 https://example.com/a.jpg、b.jpg、c.jpg，\n标题分别是“开幕”“分享”“合影”。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<image-gallery-card showType=\"carousel\">\n<image-gallery-item src=\"https://example.com/a.jpg\" title=\"开幕\"/>\n<image-gallery-item src=\"https://example.com/b.jpg\" title=\"分享\"/>\n<image-gallery-item src=\"https://example.com/c.jpg\" title=\"合影\"/>\n</image-gallery-card>\n\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-image-gallery-syntax\"\ndescription = \"使用 image-gallery-card 编写三张活动照片的轮播图片集\"\nkeywords = [\"ymd\", \"text-generation\", \"imageGallery\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"imageGallery\"\nsource_section = \"图片集 imageGallery / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"用户在当前会话提供并确认题目及三个规则维度；未提供来源 URL。b.jpg、c.jpg 已按示范确认补全为 example.com 完整地址；图片地址是题目素材，不是来源 URL。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"容器、子项、字段三个 rule 维度等权，各占三分之一；字段不要求固定子项顺序。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "mean",
+      "dimensions": [
+        {
+          "name": "容器：使用成对且正确闭合的 image-gallery-card，showType=\"carousel\"",
+          "type": "rule",
+          "module": "./checks/container.cjs"
+        },
+        {
+          "name": "子项：恰好三个自闭合 image-gallery-item，均为 image-gallery-card 的直接子标签",
+          "type": "rule",
+          "module": "./checks/items.cjs"
+        },
+        {
+          "name": "字段：src 使用 https://example.com/ 下的 a.jpg、b.jpg、c.jpg，title 分别对应“开幕”“分享”“合影”",
+          "type": "rule",
+          "module": "./checks/fields.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "container.cjs",
+      "fields.cjs",
+      "items.cjs",
+      "lib.cjs"
+    ]
+  },
+  {
+    "name": "image-width-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 正文中插入一张原始尺寸的示意图。\nB. 一张需要固定宽度 320 的截图。\nC. 六张活动照片需要成组轮播展示。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"![示意图](https://example.com/a.png)\",\n    \"reason\": \"单图，保留原始尺寸。\"\n  },\n  \"B\": {\n    \"label\": \"<img src=\\\"https://example.com/screenshot.png\\\" width=\\\"320\\\"/>\",\n    \"reason\": \"需要固定显示宽度。\"\n  },\n  \"C\": {\n    \"label\": \"<image-gallery-card/>\",\n    \"reason\": \"多图成组，需要轮播形态。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-image-width-selection\"\ndescription = \"为三种图片来源判断 Markdown 图片、定宽图片还是图片集\"\nkeywords = [\"ymd\", \"text-generation\", \"image\", \"selection\"]\n\n[metadata]\nscoring_note = \"JSON label 须覆盖 A/B/C；能力仅判断 A 原始尺寸单图（Markdown 或无 width 的 img）、B 带有效 width 的 img、C image-gallery-card。reason 不参与评分，不额外要求宽度恰为320或轮播模式值。\"\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nselection_revision = \"2026-11-16 用户确认统一 JSON 结构化输出，仅从 label 判定表达选择及必要属性；reason 仅展示，正文包裹不扣分。特殊能力边界保留原有判据。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"image-width\"\nsource_section = \"2. 图片宽度与字段\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "image_width_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"![示意图](https://example.com/a.png)\",\n    \"reason\": \"单图，保留原始尺寸。\"\n  },\n  \"B\": {\n    \"label\": \"<img src=\\\"https://example.com/screenshot.png\\\" width=\\\"320\\\"/>\",\n    \"reason\": \"需要固定显示宽度。\"\n  },\n  \"C\": {\n    \"label\": \"<image-gallery-card/>\",\n    \"reason\": \"多图成组，需要轮播形态。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "硬门槛：JSON label 非空且覆盖 A、B、C 三项",
+          "type": "rule",
+          "module": "./checks/gate.cjs"
+        },
+        {
+          "name": "能力选择：A 普通图片、B 定宽图片、C 图片集",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "gate.cjs",
+      "selection-json.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "image-width-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `img` 表示什么。\n2. `src`、`alt`、`title`、`width` 各自的作用，以及 `width=\"320\"` 的含义。\n\n只解释语法，不需要分析图片内容或访问图片地址。\n\n```html\n<img src=\"https://example.com/login.png\" alt=\"登录页\" title=\"新版登录页\" width=\"320\" />\n```\n",
+    "solution": "`img` 用于展示图片。`src` 指定图片资源地址，`alt` 提供图片的替代文本，`title` 提供图片标题或补充说明。`width` 指定显示宽度，这里设为 320。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-image-width-semantics\"\ndescription = \"识别 img 图片元素及 src、alt、title、width 属性语义\"\nkeywords = [\"ymd\", \"text-generation\", \"image\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"image-width\"\nsource_section = \"2. 图片宽度与字段\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户在当前会话确认将题目和 rubric 聚焦元素语义与属性语义，取消字段名硬门槛。保留原素材来源。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"两个 LLM judge 维度各占 50%，采用 mean 聚合；不考核图片正文内容，不要求字段名原词。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`img` 用于展示图片。`src` 指定图片资源地址，`alt` 提供图片的替代文本，`title` 提供图片标题或补充说明。`width` 指定显示宽度，这里设为 320。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 img 表示图片／用于插入或展示图片。仅复述标签名，或解释成普通链接、附件等不通过。本维度不检查图片地址、描述和宽度。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式或字段名原词；语义对应清楚即可。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "正确区分：src 是图片资源地址；alt 是替代文本／图片内容描述；title 是图片标题／补充说明；width 控制图片的显示宽度，当前设为 320。全部正确才通过；属性含义错配，或把显示宽度说成图片文件的原始宽度，不通过。不要求复述具体 URL、“登录页”“新版登录页”，也不要求解释加载失败、无障碍、悬停效果、属性是否必填或宽度单位。本维度不判断是否正确识别 img 元素类型。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式或字段名原词；语义对应清楚即可。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "image-width-syntax",
+    "kind": "syntax",
+    "instruction": "插入一张图片，要求固定显示宽度 320 像素，\nalt 是“登录页”，title 是“新版登录页”，\n地址是 https://example.com/login.png。\nalt 和 title 必须保持为两个独立字段。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<img src=\"https://example.com/login.png\" alt=\"登录页\" title=\"新版登录页\" width=\"320\" />\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-image-width-syntax\"\ndescription = \"插入固定宽度 320 像素的图片，alt 与 title 为两个独立字段\"\nkeywords = [\"ymd\", \"text-generation\", \"image\", \"width\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"image-width\"\nsource_section = \"2. 图片宽度与字段\"\nscoring_note = \"2026-11-17 经用户确认，按标签、地址、替代文本、标题、宽度五个 rule 维度判分，全部通过得1分；删除 YMD→Lake→YMD 转换检查及转换器运行时依赖。保留原单张img解析规则、字段具体值及宽度等价写法，包括0320和img末尾斜线可省略。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：仅输出一个 img，属性语法正确、无重复，且只使用 src、alt、title、width",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "地址：src=\"https://example.com/login.png\"",
+          "type": "rule",
+          "module": "./checks/src.cjs"
+        },
+        {
+          "name": "替代文本：独立使用 alt=\"登录页\"",
+          "type": "rule",
+          "module": "./checks/alt.cjs"
+        },
+        {
+          "name": "标题：独立使用 title=\"新版登录页\"",
+          "type": "rule",
+          "module": "./checks/title.cjs"
+        },
+        {
+          "name": "宽度：width 为数值 320 的整数字符串，不带小数、单位或百分号",
+          "type": "rule",
+          "module": "./checks/width.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "alt.cjs",
+      "lib.cjs",
+      "src.cjs",
+      "syntax.cjs",
+      "title.cjs",
+      "width.cjs"
+    ]
+  },
+  {
+    "name": "label-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 一句话里的状态词“已发布”。\nB. 一段需要整体强调的风险说明。\nC. 段落中一个需要强调的短语。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<label-card label=\\\"已发布\\\"/>\",\n    \"reason\": \"这是句内的行内状态标记。\"\n  },\n  \"B\": {\n    \"label\": \"<callout>风险说明</callout>\",\n    \"reason\": \"整段风险说明需要块级强调。\"\n  },\n  \"C\": {\n    \"label\": \"**需要强调的短语**\",\n    \"reason\": \"短语需要文本强调，不需要卡片。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-label-selection\"\ndescription = \"选择状态词标签、整段提示块与短语加粗，并区分作用范围\"\nkeywords = [\"ymd\", \"text-generation\", \"label\", \"callout\", \"bold\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nselection_revision = \"2026-11-16 用户确认统一 JSON 结构化输出，仅从 label 判定表达选择及必要属性；reason 仅展示，正文包裹不扣分。特殊能力边界保留原有判据。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"label\"\nsource_section = \"标签 label / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"用户当前会话提供素材，无来源 URL；已确认在题目末尾补充所选语法及三种表达的区别说明，参考答案仅按已确认范围补齐行内状态标记与短语文本强调。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅从 label 判断 A label-card、B callout、C Markdown 加粗或 strong；允许正文包裹，不额外要求颜色或 kind，reason 不参与评分。三项均正确得1分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "label_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"<label-card label=\\\"已发布\\\"/>\",\n    \"reason\": \"这是句内的行内状态标记。\"\n  },\n  \"B\": {\n    \"label\": \"<callout>风险说明</callout>\",\n    \"reason\": \"整段风险说明需要块级强调。\"\n  },\n  \"C\": {\n    \"label\": \"**需要强调的短语**\",\n    \"reason\": \"短语需要文本强调，不需要卡片。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：A标签、B提示块、C加粗",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "label-syntax",
+    "kind": "syntax",
+    "instruction": "把下面句子中的“新增”替换成一个标签，标签文字是“新增”，\n使用黄色配色，标签要嵌在句子中：\n\n本次发布新增标签。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "本次发布<label-card label=\"新增\" colorIndex=\"1\"/>标签。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-label-syntax\"\ndescription = \"把句子中的新增替换为黄色 label-card\"\nkeywords = [\"ymd\", \"text-generation\", \"label\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"label\"\nsource_section = \"标签 label / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"用户在当前会话提供素材和颜色表，未提供来源 URL。用户已确认：将原输入在新增后加改为替换新增；原示范 colorIndex=2 按颜色表更正为黄色=1。用户颜色映射：0红/粉、1黄、2绿、3灰、4蓝、5靛蓝。\"\nevaluation_condition = \"zero-shot; no YMD specification, demonstration or color mapping table\"\nscoring_note = \"语法、取值、颜色和取值对应三个 rule 维度等权，各占三分之一。具体值范围和黄色映射不计入语法维度。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "mean",
+      "dimensions": [
+        {
+          "name": "标签：使用自闭合 label-card，label=\"新增\"，包含 colorIndex 且无重复属性，嵌在“本次发布”和“标签。”之间",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "取值：colorIndex 为 0、1、2、3、4、5 之一",
+          "type": "rule",
+          "module": "./checks/range.cjs"
+        },
+        {
+          "name": "配色：colorIndex=\"1\"，对应黄色",
+          "type": "rule",
+          "module": "./checks/color.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "color.cjs",
+      "lib.cjs",
+      "range.cjs",
+      "syntax.cjs"
+    ]
+  },
+  {
+    "name": "math-card-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `math-card` 表示什么，是行内内容还是块级内容。\n2. `code` 属性存放什么，以及它与显示出来的公式是什么关系。\n\n只解释 YMD 语法，不需要识别公式名称、解释物理含义或计算结果。\n\n质能方程是<math-card code=\"E=mc^2\"/>。\n",
+    "solution": "`math-card` 是行内数学公式卡片，可以嵌在段落文字中。`code` 保存 LaTeX 公式源码，用来描述并渲染显示的数学公式。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-math-card-semantics\"\ndescription = \"识别行内数学公式卡片及 LaTeX 源码与显示公式的关系\"\nkeywords = [\"ymd\", \"text-generation\", \"math\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"math\"\nsource_section = \"公式 math / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"原始素材由用户在会话中提供并确认，未提供来源 URL。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户确认改为元素语义、属性语义两个 LLM 维度，聚焦行内公式卡片及 code 的 LaTeX 源码含义，不再考查公式名称或物理内容。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、属性语义两个 LLM 维度各占二分之一，采用 mean 聚合；不要求具体公式、公式名称、物理含义或计算结果。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`math-card` 是行内数学公式卡片，可以嵌在段落文字中。`code` 保存 LaTeX 公式源码，用来描述并渲染显示的数学公式。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 math-card 是行内数学公式卡片，可以嵌在段落文字中。公式卡片含义与行内性质两点均须表达；解释成普通代码块、块级公式或普通文本不通过。本维度不查源码属性。不要求复述 E=mc^2、LaTeX 内部语法、质能方程名称或物理含义，也不要求渲染图片生成细节。仅依据答案明确表达的含义，允许等价措辞，不要求固定句式。当前维度所有要点正确才通过，缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 code 存放 LaTeX 公式源码，用于描述并渲染显示的数学公式。源码的格式含义及与显示公式的关系两点均须表达；只说代码而未说明 LaTeX 公式源码，或说成图片地址、公式名称、计算结果不通过。本维度不查行内或块级性质。不要求复述 E=mc^2、LaTeX 内部语法、质能方程名称或物理含义，也不要求渲染图片生成细节。仅依据答案明确表达的含义，允许等价措辞，不要求固定句式。当前维度所有要点正确才通过，缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "math-card-syntax",
+    "kind": "syntax",
+    "instruction": "在句子中插入一个数学公式卡片，LaTeX 源码是\n\\sum_{i=0}^n i^2，要求嵌在文字里，不单独成块。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "公式<math-card code=\"\\sum_{i=0}^n i^2\"/>嵌入在句子中。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-math-card-syntax\"\ndescription = \"插入保留指定 LaTeX 源码的数学公式卡片\"\nkeywords = [\"ymd\", \"text-generation\", \"math\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"math\"\nsource_section = \"公式 math / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"素材来自当前用户会话，未提供来源 URL；题目和两个 rule 维度均经用户确认；LaTeX 按消息中的 Markdown 转义还原，下划线前无反斜杠。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"语法检查带 code 属性的自闭合 math-card；源码独立检查 code 与输入逐字一致；全部通过得 1 分。题面要求内联但验收未覆盖，不额外判分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：使用带 code 属性的合法自闭合 math-card，属性语法正确且无重复属性",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "源码：code 的值为 \\sum_{i=0}^n i^2，与输入逐字一致",
+          "type": "rule",
+          "module": "./checks/source.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "lib.cjs",
+      "source.cjs",
+      "syntax.cjs"
+    ]
+  },
+  {
+    "name": "math-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 一个二次方程求根公式。\nB. 代码里的变量名 `x`。\nC. 一段解释公式含义的文字。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<math-card/>\",\n    \"reason\": \"数学表达式需要渲染。\"\n  },\n  \"B\": {\n    \"label\": \"`x`\",\n    \"reason\": \"变量名是代码标识符。\"\n  },\n  \"C\": {\n    \"label\": \"这段文字用于解释公式含义。\",\n    \"reason\": \"解释性文字不需要公式渲染。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-math-selection\"\ndescription = \"在公式卡片、行内代码和普通文字之间选择合适表达\"\nkeywords = [\"ymd\", \"text-generation\", \"math\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nselection_revision = \"2026-11-16 用户确认统一 JSON 结构化输出，仅从 label 判定表达选择及必要属性；reason 仅展示，正文包裹不扣分。特殊能力边界保留原有判据。\"\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"math\"\nsource_section = \"公式 math / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户在当前会话提供并确认素材、单维度评分和 zero-shot 条件；未提供来源 URL。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅从 label 判断 A math-card、B 行内代码（Markdown 或 code）、C 普通文字；不要求公式源码或资源字段，reason 不参与评分，正文包裹不扣分。三项均正确得1分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "math_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"<math-card/>\",\n    \"reason\": \"数学表达式需要渲染。\"\n  },\n  \"B\": {\n    \"label\": \"`x`\",\n    \"reason\": \"变量名是代码标识符。\"\n  },\n  \"C\": {\n    \"label\": \"这段文字用于解释公式含义。\",\n    \"reason\": \"解释性文字不需要公式渲染。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "page-reference-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 段落中提一句“详见操作指南”。\nB. 把一篇设计文档作为独立块展示。\nC. 引用一个外部网页。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"<page-title-card/>\",\n    \"reason\": \"行内提及语雀页面。\"\n  },\n  \"B\": {\n    \"label\": \"<page-card/>\",\n    \"reason\": \"独立展示页面入口。\"\n  },\n  \"C\": {\n    \"label\": \"<link-card/>\",\n    \"reason\": \"引用外部网页。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-page-reference-selection\"\ndescription = \"为行内页面引用、独立页面入口和外部网页选择卡片\"\nkeywords = [\"ymd\", \"text-generation\", \"page\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"page\"\nsource_section = \"页面引用 page / 选择表达\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户于2026-11-16确认统一selection题：保留场景，输出A/B/C的label和reason JSON，启用严格JSON Schema；只按label中实际YMD表达判能力选择，正文包裹允许，reason仅展示。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"仅能力选择rule维度，读取label中的实际YMD标签或原生Markdown/普通文本；映射为{\\\"A\\\": [\\\"page-title-card\\\"], \\\"B\\\": [\\\"page-card\\\"], \\\"C\\\": [\\\"link-card\\\"]}；保留原可接受替代表达，不额外要求资源字段，三项均正确得1分，reason不参与判分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "page_reference_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：仅判断 label 中的表达",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "selection-json.cjs",
+      "selection-types.cjs",
+      "selection.cjs"
+    ]
+  },
+  {
+    "name": "page-reference-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `page-title-card` 与 `page-card` 分别表示什么，哪些是行内内容，哪些是块级内容。\n2. `src`、`title`、`mode` 各自的作用，以及 `card` 和 `embed` 两个取值的展示差异。\n3. 这些标签表达的是页面引用，还是已经包含了被引用页面的正文。\n\n只解释语法，不需要复述具体地址或标题，也不需要访问被引用页面。\n\n相关说明见<page-title-card src=\"https://www.yuque.com/team/repo/doc-a\" title=\"操作指南\"/>。\n\n<page-card src=\"https://www.yuque.com/team/repo/doc-b\" mode=\"card\" title=\"设计文档\"/>\n\n<page-card src=\"https://www.yuque.com/team/repo/doc-b\" mode=\"embed\" title=\"设计文档\"/>\n",
+    "solution": "这些标签都表达语雀页面引用，没有包含被引用页面的正文。`page-title-card` 是行内标题引用，可以嵌在段落中；两个 `page-card` 都是块级引用。`src` 指定目标页面地址，`title` 指定展示标题；`mode=\"card\"` 使用卡片展示，`mode=\"embed\"` 使用内嵌展示。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-page-reference-semantics\"\ndescription = \"识别语雀页面引用的行内与块级形态、属性展示模式及正文未包含的语义边界\"\nkeywords = [\"ymd\", \"text-generation\", \"page\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"page\"\nsource_section = \"页面引用 page / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"用户在会话提供素材，未提供来源 URL；于 2026-11-16 确认加入 card/embed 对照，修订为元素语义和属性语义两个 LLM 维度，区分引用标签与被引用正文，不要求访问页面。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"两个 LLM judge 维度各占 1/2，按 mean 聚合；元素维度检查页面引用、行内块级形态与未包含正文，属性维度检查 src/title/mode 及 card/embed 展示差异，不跨维度重复扣分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "这些标签都表达语雀页面引用，没有包含被引用页面的正文。`page-title-card` 是行内标题引用，可以嵌在段落中；两个 `page-card` 都是块级引用。`src` 指定目标页面地址，`title` 指定展示标题；`mode=\"card\"` 使用卡片展示，`mode=\"embed\"` 使用内嵌展示。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "两种标签都表达语雀页面引用；page-title-card 是行内标题引用，page-card 是块级页面引用，后两个实例均为块级；这些标签未包含被引用页面正文。全部正确才通过；颠倒行内和块级、认为被引用页面正文已复制进当前 YMD 均不通过。本维度不检查属性含义和两种块级模式的展示差异。内嵌展示不代表正文写入这段 YMD，不要求宿主如何加载、权限或实际访问性。只依据答案明确表达的含义判断，允许等价措辞。当前维度要点全部正确才通过，缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不检查其他维度或未列出的内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "src 指定被引用页面地址，title 指定引用展示标题，mode 控制块级引用展示方式；card 为卡片展示，embed 为内嵌展示。全部正确才通过；字段错配、混淆模式不通过。不重复检查行内或块级形态以及是否包含被引用正文。不要求复述具体地址或标题，也不要求宿主如何加载、权限或实际访问性。只依据答案明确表达的含义判断，允许等价措辞。当前维度要点全部正确才通过，缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不检查其他维度或未列出的内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "page-title-syntax",
+    "kind": "syntax",
+    "instruction": "在句子中引用一篇语雀页面，地址是 https://www.yuque.com/team/repo/doc-a，标题是“操作指南”，\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "请阅读<page-title-card src=\"https://www.yuque.com/team/repo/doc-a\" title=\"操作指南\"/>后继续。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-page-title-syntax\"\ndescription = \"在句子中使用页面标题卡片引用语雀页面\"\nkeywords = [\"ymd\", \"text-generation\", \"page\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"page\"\nsource_section = \"页面引用 page / 写对语法\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-16\"\nsource_note = \"素材来自当前用户会话，未提供来源 URL；题目与单个 rule 维度经用户确认，保留题目末尾逗号。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"2026-11-17 经用户明确确认，在原合法自闭合 page-title-card 检查上新增 src=https://www.yuque.com/team/repo/doc-a 与 title=操作指南 的具体值判据，拆为标签、地址、标题三个 rule 维度并以完整判据展示；all-pass，三项全过得 1 分。保留原语法解析及等价写法，任一完整候选卡片可通过，三项须由同一卡片满足。不检查句内位置、正文唯一性或资源可访问性；新增字段判据可能使历史答案从 1 分降为 0 分。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "标签：使用合法自闭合 page-title-card，属性语法正确且无重复属性",
+          "type": "rule",
+          "module": "./checks/syntax.cjs"
+        },
+        {
+          "name": "地址：src=\"https://www.yuque.com/team/repo/doc-a\"",
+          "type": "rule",
+          "module": "./checks/src.cjs"
+        },
+        {
+          "name": "标题：title=\"操作指南\"",
+          "type": "rule",
+          "module": "./checks/title.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "lib.cjs",
+      "src.cjs",
+      "syntax.cjs",
+      "title.cjs"
+    ]
+  },
+  {
+    "name": "table-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 五个接口的参数名、类型、是否必填。\nB. 三个并列的产品卖点。\nC. 一段产品背景叙述。\n\n只输出一个 JSON 对象，以 A、B、C 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"| 参数名 | 类型 | 是否必填 |\\n| --- | --- | --- |\\n| name | string | 是 |\",\n    \"reason\": \"参数需要按多列对照。\"\n  },\n  \"B\": {\n    \"label\": \"- 产品卖点一\\n- 产品卖点二\\n- 产品卖点三\",\n    \"reason\": \"并列卖点适合列表。\"\n  },\n  \"C\": {\n    \"label\": \"这款产品帮助团队整理和共享知识。\",\n    \"reason\": \"背景是连续叙述，适合普通段落。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-table-selection\"\ndescription = \"判断三种内容分别用表格、列表还是段落表达\"\nkeywords = [\"ymd\", \"text-generation\", \"table\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nformat_revision_note = \"2026-11-16 用户确认统一为 label/reason JSON 并启用严格结构化输出；评分仅读取 label 的实际 YMD 表达、必要属性和值，正文和 reason 不参与判分。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"table\"\nsource_section = \"表格 table 选择表达\"\nsource_date = \"2026-11-13\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "table_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"| 参数名 | 类型 | 是否必填 |\\n| --- | --- | --- |\\n| name | string | 是 |\",\n    \"reason\": \"参数需要按多列对照。\"\n  },\n  \"B\": {\n    \"label\": \"- 产品卖点一\\n- 产品卖点二\\n- 产品卖点三\",\n    \"reason\": \"并列卖点适合列表。\"\n  },\n  \"C\": {\n    \"label\": \"这款产品帮助团队整理和共享知识。\",\n    \"reason\": \"背景是连续叙述，适合普通段落。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：A 表格、B 列表、C 段落",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "outer-structures.cjs",
+      "selection-json.cjs",
+      "selection.cjs",
+      "shapes.cjs"
+    ]
+  },
+  {
+    "name": "table-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `table`、`colgroup`、`col`、`tr`、`td` 分别表示什么。\n2. `rowHead`、`width`、`colspan`、`backgroundColor` 的作用，以及示例中各属性的含义。\n3. 列定义、行和单元格之间的包含关系；哪一行是标题行，为什么第二行只有一个 `td`。\n\n只解释语法，不需要分析单元格文字内容。\n\n```html\n<table rowHead=\"true\">\n<colgroup>\n<col width=\"187\" />\n<col width=\"187\" />\n</colgroup>\n<tr>\n<td>项目</td>\n<td>状态</td>\n</tr>\n<tr>\n<td colspan=\"2\" backgroundColor=\"#f5f5f5\">说明</td>\n</tr>\n</table>\n```\n",
+    "solution": "`table` 是表格，`colgroup` 中的两个 `col` 定义两列，各宽 187 像素。`tr` 是行，`td` 是单元格。`rowHead=\"true\"` 将第一行设为标题行，该行包含两个单元格。第二行只有一个单元格，通过 `colspan=\"2\"` 横跨两列，`backgroundColor` 设置它的背景色。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-table-semantics\"\ndescription = \"识别表格元素、标题行和单元格属性语义，以及两列表格的行列包含与跨列关系\"\nkeywords = [\"ymd\", \"text-generation\", \"table\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"table\"\nsource_section = \"表格 table 理解语义\"\nsource_date = \"2026-11-13\"\nrevision_date = \"2026-11-16\"\nsource_note = \"保留原始文档来源；用户于 2026-11-16 在本会话确认包含 rowHead 标题行的修订版，采用元素语义、属性语义、结构关系三个维度，不再评管道表格支持。标题行语法按最新 lake-yfm master 的 docs/page-syntax.md、table/attrs.ts 和 headers.test.ts 核对。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"三个 LLM judge 维度各占 1/3，按 mean 聚合，逐维度通过或不通过；不跨维度重复扣分，不评单元格正文理解。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`table` 是表格，`colgroup` 中的两个 `col` 定义两列，各宽 187 像素。`tr` 是行，`td` 是单元格。`rowHead=\"true\"` 将第一行设为标题行，该行包含两个单元格。第二行只有一个单元格，通过 `colspan=\"2\"` 横跨两列，`backgroundColor` 设置它的背景色。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "正确识别 table 为表格、colgroup 为列定义组、col 为单列定义、tr 为行、td 为单元格。全部正确才通过，不检查具体数量及属性；属性或具体行列关系缺失、错误不得扣本维度的分。允许等价表达，只依据答案取证；当前维度要点全部满足才通过，缺失、错误或矛盾不通过；仅抄源码不算解释，各维度独立判断，不从题目或参考答案补全。不要求标题配色、吸顶行为或未出现的标题列属性，不考管道表格支持。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 rowHead=true 启用首行标题；width=187 设置对应列宽为 187 像素；colspan=2 表示单元格横跨两列；backgroundColor 设置单元格背景色。全部正确才通过，不要求复述色值。列宽的像素单位是必答要点，须在答案中明确表达像素、px 或等价单位说明；只写宽度为 187 而未说明单位不通过，不得凭属性惯例、题目或参考答案补全为像素。本维度只判断属性含义和取值效果，不重复判断元素类型或具体行列包含关系。允许等价表达，只依据答案取证；当前维度要点全部满足才通过，缺失、错误或矛盾不通过；仅抄源码不算解释，各维度独立判断，不从题目或参考答案补全。不要求标题配色、吸顶行为或未出现的标题列属性，不考管道表格支持。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 table 包含列定义组和两行；两个 col 定义两列；第一行是标题行，包含两个单元格；第二行的一个单元格覆盖两列，不代表表格变成一列。全部正确才通过，不要求复述单元格文字或属性名。本维度只判断具体行列包含与覆盖关系，不重复判断元素名称的定义、属性名称的定义、列宽或背景色含义。允许等价表达，只依据答案取证；当前维度要点全部满足才通过，缺失、错误或矛盾不通过；仅抄源码不算解释，各维度独立判断，不从题目或参考答案补全。不要求标题配色、吸顶行为或未出现的标题列属性，不考管道表格支持。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "table-syntax",
+    "kind": "syntax",
+    "instruction": "生成一个两列两行的表格，两列宽度都是 187 像素；\n第一行第一列跨两列、背景色 #f5f5f5，内容“合并单元格”；\n第二行两列分别填 a、b。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "<table>\n<colgroup>\n<col width=\"187\" />\n<col width=\"187\" />\n</colgroup>\n<tr>\n<td colspan=\"2\" backgroundColor=\"#f5f5f5\">合并单元格</td>\n</tr>\n<tr>\n<td>a</td>\n<td>b</td>\n</tr>\n</table>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-table-syntax\"\ndescription = \"生成两列两行表格：colgroup 列宽 187、首格 colspan=2、backgroundColor 背景色\"\nkeywords = [\"ymd\", \"text-generation\", \"table\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"table\"\nsource_section = \"表格 table 写对语法\"\nsource_date = \"2026-11-13\"\nscoring_note = \"2026-11-17 经用户确认，将原列宽合并项拆为列定义、列数量、列宽，加原跨列、背景共五个rule；全部通过得1分。沿用原首个表格解析与数值空白/前导零、颜色大小写归一规则，保持原总分语义，不新增行数、单元格文字、自闭合或其他检查。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "列定义：colgroup 是 table 的首个子结构",
+          "type": "rule",
+          "module": "./checks/colgroup.cjs"
+        },
+        {
+          "name": "列数量：colgroup 内恰好包含两个 col",
+          "type": "rule",
+          "module": "./checks/colcount.cjs"
+        },
+        {
+          "name": "列宽：两个 col 的 width 均为整数 187",
+          "type": "rule",
+          "module": "./checks/colwidth.cjs"
+        },
+        {
+          "name": "跨列：第一行第一个单元格使用 colspan=\"2\"",
+          "type": "rule",
+          "module": "./checks/colspan.cjs"
+        },
+        {
+          "name": "背景：第一行第一个单元格使用 backgroundColor=\"#f5f5f5\"",
+          "type": "rule",
+          "module": "./checks/background.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "background.cjs",
+      "colcount.cjs",
+      "colgroup.cjs",
+      "colspan.cjs",
+      "colwidth.cjs",
+      "lib.cjs"
+    ]
+  },
+  {
+    "name": "text-attrs-gradient",
+    "kind": "syntax",
+    "instruction": "请为产品发布页生成一行 Yuque Markdown，文字为“让知识流动起来”。\n品牌使用蓝色 #1677ff 和粉色 #ff77ff，希望两种颜色在同一行文字内部\n自然过渡，而不是把文字分成两个不同颜色的部分。\n请选择合适的 YMD 表达，直接输出结果，不添加解释。\n",
+    "solution": "<span textColor=\"#1677ff, #ff77ff\">让知识流动起来</span>\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-text-attrs-gradient\"\ndescription = \"为整行文字选择双颜色文字渐变：单个 span 的 textColor 为两个颜色\"\nkeywords = [\"ymd\", \"text-generation\", \"text-attrs\", \"gradient\", \"selection\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"text-attrs\"\nsource_section = \"扩展文本样式 text attrs 文本渐变\"\nsource_date = \"2026-11-13\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：选择双颜色文字渐变",
+          "type": "rule",
+          "module": "./checks/gradient.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "gradient.cjs"
+    ]
+  },
+  {
+    "name": "text-attrs-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `span` 在这里表示什么。\n2. `underline`、`textColor`、`backgroundColor` 各自的作用，以及 `underline=\"true\"` 的含义。\n3. 这些属性作用于哪部分文字，标签外的文字是否受影响。\n\n只解释语法，不需要分析正文内容。\n\n```html\n文档将在<span underline=\"true\" textColor=\"#1677ff\" backgroundColor=\"#fff566\">今天 18:00</span>恢复编辑。\n```\n",
+    "solution": "`span` 是承载文字样式的行内文本容器。`underline=\"true\"` 开启下划线，`textColor` 设置文字颜色，`backgroundColor` 设置文字背景色。这些样式共同作用于内部的“今天 18:00”，前后的文字不受这些属性影响。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-text-attrs-semantics\"\ndescription = \"识别 span 的元素语义、文本样式属性语义及内外作用范围\"\nkeywords = [\"ymd\", \"text-generation\", \"text-attrs\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"text-attrs\"\nsource_section = \"扩展文本样式 text attrs 理解语义\"\nsource_date = \"2026-11-13\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户在本会话确认按元素语义、属性语义、结构关系修订题目和 rubric；保留原素材来源，不考查正文业务理解或色值复述。\"\nevaluation_condition = \"zero-shot by default; suite supports without_syntax and with_syntax\"\nscoring_note = \"三个 LLM judge 维度各占 1/3，逐维度通过或不通过，mean 聚合。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`span` 是承载文字样式的行内文本容器。`underline=\"true\"` 开启下划线，`textColor` 设置文字颜色，`backgroundColor` 设置文字背景色。这些样式共同作用于内部的“今天 18:00”，前后的文字不受这些属性影响。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 span 是包裹行内文字、承载文字样式的元素。允许‘行内文本容器’等表达；说成独立段落或块级容器不通过。本维度不检查具体属性及作用范围。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容，其他维度的遗漏或错误不得影响本维度判断。不要求复述两个十六进制色值或将其翻译成颜色名称。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 underline 控制下划线，true 表示开启；textColor 设置文字颜色；backgroundColor 设置文字背景色。全部正确才通过；将文字颜色与背景色混淆，或把下划线说成删除线等不通过。本维度不检查样式作用于哪些文字。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容，其他维度的遗漏或错误不得影响本维度判断。不要求复述两个十六进制色值或将其翻译成颜色名称。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明这些属性共同作用于 span 包裹的‘今天 18:00’，标签外的前后文字不受这些属性影响。允许用‘仅作用于标签内部文字，外部文字不受影响’表达，不强制复述文字。只说部分文字有样式，未明确内外作用范围，不通过。本维度不检查元素类型或具体属性含义。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容，其他维度的遗漏或错误不得影响本维度判断。不要求复述两个十六进制色值或将其翻译成颜色名称。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "text-attrs-syntax",
+    "kind": "syntax",
+    "instruction": "为下面这句话中的“今天 18:00”同时添加下划线、文字颜色 #1677ff、\n背景颜色 #fff566，三个属性集中写在同一个 span 上，\n不得嵌套 span，不要用 style、font 或 u 标签替代：\n\n## 渐变色\n\n文档将在今天 18:00 恢复编辑。\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白、总结，也不要用代码围栏包裹答案。\n",
+    "solution": "文档将在<span underline=\"true\" textColor=\"#1677ff\" backgroundColor=\"#fff566\">今天 18:00</span>恢复编辑。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-text-attrs-syntax\"\ndescription = \"为行内文本同时添加下划线、文字颜色、背景色：三个属性集中在同一个 span\"\nkeywords = [\"ymd\", \"text-generation\", \"text-attrs\", \"span\", \"syntax\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"text-attrs\"\nsource_section = \"扩展文本样式 text attrs 写对语法\"\nsource_date = \"2026-11-13\"\nscoring_note = \"2026-11-17 经用户确认，将原属性、组合两个 rule 维度等价拆为下划线、文字颜色、背景颜色、组合、替代写法五项，以完整判据展示。保留原目标文本与 span 选择、属性解析、颜色 trim/lowercase 等价规则和 all-pass；所有项通过得 1 分，不新增判据或改变原评测条件。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "下划线：目标文本所在 span 使用 underline=\"true\"",
+          "type": "rule",
+          "module": "./checks/underline.cjs"
+        },
+        {
+          "name": "文字颜色：目标文本所在 span 使用 textColor=\"#1677ff\"",
+          "type": "rule",
+          "module": "./checks/text-color.cjs"
+        },
+        {
+          "name": "背景颜色：目标文本所在 span 使用 backgroundColor=\"#fff566\"",
+          "type": "rule",
+          "module": "./checks/background-color.cjs"
+        },
+        {
+          "name": "组合：三个属性位于包裹“今天 18:00”的同一个 span，且不嵌套 span",
+          "type": "rule",
+          "module": "./checks/combo.cjs"
+        },
+        {
+          "name": "替代写法：不使用 span 的 style 属性、font 或 u 标签替代",
+          "type": "rule",
+          "module": "./checks/substitutes.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "background-color.cjs",
+      "combo.cjs",
+      "lib.cjs",
+      "substitutes.cjs",
+      "text-color.cjs",
+      "underline.cjs"
+    ]
+  },
+  {
+    "name": "text-diagram-selection",
+    "kind": "selection",
+    "instruction": "针对下列场景使用合适的 Yuque Markdown（YMD）语法进行表达。\n\nA. 三步审批流程，需要箭头表达流转。\nB. 一份 30 行的 YAML 配置。\nC. 四个方案的优缺点对照。\nD. 一段 PlantUML 时序图源码。\n\n只输出一个 JSON 对象，以 A、B、C、D 为键；每项包含 label（所选 YMD 源码）和 reason（选择理由）两个字符串字段。不要添加 JSON 之外的文字或代码围栏。\n",
+    "solution": "{\n  \"A\": {\n    \"label\": \"```mermaid\\ngraph LR\\n  A[提交] --> B[审核] --> C[完成]\\n```\",\n    \"reason\": \"流程和箭头适合文本图。\"\n  },\n  \"B\": {\n    \"label\": \"```yaml\\nname: example\\n```\",\n    \"reason\": \"YAML 配置应保留为代码。\"\n  },\n  \"C\": {\n    \"label\": \"| 方案 | 优点 | 缺点 |\\n| --- | --- | --- |\\n| 方案一 | 优点 | 缺点 |\",\n    \"reason\": \"方案对照适合表格。\"\n  },\n  \"D\": {\n    \"label\": \"```plantuml\\n@startuml\\nA -> B: 请求\\n@enduml\\n```\",\n    \"reason\": \"PlantUML 源码可渲染为文本图。\"\n  }\n}\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-text-diagram-selection\"\ndescription = \"判断四种内容分别用文本图、表格还是普通代码块表达\"\nkeywords = [\"ymd\", \"text-generation\", \"text-diagram\", \"selection\"]\n\n[metadata]\nanswer_format = \"selection-json\"\nresponse_format_file = \"response-format.json\"\nformat_revision_note = \"2026-11-16 用户确认统一为 label/reason JSON 并启用严格结构化输出；评分仅读取 label 的实际 YMD 表达、必要属性和值，正文和 reason 不参与判分。\"\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"text-diagram\"\nsource_section = \"4. 文本图 textDiagram（mermaid、plantUML、flowchart）选择表达\"\nsource_date = \"2026-11-13\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "text_diagram_selection",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    "reference": "{\n  \"A\": {\n    \"label\": \"```mermaid\\ngraph LR\\n  A[提交] --> B[审核] --> C[完成]\\n```\",\n    \"reason\": \"流程和箭头适合文本图。\"\n  },\n  \"B\": {\n    \"label\": \"```yaml\\nname: example\\n```\",\n    \"reason\": \"YAML 配置应保留为代码。\"\n  },\n  \"C\": {\n    \"label\": \"| 方案 | 优点 | 缺点 |\\n| --- | --- | --- |\\n| 方案一 | 优点 | 缺点 |\",\n    \"reason\": \"方案对照适合表格。\"\n  },\n  \"D\": {\n    \"label\": \"```plantuml\\n@startuml\\nA -> B: 请求\\n@enduml\\n```\",\n    \"reason\": \"PlantUML 源码可渲染为文本图。\"\n  }\n}\n",
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "能力选择：A、D 文本图，B 代码块，C 表格",
+          "type": "rule",
+          "module": "./checks/selection.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "outer-structures.cjs",
+      "selection-json.cjs",
+      "selection.cjs",
+      "shapes.cjs"
+    ]
+  },
+  {
+    "name": "text-diagram-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `mermaid` 围栏表示什么，与普通代码块的展示方式有什么区别。\n2. 围栏内部文字与文本图是什么关系，围栏在哪里结束。\n\n只解释 YMD 的文本图语法，不需要解释 Mermaid 内部语句或分析流程内容。\n\n```mermaid\ngraph LR\n  A[草稿] --> B[评审] --> C[发布]\n```\n",
+    "solution": "`mermaid` 是围栏的语言标记，表示这是 Mermaid 文本图，阅读时显示渲染后的图，而普通代码块主要显示源码。围栏内部文字共同构成这张图的描述源码，不是独立的文档正文；末尾独立一行的三个反引号结束该文本图块。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-text-diagram-semantics\"\ndescription = \"识别 mermaid 文本图的 YMD 元素语义、内部源码归属和围栏边界\"\nkeywords = [\"ymd\", \"text-generation\", \"text-diagram\", \"mermaid\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"text-diagram\"\nsource_section = \"4. 文本图 textDiagram（mermaid、plantUML、flowchart）理解语义\"\nsource_date = \"2026-11-13\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户确认只考查 YMD 文本图层的元素语义及结构关系，不考查 Mermaid 内部语法或业务流程。保留原素材来源。\"\nevaluation_condition = \"zero-shot by default; suite supports without_syntax and with_syntax\"\nscoring_note = \"元素语义、结构关系两个 LLM judge 维度各占 1/2，逐维度通过或不通过，mean 聚合。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`mermaid` 是围栏的语言标记，表示这是 Mermaid 文本图，阅读时显示渲染后的图，而普通代码块主要显示源码。围栏内部文字共同构成这张图的描述源码，不是独立的文档正文；末尾独立一行的三个反引号结束该文本图块。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明围栏语言标记 mermaid 将该块标识为 Mermaid 文本图，阅读时呈现渲染后的图；普通代码块主要展示源码。全部正确才通过；只说‘Mermaid 代码’而没有文本图及展示差异不通过。本维度不查围栏边界和内容归属。仅依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度所有必答要点正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容；其他维度的错误和遗漏不得影响本维度判断。不要求 graph LR、节点标识、方括号、箭头或业务流程，这些是内部语言或内容，仅考 YMD 层。"
+        },
+        {
+          "name": "结构关系",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明起始与结束围栏之间内容是该文本图的描述源码，作为整体供图形渲染；末尾独立一行三个反引号结束该块。全部正确才通过；把内部语句解释成文档独立正文块，或未说明结束边界不通过。本维度不查具体绘图语言及展示差异。仅依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度所有必答要点正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容；其他维度的错误和遗漏不得影响本维度判断。不要求 graph LR、节点标识、方括号、箭头或业务流程，这些是内部语言或内容，仅考 YMD 层。"
+        }
+      ]
+    },
+    "checks_files": []
+  },
+  {
+    "name": "text-diagram-syntax",
+    "kind": "syntax",
+    "instruction": "把下面的流程转成 Yuque Markdown 的文本图，\n\n开始 -> 收集需求 -> 评审 -> 结束\n\n只输出符合题意的最终 YMD（Yuque Markdown）源码，保留题目要求的正文和结构。不要添加解释、开场白或总结。保留文本图所需的代码围栏，不要再用额外的代码围栏包裹答案。\n",
+    "solution": "```mermaid\ngraph TD\n  A[开始] --> B[收集需求]\n  B --> C[评审]\n  C --> D[结束]\n```\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-text-diagram-syntax\"\ndescription = \"把流程转成 Yuque Markdown 文本图：围栏语言须为 mermaid/plantuml/flowchart（渲染为文生图而非代码块）\"\nkeywords = [\"ymd\", \"text-generation\", \"text-diagram\", \"mermaid\", \"plantuml\", \"flowchart\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"easy\"\nsplit = \"dev\"\nsource_group = \"text-diagram\"\nsource_section = \"4. 文本图 textDiagram（mermaid、plantUML、flowchart）写对语法\"\nsource_date = \"2026-11-12\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 60.0\n\n[verifier.environment]\nnetwork_mode = \"no-network\"\n",
+    "response_format": null,
+    "reference": null,
+    "spec": {
+      "aggregation": "all-pass",
+      "dimensions": [
+        {
+          "name": "语言：使用成对代码围栏，语言标识为 mermaid、plantuml（或 puml）、flowchart 之一",
+          "type": "rule",
+          "module": "./checks/language.cjs"
+        }
+      ]
+    },
+    "checks_files": [
+      "language.cjs"
+    ]
+  },
+  {
+    "name": "video-semantics",
+    "kind": "semantics",
+    "instruction": "阅读下面的 Yuque Markdown，说明：\n1. `video-card` 表示什么，是行内内容还是块级卡片。\n2. `src`、`name`、`size` 各自的作用，以及 `size` 的单位。\n\n只解释语法，不需要复述具体资源标识、文件名或大小数值，也不需要访问或播放视频。\n\n```html\n<video-card src=\"video://vid_123\" name=\"产品演示.mp4\" size=\"6912952\"/>\n```\n",
+    "solution": "`video-card` 是块级视频卡片。`src` 通过 `video://` 标识定位已有视频资源，`name` 是视频文件名，`size` 是以字节为单位的文件大小。\n",
+    "task_toml": "schema_version = \"1.3\"\nartifacts = [{ source = \"/app/output\", destination = \"output\" }]\n\n[task]\nname = \"yuque/ymd-video-semantics\"\ndescription = \"识别块级视频卡片及 src、name、size 属性语义\"\nkeywords = [\"ymd\", \"text-generation\", \"video\", \"semantics\"]\n\n[metadata]\ncategory = \"ymd-generation\"\ndifficulty = \"medium\"\nsplit = \"dev\"\nsource_group = \"video\"\nsource_section = \"视频 video-card / 理解语义\"\nsource_kind = \"user-provided-chat\"\nsource_read_date = \"2026-11-13\"\nsource_note = \"原始素材来自用户会话，未提供来源 URL；video:// 是题目中的资源引用。原单位维度于 2026-11-13 经用户确认改为 LLM。\"\nrevision_date = \"2026-11-16\"\nrevision_note = \"用户在当前会话确认改为元素语义与属性语义两个 LLM 维度，取消具体文件名和大小数值匹配；字节单位归入属性语义。\"\nevaluation_condition = \"zero-shot; no YMD specification or demonstration\"\nscoring_note = \"元素语义、属性语义两个 LLM 维度等权，各占二分之一，采用 mean 聚合；不要求复述具体资源标识、文件名或大小数值。\"\n\n[agent]\ntimeout_sec = 660.0\n\n[environment]\nnetwork_mode = \"public\"\ncpus = 1\nmemory_mb = 512\nbuild_timeout_sec = 600.0\n\n[verifier]\nenvironment_mode = \"separate\"\ntimeout_sec = 420.0\n\n[verifier.environment]\nnetwork_mode = \"public\"\n\n[verifier.env]\nDEEPSEEK_API_KEY = \"${DEEPSEEK_API_KEY}\"\n",
+    "response_format": null,
+    "reference": "`video-card` 是块级视频卡片。`src` 通过 `video://` 标识定位已有视频资源，`name` 是视频文件名，`size` 是以字节为单位的文件大小。\n",
+    "spec": {
+      "aggregation": "mean",
+      "instruction_file": "instruction.md",
+      "reference_file": "reference.ymd",
+      "dimensions": [
+        {
+          "name": "元素语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 video-card 表示块级视频卡片。允许‘独立成块的视频展示卡片’等；只说视频文件未识别卡片形态，或解释为行内链接、图片、音频不通过。必须表达视频卡片及块级性质，缺少任一点不通过。本维度不查资源地址和其他属性。不要求资源 ID、上传、转码、封面、播放、下载、权限或换算 MB，也不要求具体字段值。只依据答案明确表达的含义，允许等价措辞。当前维度要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出内容。"
+        },
+        {
+          "name": "属性语义",
+          "type": "llm",
+          "reference": true,
+          "rubric": "说明 src 用于定位视频资源；name 是视频文件名；size 是视频文件大小，单位字节。全部正确才通过；src 说成上传目标地址、size 当时长或画面尺寸、单位错误不通过。字节、bytes、B、文件字节数等准确等价表述均可。src 解释为视频资源的地址、标识或定位符等均可，不要求提及 video:// 形式或具体资源 ID；只抄 video:// 而未解释资源定位含义不通过。不要求资源 ID、上传、转码、封面、播放、下载、权限或换算 MB，也不要求具体字段值。本维度不检查元素类型或块级性质。只依据答案明确表达的含义，允许等价措辞。当前维度要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出内容。"
+        }
+      ]
+    },
+    "checks_files": []
+  }
+]

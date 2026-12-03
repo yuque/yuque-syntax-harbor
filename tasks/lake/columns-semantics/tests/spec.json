@@ -1,0 +1,23 @@
+{
+  "format": "lake",
+  "task_name": "columns-semantics",
+  "task_kind": "semantics",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "instruction_file": "instruction.md",
+  "reference_file": "reference.txt",
+  "dimensions": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明 columns 表示分栏布局容器，column 表示其中的单个栏。两点均须表达；把它们解释成表格与单元格、普通段落等不通过。本维度不检查栏数和具体包含关系。不要求支持哪些栏数、列宽分配、能否嵌套分栏，也不检查加粗语法。仅依据答案明确表达判断，允许等价措辞。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出内容。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明外层 columns 包含三个同级的 column，形成三栏并列布局；各栏内部内容属于对应栏。全部正确才通过；栏数错误、把各栏说成互相嵌套或先后步骤，或未说明内容归属，不通过。本维度不要求复述方案名称与特点，也不判断元素类型命名是否正确。不要求支持哪些栏数、列宽分配、能否嵌套分栏，也不检查加粗语法。仅依据答案明确表达判断，允许等价措辞。当前维度必答要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不检查其他维度或未列出内容。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    }
+  ]
+}

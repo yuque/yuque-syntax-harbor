@@ -1,0 +1,29 @@
+{
+  "format": "json",
+  "task_name": "text-attrs-semantics",
+  "task_kind": "semantics",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "instruction_file": "instruction.md",
+  "reference_file": "reference.txt",
+  "dimensions": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明 span 是包裹行内文字、承载文字样式的元素。允许‘行内文本容器’等表达；说成独立段落或块级容器不通过。本维度不检查具体属性及作用范围。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容，其他维度的遗漏或错误不得影响本维度判断。不要求复述两个十六进制色值或将其翻译成颜色名称。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明 underline 控制下划线，true 表示开启；textColor 设置文字颜色；backgroundColor 设置文字背景色。全部正确才通过；将文字颜色与背景色混淆，或把下划线说成删除线等不通过。本维度不检查样式作用于哪些文字。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容，其他维度的遗漏或错误不得影响本维度判断。不要求复述两个十六进制色值或将其翻译成颜色名称。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明这些属性共同作用于 span 包裹的‘今天 18:00’，标签外的前后文字不受这些属性影响。允许用‘仅作用于标签内部文字，外部文字不受影响’表达，不强制复述文字。只说部分文字有样式，未明确内外作用范围，不通过。本维度不检查元素类型或具体属性含义。仅依据答案中明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度的必答要点全部正确才通过；缺失、错误或存在相互矛盾的说明均不通过。不得从题目或参考答案补全缺失解释，仅复制源码不算解释。不检查其他维度或未列出的内容，其他维度的遗漏或错误不得影响本维度判断。不要求复述两个十六进制色值或将其翻译成颜色名称。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    }
+  ]
+}

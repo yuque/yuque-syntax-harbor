@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+.env
+.env.*
+!.env.ymd.example
+format-core/vendor/
+jobs/
+reports/
+.DS_Store

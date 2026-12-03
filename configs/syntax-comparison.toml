@@ -1,0 +1,16 @@
+model = "deepseek/deepseek-chat"
+formats = ["ymd", "directive-md", "json", "lake"]
+conditions = ["without_syntax", "with_syntax"]
+workers = 4
+
+[syntax_skills]
+ymd = "agents/pi-syntax/skills/ymd-syntax"
+directive-md = "agents/pi-syntax/skills/directive-md-syntax"
+json = "agents/pi-syntax/skills/json-syntax"
+lake = "agents/pi-syntax/skills/lake-syntax"
+
+[judge]
+provider = "deepseek"
+model = "deepseek-chat"
+# The official API currently returns this model ID for the requested alias.
+response_model = "deepseek-flash"

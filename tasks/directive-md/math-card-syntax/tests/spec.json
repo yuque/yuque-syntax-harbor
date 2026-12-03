@@ -1,0 +1,17 @@
+{
+  "format": "directive-md",
+  "task_name": "math-card-syntax",
+  "task_kind": "syntax",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "行内数学公式组件嵌在句子中",
+      "type": "rule"
+    },
+    {
+      "name": "LaTeX 源码：code=\"\\sum_{i=0}^n i^2\"",
+      "type": "rule"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "element",
+  "id": "u8adac5d7",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "ubbfdc329",
+      "name": "hole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "card",
+          "id": "tW5CB",
+          "name": "textDiagram",
+          "attrs": {
+            "value": {
+              "type": "mermaid",
+              "code": "graph TD\n  A[开始] --> B[收集需求]\n  B --> C[评审]\n  C --> D[结束]",
+              "url": null,
+              "collapse": false,
+              "__spacing": "both"
+            },
+            "cardType": "block"
+          },
+          "cardType": "block"
+        }
+      ]
+    }
+  ]
+}

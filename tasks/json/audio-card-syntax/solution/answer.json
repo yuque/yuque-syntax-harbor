@@ -1,0 +1,42 @@
+{
+  "type": "element",
+  "id": "uf570e043",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "u30d69f74",
+      "name": "hole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "card",
+          "id": "yfm-generated-audio-1",
+          "name": "audio",
+          "attrs": {
+            "value": {
+              "status": "uploaded",
+              "audioInfo": {
+                "id": "audio_inputs/2026/sample.wav",
+                "fileName": "sample-audio.wav",
+                "fileSize": 441233
+              },
+              "allowDownloadInViewer": false,
+              "errorMessage": null,
+              "__spacing": "both"
+            },
+            "cardType": "block"
+          },
+          "cardType": "block"
+        }
+      ]
+    }
+  ]
+}

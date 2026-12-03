@@ -1,0 +1,23 @@
+{
+  "format": "json",
+  "task_name": "video-semantics",
+  "task_kind": "semantics",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "instruction_file": "instruction.md",
+  "reference_file": "reference.txt",
+  "dimensions": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明 video-card 表示块级视频卡片。允许‘独立成块的视频展示卡片’等；只说视频文件未识别卡片形态，或解释为行内链接、图片、音频不通过。必须表达视频卡片及块级性质，缺少任一点不通过。本维度不查资源地址和其他属性。不要求资源 ID、上传、转码、封面、播放、下载、权限或换算 MB，也不要求具体字段值。只依据答案明确表达的含义，允许等价措辞。当前维度要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出内容。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明 src 用于定位视频资源；name 是视频文件名；size 是视频文件大小，单位字节。全部正确才通过；src 说成上传目标地址、size 当时长或画面尺寸、单位错误不通过。字节、bytes、B、文件字节数等准确等价表述均可。src 解释为视频资源的地址、标识或定位符等均可，不要求提及 video:// 形式或具体资源 ID；只抄 video:// 而未解释资源定位含义不通过。不要求资源 ID、上传、转码、封面、播放、下载、权限或换算 MB，也不要求具体字段值。本维度不检查元素类型或块级性质。只依据答案明确表达的含义，允许等价措辞。当前维度要点全部正确才通过；缺失、错误或矛盾不通过。不从题目或参考答案补全，仅抄源码不算解释。不查其他维度或未列出内容。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    }
+  ]
+}

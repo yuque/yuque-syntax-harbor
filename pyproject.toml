@@ -1,0 +1,18 @@
+[project]
+name = "yuque-syntax-harbor"
+version = "0.1.0"
+description = "Multi-format rich-text AI read/write & fidelity benchmark on Harbor (YMD vs Directive Markdown vs JSON vs Lake)"
+requires-python = ">=3.12"
+dependencies = [
+    "harbor==0.24.0",
+    "markdown-it-py==4.2.0",
+]
+
+[dependency-groups]
+verify = [
+    "pytest>=8.4.2",
+]
+
+[tool.uv]
+# Harbor 0.24.x is the reference runtime for task schema 1.3. Keep it pinned
+# so task.toml fields and verifier behavior do not drift silently.

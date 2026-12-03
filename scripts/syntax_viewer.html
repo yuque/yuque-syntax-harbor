@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yuque-syntax-harbor · 四格式能力水位与 Token 效率评测看板</title>
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --ink: #1d1d1f;
+      --sub: #6e7781;
+      --line: #dce5f0;
+      --blue: #0071e3;
+      --teal: #0d9488;
+      --violet: #6d28d9;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --amber-bg: #fff7ed;
+      --amber-ink: #c2410c;
+      --green-bg: #ecfdf5;
+      --green-ink: #047857;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      inline-size: 1px !important;
+      block-size: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    .wrap { max-inline-size: 1340px; margin-inline: auto; padding: 32px 24px 64px; }
+    .header-bar { display: flex; align-items: safe center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-block-end: 18px; }
+    .header-bar h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .section-title { font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+    .section-sub { font-size: 12.5px; color: var(--sub); margin-inline-start: 8px; font-weight: 450; }
+    .controls { display: flex; align-items: safe center; gap: 10px; flex-wrap: wrap; }
+    select { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; font-size: 13px; color: var(--ink); }
+    .seg-switch { display: inline-flex; padding: 3px; background: #e8eff8; border-radius: 10px; gap: 3px; flex-wrap: wrap; }
+    .seg-switch button { font: inherit; font-size: 12.5px; padding: 5px 12px; border: 0; border-radius: 7px; background: transparent; color: #5b6b82; cursor: pointer; min-block-size: 28px; }
+    .seg-switch button[aria-pressed="true"] { background: #fff; color: var(--blue); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+    .module-block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px 24px 24px;
+      margin-block-end: 26px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+    }
+    .chart-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+      margin-block-end: 18px;
+    }
+    .chart-grid-eff {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-block-end: 18px;
+    }
+    @media (max-width: 960px) {
+      .chart-grid-2, .chart-grid-eff { grid-template-columns: 1fr; }
+    }
+    .chart-card {
+      background: #fafcff;
+      border: 1px solid #e4ecf6;
+      border-radius: 14px;
+      padding: 14px 16px 12px;
+      overflow-x: auto;
+    }
+    .chart-card figcaption {
+      font-size: 12px;
+      color: var(--sub);
+      margin-block-start: 8px;
+    }
+
+    .badge { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .badge-good { background: var(--green-bg); color: var(--green-ink); }
+    .badge-warn { background: var(--amber-bg); color: var(--amber-ink); }
+
+    .insight-callout {
+      background: #f8faff;
+      border: 1px solid #dce7f5;
+      border-inline-start: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-block-end: 16px;
+    }
+
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      scrollbar-gutter: stable;
+    }
+    .table-wrapper.task-scroll {
+      max-block-size: min(560px, 78dvh);
+      overscroll-behavior: contain;
+    }
+    table.data-tbl {
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    table.data-tbl th, table.data-tbl td {
+      padding: 10px 14px;
+      border-block-end: 1px solid #edf2f7;
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.data-tbl thead { position: sticky; inset-block-start: 0; z-index: 2; }
+    table.data-tbl thead th { background: #f8faff; color: #5b6b82; font-weight: 600; }
+    table.data-tbl tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: #ffffff; font-weight: 600; color: var(--ink); }
+    table.data-tbl tbody tr:last-child th,
+    table.data-tbl tbody tr:last-child td { border-block-end: 0; }
+    table.data-tbl.clickable tbody tr:hover th,
+    table.data-tbl.clickable tbody tr:hover td { background: #f1f6fd; cursor: pointer; }
+    .sub-cell { display: block; font-size: 11px; color: var(--sub); font-weight: 400; }
+
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; background: #eaf0f8; color: #334155; }
+    .detail-pane { margin-block-start: 20px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block-start: 12px; }
+    @media (max-width: 820px) { .detail-grid { grid-template-columns: 1fr; } }
+    .detail-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .detail-head { display: flex; justify-content: space-between; align-items: safe center; gap: 8px; flex-wrap: wrap; }
+    .detail-meta { font-size: 12px; color: #61738b; }
+    .check-list { margin-block: 8px; font-size: 12px; display: grid; gap: 4px; }
+    .check-pass { color: #16a34a; font-weight: 600; }
+    .check-fail { color: #dc2626; font-weight: 600; }
+    .check-reason { color: #dc2626; padding-inline-start: 14px; }
+    .detail-label { font-size: 12px; color: #61738b; margin-block-start: 6px; }
+    .detail-disclosure { margin-block-start: 8px; font-size: 12px; color: #61738b; }
+    .detail-disclosure > summary { cursor: pointer; }
+    .detail-box pre { background: #f5f7fa; padding: 12px; border-radius: 10px; overflow: auto; font-size: 12px; margin-block-start: 6px; max-block-size: 240px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .detail-box pre code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="header-bar">
+    <h1>跨文档格式 AI 评测看板：读写能力水位 × Token 效率</h1>
+    <div class="controls">
+      <label for="batchSelect" class="visually-hidden">选择评测批次</label>
+      <select id="batchSelect"></select>
+      <div class="seg-switch" id="condSwitch" role="group" aria-label="主评测条件">
+        <button type="button" data-cond="without_syntax" aria-pressed="false">无语法说明</button>
+        <button type="button" data-cond="with_syntax" aria-pressed="true">有语法说明</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MODULE 1: CAPABILITY BENCHMARK -->
+  <section class="module-block" aria-labelledby="capHeading">
+    <div class="header-bar">
+      <div>
+        <h2 class="section-title" id="capHeading">一、模型读写能力水位（Capability · 越高越优 ↑）</h2>
+      </div>
+      <div class="seg-switch" id="capChartMode" role="group" aria-label="能力柱状图模式">
+        <button type="button" data-mode="paired" aria-pressed="true">无说明 vs 有说明跃迁</button>
+        <button type="button" data-mode="dims" aria-pressed="false">三维度分组拆解</button>
+      </div>
+    </div>
+
+    <div class="chart-grid-2">
+      <figure class="chart-card">
+        <div id="capBarChart"></div>
+        <figcaption id="capBarCaption"></figcaption>
+      </figure>
+      <figure class="chart-card">
+        <div id="paretoChart"></div>
+        <figcaption>综合得分 vs. 线上千次动态读写成本帕累托象限（左上角高分低耗最优）。</figcaption>
+      </figure>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="cap-tbl-caption" class="table-wrapper">
+      <table class="data-tbl">
+        <caption id="cap-tbl-caption" class="visually-hidden">表 1：四种文档格式的模型读写能力水位对比表</caption>
+        <thead>
+          <tr>
+            <th scope="col">文档格式</th>
+            <th scope="col">无说明基线分</th>
+            <th scope="col">当前条件总分 ↑</th>
+            <th scope="col">理解语义 (17题)</th>
+            <th scope="col">写对语法 (18题)</th>
+            <th scope="col">选择表达 (16题)</th>
+            <th scope="col">全项通过题数</th>
+            <th scope="col">语法解析合规率</th>
+            <th scope="col">理论还原上限</th>
+          </tr>
+        </thead>
+        <tbody id="capTableRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MODULE 2: TOKEN & STREAMING EFFICIENCY -->
+  <section class="module-block" id="effModule" aria-labelledby="effHeading">
+    <div class="header-bar">
+      <div>
+        <h2 class="section-title" id="effHeading">二、Token 经济性与流式延迟效率（Efficiency · 越低越优 ↓）</h2>
+      </div>
+      <div class="seg-switch" id="effKindSwitch" role="group" aria-label="效率场景切片">
+        <button type="button" data-slice="all" aria-pressed="true">全集综合 (51)</button>
+        <button type="button" data-slice="syntax" aria-pressed="false">写文档 syntax (18)</button>
+        <button type="button" data-slice="semantics" aria-pressed="false">读文档 semantics (17)</button>
+        <button type="button" data-slice="selection" aria-pressed="false">多场景选型 selection (16)</button>
+      </div>
+    </div>
+
+    <p class="insight-callout" id="effInsight"></p>
+
+    <div class="chart-grid-eff">
+      <figure class="chart-card">
+        <div id="latencyStackChart"></div>
+        <figcaption>流式延迟三段堆叠（ms ↓）：首字 TTFT + 结构包装滞后（TTFR − TTFT）+ 后续串行解码。</figcaption>
+      </figure>
+      <figure class="chart-card">
+        <div id="costStackChart"></div>
+        <figcaption>线上千次动态读写成本分色堆叠（¥/1k ↓）：剔除已缓存静态规范后，串行 Output 占据绝对成本大头。</figcaption>
+      </figure>
+    </div>
+
+    <div tabindex="0" role="region" aria-labelledby="eff-tbl-caption" class="table-wrapper">
+      <table class="data-tbl">
+        <caption id="eff-tbl-caption" class="visually-hidden">表 2：四种文档格式的动态 Token 膨胀、流式延迟与线上千次读写成本对比表</caption>
+        <thead>
+          <tr>
+            <th scope="col">文档格式</th>
+            <th scope="col">规范缓存命中</th>
+            <th scope="col">动态读输入 ↓</th>
+            <th scope="col">串行写输出 ↓</th>
+            <th scope="col">首字延迟 TTFT ↓</th>
+            <th scope="col">首块上屏 TTFR ↓</th>
+            <th scope="col">端到端 E2E / 解码占比 ↓</th>
+            <th scope="col">千次动态读写成本 ↓</th>
+          </tr>
+        </thead>
+        <tbody id="effTableRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- MODULE 3: 51-TASK DRILLDOWN -->
+  <section class="module-block" aria-labelledby="taskHeading">
+    <div class="header-bar">
+      <h2 class="section-title" id="taskHeading">三、51 题逐题四格式得分与流式耗时明细</h2>
+      <div>
+        <label for="kindFilter" class="visually-hidden">题型筛选</label>
+        <select id="kindFilter">
+          <option value="all">全部题型 (51)</option>
+          <option value="semantics">理解语义 semantics (17)</option>
+          <option value="syntax">写对语法 syntax (18)</option>
+          <option value="selection">选择表达 selection (16)</option>
+        </select>
+      </div>
+    </div>
+    <div tabindex="0" role="region" aria-labelledby="task-table-caption" class="table-wrapper task-scroll">
+      <table class="data-tbl clickable">
+        <caption id="task-table-caption" class="visually-hidden">51 道通用题在四种文档格式下的逐题得分与耗时明细</caption>
+        <thead>
+          <tr>
+            <th scope="col">题目 (点击展开四格式模型原始回答、TTFT/TTFR 与逐项判分)</th>
+            <th scope="col">题型</th>
+            <th scope="col">YMD</th>
+            <th scope="col">Directive Markdown</th>
+            <th scope="col">Lake</th>
+            <th scope="col">JSON</th>
+          </tr>
+        </thead>
+        <tbody id="taskRows"></tbody>
+      </table>
+    </div>
+
+    <div id="detailPane" class="detail-pane" hidden>
+      <h3 id="detailTitle" class="section-title"></h3>
+      <div class="detail-grid" id="detailGrid"></div>
+    </div>
+  </section>
+</main>
+
+<script id="offline-snapshot" type="application/json"></script>
+<script>
+const FORMAT_LABELS = {
+  ymd: 'YMD',
+  'directive-md': 'Directive Markdown',
+  lake: 'Lake',
+  json: 'JSON'
+};
+const FORMAT_ORDER = ['ymd', 'directive-md', 'lake', 'json'];
+
+let manifestData = null;
+let batchesMeta = [];
+let batchData = null;
+let currentCond = 'with_syntax';
+let capMode = 'paired';
+let currentEffSlice = 'all';
+let activeTaskName = null;
+
+const pct = (v, d = 1) => v == null ? '—' : (v * 100).toFixed(d);
+const msFmt = v => v == null ? '—' : `${Math.round(v)} ms`;
+
+async function init() {
+  const inlineSnap = document.getElementById('offline-snapshot').textContent.trim();
+  if (inlineSnap) {
+    const parsed = JSON.parse(inlineSnap);
+    manifestData = parsed.manifest;
+    batchesMeta = parsed.batches;
+    batchData = parsed.defaultBatch;
+  } else {
+    const res = await fetch('/api/manifest').then(r => r.json());
+    manifestData = res.manifest;
+    batchesMeta = res.batches || [];
+    if (batchesMeta.length > 0) {
+      batchData = await fetch('/api/batch?id=' + encodeURIComponent(batchesMeta[0].id)).then(r => r.json());
+    }
+  }
+
+  const sel = document.getElementById('batchSelect');
+  for (const b of batchesMeta) {
+    const opt = document.createElement('option');
+    opt.value = b.id;
+    opt.textContent = `${b.id} (${b.model || 'oracle'})`;
+    sel.appendChild(opt);
+  }
+  const oracleOpt = document.createElement('option');
+  oracleOpt.value = '__oracle__';
+  oracleOpt.textContent = 'Oracle 理论信息还原度上限';
+  sel.appendChild(oracleOpt);
+
+  sel.addEventListener('change', async () => {
+    if (sel.value === '__oracle__') batchData = null;
+    else if (!inlineSnap) batchData = await fetch('/api/batch?id=' + encodeURIComponent(sel.value)).then(r => r.json());
+    renderAll();
+    if (activeTaskName && !document.getElementById('detailPane').hidden) loadTaskDetail(activeTaskName, false);
+  });
+
+  document.getElementById('condSwitch').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-cond]');
+    if (btn) {
+      currentCond = btn.dataset.cond;
+      renderAll();
+      if (activeTaskName && !document.getElementById('detailPane').hidden) loadTaskDetail(activeTaskName, false);
+    }
+  });
+
+  document.getElementById('capChartMode').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-mode]');
+    if (btn) {
+      capMode = btn.dataset.mode;
+      renderCapability();
+    }
+  });
+
+  document.getElementById('effKindSwitch').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-slice]');
+    if (btn) {
+      currentEffSlice = btn.dataset.slice;
+      renderEfficiency();
+    }
+  });
+
+  document.getElementById('kindFilter').addEventListener('change', renderTasks);
+  renderAll();
+}
+
+function getCondNode(fmt, cond = currentCond) {
+  return batchData?.matrix?.[fmt]?.[cond] || batchData?.matrix?.[fmt]?.oracle || null;
+}
+
+function renderAll() {
+  document.querySelectorAll('#condSwitch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cond === currentCond)));
+  renderCapability();
+  renderEfficiency();
+  renderTasks();
+}
+
+function renderCapability() {
+  document.querySelectorAll('#capChartMode button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === capMode)));
+  const W = 640, H = 228, padL = 44, padR = 18, padT = 30, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const y = v => padT + plotH * (1 - v / 100);
+  const gW = plotW / 4;
+
+  const grids = [0, 25, 50, 75, 100].map(g => `
+    <line x1="${padL}" y1="${y(g)}" x2="${W - padR}" y2="${y(g)}" stroke="#e2e8f0" stroke-dasharray="${g === 0 ? '' : '3 3'}" />
+    <text x="${padL - 8}" y="${y(g) + 4}" text-anchor="end" font-size="12" fill="#6e7781">${g}</text>
+  `).join('');
+
+  let bars = '';
+  FORMAT_ORDER.forEach((fmt, idx) => {
+    const gx = padL + idx * gW;
+    const cx = gx + gW / 2;
+    const ceil = manifestData.oracle_summary[fmt].overall_mean_ceiling * 100;
+    const mBase = getCondNode(fmt, 'without_syntax');
+    const mWith = getCondNode(fmt, 'with_syntax');
+    const mCurr = getCondNode(fmt, currentCond);
+
+    if (ceil < 99.9) {
+      bars += `<line x1="${gx + 16}" y1="${y(ceil)}" x2="${gx + gW - 16}" y2="${y(ceil)}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" />
+        <text x="${gx + gW - 16}" y="${y(ceil) - 5}" text-anchor="end" font-size="12" fill="#b45309">理论上限 ${ceil.toFixed(1)}</text>`;
+    }
+
+    if (capMode === 'paired' && batchData && mBase && mWith) {
+      const v0 = (mBase.mean_score || 0) * 100;
+      const v1 = (mWith.mean_score || 0) * 100;
+      const bw = 30;
+      bars += `
+        <rect x="${cx - bw - 4}" y="${y(v0)}" width="${bw}" height="${plotH - (y(v0) - padT)}" rx="5" fill="url(#diagHatch)" stroke="#64748b" stroke-width="1.2" />
+        <text x="${cx - bw/2 - 4}" y="${y(v0) - 5}" text-anchor="middle" font-size="12" fill="#64748b">${v0.toFixed(1)}</text>
+        <rect x="${cx + 4}" y="${y(v1)}" width="${bw}" height="${plotH - (y(v1) - padT)}" rx="5" fill="#0071e3" />
+        <text x="${cx + bw/2 + 4}" y="${y(v1) - 5}" text-anchor="middle" font-size="12" font-weight="600" fill="#1d1d1f">${v1.toFixed(1)}</text>
+      `;
+    } else {
+      const sem = ((mCurr ? mCurr.by_kind?.semantics?.mean_score : manifestData.oracle_summary[fmt].semantics_mean_ceiling) || 0) * 100;
+      const syn = ((mCurr ? mCurr.by_kind?.syntax?.mean_score : manifestData.oracle_summary[fmt].syntax_mean_ceiling) || 0) * 100;
+      const sel = ((mCurr ? mCurr.by_kind?.selection?.mean_score : manifestData.oracle_summary[fmt].selection_mean_ceiling) || 0) * 100;
+      const series = [{ v: sem, c: '#0071e3' }, { v: syn, c: '#0d9488' }, { v: sel, c: '#6d28d9' }];
+      const bw = 21;
+      series.forEach((s, si) => {
+        const bx = cx - 35 + si * (bw + 4);
+        bars += `
+          <rect x="${bx}" y="${y(s.v)}" width="${bw}" height="${Math.max(2, plotH - (y(s.v) - padT))}" rx="4" fill="${s.c}" />
+          <text x="${bx + bw/2}" y="${y(s.v) - 5}" text-anchor="middle" font-size="12" fill="#1d1d1f">${s.v.toFixed(0)}</text>
+        `;
+      });
+    }
+    bars += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d1d1f">${FORMAT_LABELS[fmt]}</text>`;
+  });
+
+  const legend = (capMode === 'paired' && batchData)
+    ? `<g transform="translate(${padL}, 15)" font-size="12" fill="#5b6b82">
+        <rect x="0" y="-9" width="12" height="10" rx="2" fill="url(#diagHatch)" stroke="#64748b" /><text x="16" y="0">无语法说明 (零样本先验)</text>
+        <rect x="172" y="-9" width="12" height="10" rx="2" fill="#0071e3" /><text x="188" y="0">有语法说明 (挂载规范)</text>
+        <line x1="336" y1="-4" x2="354" y2="-4" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3" /><text x="360" y="0">Oracle 理论还原上限</text>
+      </g>`
+    : `<g transform="translate(${padL}, 15)" font-size="12" fill="#5b6b82">
+        <rect x="0" y="-9" width="12" height="10" rx="2" fill="#0071e3" /><text x="16" y="0">理解语义</text>
+        <rect x="92" y="-9" width="12" height="10" rx="2" fill="#0d9488" /><text x="108" y="0">写对语法</text>
+        <rect x="184" y="-9" width="12" height="10" rx="2" fill="#6d28d9" /><text x="200" y="0">选择表达</text>
+      </g>`;
+
+  document.getElementById('capBarChart').innerHTML = `
+    <svg role="img" viewBox="0 0 ${W} ${H}" style="inline-size:100%;block-size:auto;display:block;min-inline-size:480px;">
+      <title>四种文档格式模型读写能力分组柱状对比图</title>
+      <defs>
+        <pattern id="diagHatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#64748b" stroke-width="2" stroke-opacity="0.38" />
+        </pattern>
+      </defs>
+      ${legend}${grids}${bars}
+    </svg>`;
+  document.getElementById('capBarCaption').textContent =
+    capMode === 'paired'
+      ? '百分制（越高越优 ↑）：YMD 零样本基线最高，挂载规范后与 Lake 领跑；Directive MD 受限于 76.8 理论表达天花板。'
+      : `当前条件（${currentCond === 'with_syntax' ? '有语法说明' : '无语法说明'}）下理解语义、写对语法、选择表达三维度得分拆解。`;
+
+  renderPareto();
+
+  document.getElementById('capTableRows').innerHTML = FORMAT_ORDER.map(fmt => {
+    const ceil = manifestData.oracle_summary[fmt];
+    const mBase = getCondNode(fmt, 'without_syntax');
+    const mCurr = getCondNode(fmt, currentCond);
+    const overall = mCurr ? mCurr.mean_score : ceil.overall_mean_ceiling;
+    const sem = mCurr ? mCurr.by_kind?.semantics?.mean_score : ceil.semantics_mean_ceiling;
+    const syn = mCurr ? mCurr.by_kind?.syntax?.mean_score : ceil.syntax_mean_ceiling;
+    const sel = mCurr ? mCurr.by_kind?.selection?.mean_score : ceil.selection_mean_ceiling;
+    return `<tr>
+      <th scope="row">${FORMAT_LABELS[fmt]}</th>
+      <td>${mBase ? pct(mBase.mean_score, 2) : '—'}</td>
+      <td><b>${pct(overall, 2)}</b></td>
+      <td>${pct(sem, 1)}</td>
+      <td>${pct(syn, 1)}</td>
+      <td>${pct(sel, 1)}</td>
+      <td>${mCurr ? `${mCurr.full_pass} / ${mCurr.scored}` : '51 / 51'}</td>
+      <td>${mCurr?.parse_pass_rate != null ? pct(mCurr.parse_pass_rate, 1) + '%' : '100.0%'}</td>
+      <td>${ceil.overall_mean_ceiling < 1 ? `<span class="badge badge-warn">${pct(ceil.overall_mean_ceiling, 2)}</span>` : '100.00'}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderPareto() {
+  const W = 460, H = 228, padL = 46, padR = 26, padT = 22, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const ptsData = FORMAT_ORDER.map(fmt => {
+    const m = getCondNode(fmt, 'with_syntax') || getCondNode(fmt, currentCond);
+    return {
+      fmt,
+      label: FORMAT_LABELS[fmt],
+      score: (m?.mean_score ?? manifestData.oracle_summary[fmt].overall_mean_ceiling) * 100,
+      cost: m?.dynamic_cost_per_1k_cny ?? 1.0,
+    };
+  });
+  const maxC = Math.max(4.8, ...ptsData.map(p => p.cost * 1.1));
+  const x = c => padL + ((c - 0.8) / (maxC - 0.8)) * plotW;
+  const y = s => padT + plotH * (1 - Math.max(0, s - 50) / 50);
+  const midX = x(2.6), midY = y(78);
+
+  const circles = ptsData.map(p => {
+    const px = x(p.cost), py = y(p.score);
+    const best = p.fmt === 'ymd';
+    const anchor = px > W - 135 ? 'end' : 'start';
+    const dx = anchor === 'end' ? -10 : 10;
+    return `<g>
+      <circle cx="${px}" cy="${py}" r="${best ? 8 : 6.5}" fill="${best ? '#0071e3' : '#0d9488'}" stroke="#fff" stroke-width="2" />
+      <text x="${px + dx}" y="${py + 4}" text-anchor="${anchor}" font-size="12" font-weight="600" fill="#1d1d1f">${p.label} (${p.score.toFixed(1)} · ¥${p.cost.toFixed(2)})</text>
+    </g>`;
+  }).join('');
+
+  document.getElementById('paretoChart').innerHTML = `
+    <svg role="img" viewBox="0 0 ${W} ${H}" style="inline-size:100%;block-size:auto;display:block;min-inline-size:360px;">
+      <title>综合读写得分与千次动态成本帕累托散点象限图</title>
+      <rect x="${padL}" y="${padT}" width="${midX - padL}" height="${midY - padT}" fill="#0071e3" fill-opacity="0.07" rx="6" />
+      <text x="${padL + 8}" y="${padT + 16}" font-size="12" font-weight="600" fill="#0071e3">↖ 帕累托最优区 (高分低耗)</text>
+      <line x1="${midX}" y1="${padT}" x2="${midX}" y2="${H - padB}" stroke="#cbd5e1" stroke-dasharray="3 3" />
+      <line x1="${padL}" y1="${midY}" x2="${W - padR}" y2="${midY}" stroke="#cbd5e1" stroke-dasharray="3 3" />
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#cbd5e1" />
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#cbd5e1" />
+      ${[1.5, 2.5, 3.5, 4.5].map(c => `<text x="${x(c)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#6e7781">¥${c.toFixed(1)}</text>`).join('')}
+      ${[60, 75, 90].map(s => `<text x="${padL - 6}" y="${y(s) + 4}" text-anchor="end" font-size="12" fill="#6e7781">${s}</text>`).join('')}
+      ${circles}
+    </svg>`;
+}
+
+function renderEfficiency() {
+  document.querySelectorAll('#effKindSwitch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.slice === currentEffSlice)));
+  const mod = document.getElementById('effModule');
+  const ymdRoot = getCondNode('ymd');
+  if (!batchData || !ymdRoot?.mean_output_tokens) {
+    mod.hidden = true;
+    return;
+  }
+  mod.hidden = false;
+
+  const sliceOf = fmt => {
+    const r = getCondNode(fmt);
+    return currentEffSlice === 'all' ? r : r?.by_kind?.[currentEffSlice];
+  };
+  const ymdS = sliceOf('ymd');
+  const ymdIn = ymdS?.mean_dynamic_input_tokens || 1;
+  const ymdOut = ymdS?.mean_output_tokens || 1;
+  const ymdCost = ymdS?.dynamic_cost_per_1k_cny || 1;
+
+  const cachePct = ymdRoot?.cache_hit_rate != null ? Math.round(ymdRoot.cache_hit_rate * 100) : null;
+  document.getElementById('effInsight').innerHTML =
+    `<b>长期成本与延迟核心洞察：</b>` +
+    (currentCond === 'with_syntax' && cachePct != null
+      ? `挂载语法规范后，静态系统提示词 Prefix Cache 命中率达 <b>${cachePct}%+</b>（缓存输入仅 ¥0.5/M，而未缓存动态输入 ¥2.0/M、<b>串行生成 Output ¥8.0/M</b>）。`
+      : `按 DeepSeek 官方定价（动态输入 ¥2.0/M · <b>串行生成 Output ¥8.0/M</b>）折算：`) +
+    ` 剔除一次性静态规范后，每次真实文档读写中 <b>串行 Output 占据动态总成本的 77%～84%</b>，且 <code>Lake</code> / <code>JSON</code> 流式写入需先吐完包装头才能上屏，首块延迟明显拉长。`;
+
+  // Left SVG: Stacked Latency Bar
+  const LW = 560, LH = 196, labelW = 132;
+  const rowsData = FORMAT_ORDER.map(fmt => ({ fmt, label: FORMAT_LABELS[fmt], s: sliceOf(fmt) })).filter(x => x.s);
+  const maxE2E = Math.max(800, ...rowsData.map(r => (r.s.mean_elapsed_ms || 0) * 1.28));
+  const scaleMs = v => ((v || 0) / maxE2E) * (LW - labelW - 115);
+
+  const latBars = rowsData.map((r, i) => {
+    const ry = 38 + i * 38;
+    const ttft = r.s.mean_ttft_ms;
+    const lag = r.s.mean_render_lag_ms || 0;
+    const e2e = r.s.mean_elapsed_ms || 0;
+    if (ttft == null) {
+      const wAll = scaleMs(e2e);
+      return `<text x="${labelW - 10}" y="${ry + 14}" text-anchor="end" font-size="12.5" font-weight="600" fill="#1d1d1f">${r.label}</text>
+        <rect x="${labelW}" y="${ry}" width="${wAll}" height="18" rx="4" fill="#64748b" />
+        <text x="${labelW + wAll + 8}" y="${ry + 14}" font-size="12" fill="#1d1d1f">${Math.round(e2e)} ms</text>`;
+    }
+    const rem = Math.max(0, e2e - (ttft + lag));
+    const w1 = scaleMs(ttft), w2 = scaleMs(lag), w3 = scaleMs(rem);
+    return `<text x="${labelW - 10}" y="${ry + 14}" text-anchor="end" font-size="12.5" font-weight="600" fill="#1d1d1f">${r.label}</text>
+      <rect x="${labelW}" y="${ry}" width="${w1}" height="18" rx="3" fill="#0071e3" />
+      <rect x="${labelW + w1}" y="${ry}" width="${w2}" height="18" fill="#d97706" />
+      <rect x="${labelW + w1 + w2}" y="${ry}" width="${w3}" height="18" rx="3" fill="#94a3b8" />
+      <text x="${labelW + w1 + w2 + w3 + 7}" y="${ry + 14}" font-size="12" fill="#1d1d1f">${Math.round(e2e)}ms <tspan fill="#c2410c">(+${Math.round(lag)}滞后)</tspan></text>`;
+  }).join('');
+
+  document.getElementById('latencyStackChart').innerHTML = `
+    <svg role="img" viewBox="0 0 ${LW} ${LH}" style="inline-size:100%;block-size:auto;display:block;min-inline-size:440px;">
+      <title>四种文档格式流式延迟三段堆叠条形图</title>
+      <g transform="translate(${labelW}, 16)" font-size="12" fill="#5b6b82">
+        <rect x="0" y="-9" width="10" height="10" rx="2" fill="#0071e3" /><text x="14" y="0">首字 TTFT</text>
+        <rect x="86" y="-9" width="10" height="10" fill="#d97706" /><text x="100" y="0">前导包装滞后 (TTFR−TTFT)</text>
+        <rect x="268" y="-9" width="10" height="10" rx="2" fill="#94a3b8" /><text x="282" y="0">后续串行解码</text>
+      </g>
+      ${latBars}
+    </svg>`;
+
+  // Right SVG: Stacked Dynamic Cost Bar
+  const maxCost = Math.max(1.2, ...rowsData.map(r => (r.s.dynamic_cost_per_1k_cny || 0) * 1.3));
+  const scaleC = v => ((v || 0) / maxCost) * (LW - labelW - 125);
+  const costBars = rowsData.map((r, i) => {
+    const ry = 38 + i * 38;
+    const inC = (r.s.mean_dynamic_input_tokens || 0) * 2.0 / 1000.0;
+    const outC = (r.s.mean_output_tokens || 0) * 8.0 / 1000.0;
+    const tot = r.s.dynamic_cost_per_1k_cny || (inC + outC);
+    const ratio = ymdCost ? (tot / ymdCost).toFixed(2) : '1.00';
+    const wIn = scaleC(inC), wOut = scaleC(outC);
+    return `<text x="${labelW - 10}" y="${ry + 14}" text-anchor="end" font-size="12.5" font-weight="600" fill="#1d1d1f">${r.label}</text>
+      <rect x="${labelW}" y="${ry}" width="${wIn}" height="18" rx="3" fill="#0d9488" />
+      <rect x="${labelW + wIn}" y="${ry}" width="${wOut}" height="18" rx="3" fill="#e11d48" />
+      <text x="${labelW + wIn + wOut + 7}" y="${ry + 14}" font-size="12" font-weight="600" fill="#1d1d1f">¥${tot.toFixed(2)} (${ratio}×)</text>`;
+  }).join('');
+
+  document.getElementById('costStackChart').innerHTML = `
+    <svg role="img" viewBox="0 0 ${LW} ${LH}" style="inline-size:100%;block-size:auto;display:block;min-inline-size:440px;">
+      <title>四种文档格式线上千次动态读写成本分色堆叠条形图</title>
+      <g transform="translate(${labelW}, 16)" font-size="12" fill="#5b6b82">
+        <rect x="0" y="-9" width="10" height="10" rx="2" fill="#0d9488" /><text x="14" y="0">动态读输入成本 (¥2/M)</text>
+        <rect x="160" y="-9" width="10" height="10" rx="2" fill="#e11d48" /><text x="174" y="0">串行写 Output 成本 (¥8/M)</text>
+      </g>
+      ${costBars}
+    </svg>`;
+
+  document.getElementById('effTableRows').innerHTML = rowsData.map(({ fmt, label, s }) => {
+    const inRatio = s.mean_dynamic_input_tokens && ymdIn ? (s.mean_dynamic_input_tokens / ymdIn).toFixed(2) : '—';
+    const outRatio = s.mean_output_tokens && ymdOut ? (s.mean_output_tokens / ymdOut).toFixed(2) : '—';
+    const costRatio = s.dynamic_cost_per_1k_cny && ymdCost ? (s.dynamic_cost_per_1k_cny / ymdCost).toFixed(2) : '—';
+    const cacheStr = currentCond === 'with_syntax' && s.cache_hit_rate != null
+      ? `${(s.cache_hit_rate * 100).toFixed(1)}%<span class="sub-cell">缓存 ${Math.round(s.mean_cached_input_tokens || 0)} / 总入 ${Math.round(s.mean_input_tokens || 0)}</span>`
+      : `无静态规范<span class="sub-cell">纯动态输入</span>`;
+    const lagSub = s.mean_render_lag_ms != null
+      ? `<span class="sub-cell">${s.mean_render_lag_ms > 180 ? `<span class="badge badge-warn">包装滞后 +${Math.round(s.mean_render_lag_ms)} ms</span>` : `前导滞后 +${Math.round(s.mean_render_lag_ms)} ms`}</span>`
+      : '<span class="sub-cell">—</span>';
+    const decSub = s.decode_time_share != null
+      ? `<span class="sub-cell">解码占 ${Math.round(s.decode_time_share * 100)}%${s.mean_tpot_ms ? ` · ${s.mean_tpot_ms} ms/tok` : ''}</span>`
+      : '';
+    const badgeCls = Number(costRatio) <= 1.25 ? 'badge-good' : 'badge-warn';
+    return `<tr>
+      <th scope="row">${label}</th>
+      <td>${cacheStr}</td>
+      <td><b>${Math.round(s.mean_dynamic_input_tokens || 0)} tok</b><span class="sub-cell">${inRatio}× 相对 YMD</span></td>
+      <td><b>${Math.round(s.mean_output_tokens || 0)} tok</b><span class="sub-cell">${outRatio}× 相对 YMD</span></td>
+      <td><b>${msFmt(s.mean_ttft_ms)}</b><span class="sub-cell">首 Token 响应</span></td>
+      <td><b>${msFmt(s.mean_ttfr_ms)}</b>${lagSub}</td>
+      <td><b>${msFmt(s.mean_elapsed_ms)}</b>${decSub}</td>
+      <td><b>¥${s.dynamic_cost_per_1k_cny?.toFixed(2) ?? '—'}</b> <span class="badge ${badgeCls}">${costRatio}×</span><span class="sub-cell">Output 占 ${s.output_cost_share != null ? Math.round(s.output_cost_share * 100) + '%' : '—'}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderTasks() {
+  const kind = document.getElementById('kindFilter').value;
+  const baseTasks = manifestData.tasks.filter(t => t.format === 'ymd' && (kind === 'all' || t.kind === kind));
+  const ceilMap = {};
+  for (const t of manifestData.tasks) ceilMap[`${t.format}:${t.task}`] = t.oracle_ceiling;
+
+  const tbody = document.getElementById('taskRows');
+  tbody.innerHTML = '';
+  for (const bt of baseTasks) {
+    const tr = document.createElement('tr');
+    const cells = FORMAT_ORDER.map(fmt => {
+      const c = ceilMap[`${fmt}:${bt.task}`];
+      if (batchData) {
+        const fmtRes = batchData.tasks.find(x => x.task === bt.task)?.results?.[fmt];
+        const res = fmtRes?.[currentCond] || fmtRes?.oracle;
+        const timingSub = res?.ttfr_ms != null
+          ? `<span class="sub-cell">TTFR ${res.ttfr_ms}ms · ${res.output_tokens} tok</span>`
+          : (res?.output_tokens != null ? `<span class="sub-cell">${res.elapsed_ms}ms · ${res.output_tokens} tok</span>` : '');
+        return `<td><b>${pct(res?.score, 1)}</b> <small class="detail-meta">/ ${pct(c, 0)}</small>${timingSub}</td>`;
+      }
+      return `<td>${pct(c, 1)}</td>`;
+    }).join('');
+    tr.innerHTML = `<th scope="row">${bt.task}</th><td><span class="pill">${bt.kind}</span></td>${cells}`;
+    tr.addEventListener('click', () => loadTaskDetail(bt.task));
+    tbody.appendChild(tr);
+  }
+}
+
+async function loadTaskDetail(name, scroll = true) {
+  if (document.getElementById('offline-snapshot').textContent.trim()) return;
+  activeTaskName = name;
+  const batchId = document.getElementById('batchSelect').value;
+  const url = `/api/task?name=${encodeURIComponent(name)}&batch=${encodeURIComponent(batchId)}&cond=${encodeURIComponent(currentCond)}`;
+  const data = await fetch(url).then(r => r.json());
+  const pane = document.getElementById('detailPane');
+  pane.hidden = false;
+  document.getElementById('detailTitle').textContent = `四格式回答与判分对照：${name} (${currentCond === 'with_syntax' ? '有语法说明' : '无语法说明'})`;
+  const grid = document.getElementById('detailGrid');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  grid.innerHTML = FORMAT_ORDER.map(fmt => {
+    const it = data[fmt];
+    if (!it) return '';
+    const tr = it.trial;
+    const label = FORMAT_LABELS[fmt];
+    const checksHtml = tr?.checks?.length
+      ? `<div class="check-list">` + tr.checks.map(c =>
+          `<div><span class="${c.passed ? 'check-pass' : 'check-fail'}">${c.passed ? '✓' : '✗'}</span> ${esc(c.name)}${!c.passed && c.reason ? `<div class="check-reason">${esc(c.reason)}</div>` : ''}</div>`
+        ).join('') + `</div>`
+      : '';
+    const latParts = [];
+    if (tr?.ttft_ms != null) latParts.push(`TTFT ${tr.ttft_ms}ms`);
+    if (tr?.ttfr_ms != null) latParts.push(`TTFR ${tr.ttfr_ms}ms (+${tr.render_lag_ms || 0}ms)`);
+    if (tr?.elapsed_ms != null) latParts.push(`E2E ${tr.elapsed_ms}ms`);
+    if (tr?.output_tokens != null) latParts.push(`输出 ${tr.output_tokens} tok`);
+    return `<div class="detail-box">
+      <div class="detail-head">
+        <b>${label}</b>
+        <span class="detail-meta">得分: <b>${tr ? pct(tr.score, 1) : '—'}</b> / 上限 ${pct(it.oracle_ceiling, 1)}${latParts.length ? ` · ${latParts.join(' · ')}` : ''}</span>
+      </div>
+      ${checksHtml}
+      ${tr ? `<div class="detail-label">模型原始输出:</div><pre role="region" tabindex="0" aria-label="${label} 模型原始输出"><code id="ans-${fmt}"></code></pre>` : ''}
+      <details class="detail-disclosure"><summary>查看参考答案与题干</summary><pre role="region" tabindex="0" aria-label="${label} 题干"><code id="inst-${fmt}"></code></pre><pre role="region" tabindex="0" aria-label="${label} 参考答案"><code id="pre-${fmt}"></code></pre></details>
+    </div>`;
+  }).join('');
+  for (const fmt of FORMAT_ORDER) {
+    if (!data[fmt]) continue;
+    const ansEl = document.getElementById(`ans-${fmt}`);
+    if (ansEl && data[fmt].trial) ansEl.textContent = data[fmt].trial.answer || '（空输出）';
+    const instEl = document.getElementById(`inst-${fmt}`);
+    if (instEl) instEl.textContent = data[fmt].instruction;
+    const preEl = document.getElementById(`pre-${fmt}`);
+    if (preEl) preEl.textContent = data[fmt].solution;
+  }
+  if (scroll) pane.scrollIntoView({ behavior: 'smooth' });
+}
+
+init();
+</script>
+</body>
+</html>

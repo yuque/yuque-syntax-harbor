@@ -1,0 +1,18 @@
+{
+  "format": "lake",
+  "task_name": "external-link-selection",
+  "task_kind": "selection",
+  "aggregation": "all-pass",
+  "selection_keys": [
+    "A",
+    "B",
+    "C"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "能力选择：A 块级外链卡片、B 行内语雀页面引用、C 普通链接",
+      "type": "rule"
+    }
+  ]
+}

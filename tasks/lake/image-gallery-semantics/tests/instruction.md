@@ -1,0 +1,10 @@
+阅读下面的 语雀原生 Lake 存储标记格式（text/lake） 文档源码，说明：
+1. 外层图集组件与内部单个图片项分别表示什么。
+2. 展示形态字段（`carouselWithThumb`）与单图地址、标题、跳转链接字段各自的作用。
+3. 图集与图片项的包含关系、图片数量，以及第二张图未设置跳转链接表示什么。
+
+只解释文档结构与字段语义，不需要分析业务正文内容，也不需要访问外部链接或媒体资源。
+
+```html
+<card type="block" name="imageGallery" value="data:%7B%22imageList%22%3A%5B%7B%22id%22%3A%22yfm-image-gallery-item-1%22%2C%22src%22%3A%22https%3A%2F%2Fexample.com%2F1.jpg%22%2C%22original%22%3A%7B%22type%22%3A%22url%22%2C%22from%22%3A%22ui%22%2C%22ratio%22%3A1%2C%22url%22%3A%22https%3A%2F%2Fexample.com%2F1.jpg%22%7D%2C%22status%22%3A%22done%22%2C%22name%22%3A%22%E5%B0%81%E9%9D%A2%22%2C%22title%22%3A%22%E5%B0%81%E9%9D%A2%22%2C%22link%22%3A%22https%3A%2F%2Fexample.com%2Fpost%22%7D%2C%7B%22id%22%3A%22yfm-image-gallery-item-2%22%2C%22src%22%3A%22https%3A%2F%2Fexample.com%2F2.jpg%22%2C%22original%22%3A%7B%22type%22%3A%22url%22%2C%22from%22%3A%22ui%22%2C%22ratio%22%3A1%2C%22url%22%3A%22https%3A%2F%2Fexample.com%2F2.jpg%22%7D%2C%22status%22%3A%22done%22%2C%22name%22%3A%22%E5%86%85%E9%A1%B5%22%2C%22title%22%3A%22%E5%86%85%E9%A1%B5%22%7D%5D%2C%22editImageList%22%3A%5B%7B%22id%22%3A%22yfm-image-gallery-item-1%22%2C%22src%22%3A%22https%3A%2F%2Fexample.com%2F1.jpg%22%2C%22original%22%3A%7B%22type%22%3A%22url%22%2C%22from%22%3A%22ui%22%2C%22ratio%22%3A1%2C%22url%22%3A%22https%3A%2F%2Fexample.com%2F1.jpg%22%7D%2C%22status%22%3A%22done%22%2C%22name%22%3A%22%E5%B0%81%E9%9D%A2%22%2C%22title%22%3A%22%E5%B0%81%E9%9D%A2%22%2C%22link%22%3A%22https%3A%2F%2Fexample.com%2Fpost%22%7D%2C%7B%22id%22%3A%22yfm-image-gallery-item-2%22%2C%22src%22%3A%22https%3A%2F%2Fexample.com%2F2.jpg%22%2C%22original%22%3A%7B%22type%22%3A%22url%22%2C%22from%22%3A%22ui%22%2C%22ratio%22%3A1%2C%22url%22%3A%22https%3A%2F%2Fexample.com%2F2.jpg%22%7D%2C%22status%22%3A%22done%22%2C%22name%22%3A%22%E5%86%85%E9%A1%B5%22%2C%22title%22%3A%22%E5%86%85%E9%A1%B5%22%7D%5D%2C%22showType%22%3A%22carouselWithThumb%22%2C%22editShowType%22%3A%22carouselWithThumb%22%2C%22margin%22%3A%7B%22top%22%3Atrue%2C%22bottom%22%3Atrue%7D%2C%22id%22%3A%22yfm-imageGallery-1-1%22%7D"></card>
+```

@@ -1,0 +1,47 @@
+{
+  "type": "element",
+  "id": "u11690864",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "uedff2fd8",
+      "name": "alertHole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "element",
+          "id": "yfm-callout-1-1",
+          "name": "alert",
+          "attrs": {
+            "type": "warning"
+          },
+          "children": [
+            {
+              "type": "element",
+              "id": "ude9513a4",
+              "name": "p",
+              "attrs": {},
+              "children": [
+                {
+                  "type": "text",
+                  "id": "u3eb16c9f",
+                  "name": "#text",
+                  "attrs": {},
+                  "data": "注意：发布会前请冻结代码。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

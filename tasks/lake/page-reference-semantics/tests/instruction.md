@@ -1,0 +1,10 @@
+阅读下面的 语雀原生 Lake 存储标记格式（text/lake） 文档源码，说明：
+1. 示例中的三种语雀页面引用分别表示什么形态，哪些是行内内容，哪些是块级内容。
+2. 目标页面地址、展示标题、块级展示模式（`card` 与 `embed`）各自的作用与差异。
+3. 这些结构表达的是页面引用，还是已经内联包含了被引用页面的正文。
+
+只解释文档结构与字段语义，不需要分析业务正文内容，也不需要访问外部链接或媒体资源。
+
+```html
+<p data-lake-id="u8d842d0f" id="u8d842d0f"><span data-lake-id="u3ffe7ef7-part-1" id="u3ffe7ef7-part-1">相关说明见</span><card type="inline" name="yuqueInline" value="data:%7B%22mode%22%3A%22title%22%2C%22heightMode%22%3A%22default%22%2C%22src%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-a%22%2C%22url%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-a%3Fview%3Ddoc_embed%22%2C%22detail%22%3A%7B%22title%22%3A%22%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97%22%2C%22type%22%3A%22doc%22%2C%22url%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-a%22%2C%22target_type%22%3A%22Doc%22%7D%2C%22id%22%3A%22yfm-generated-yuqueInline-1%22%7D"></card><span data-lake-id="u3ffe7ef7-part-2" id="u3ffe7ef7-part-2">。</span></p><card type="block" name="yuque" value="data:%7B%22mode%22%3A%22card%22%2C%22heightMode%22%3A%22default%22%2C%22src%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-b%22%2C%22url%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-b%3Fview%3Ddoc_embed%22%2C%22detail%22%3A%7B%22title%22%3A%22%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%22%2C%22type%22%3A%22doc%22%2C%22url%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-b%22%2C%22target_type%22%3A%22Doc%22%7D%2C%22margin%22%3A%7B%22top%22%3Atrue%2C%22bottom%22%3Atrue%7D%2C%22id%22%3A%22yfm-generated-page-card-2%22%7D"></card><card type="block" name="yuque" value="data:%7B%22mode%22%3A%22embed%22%2C%22heightMode%22%3A%22default%22%2C%22src%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-b%22%2C%22url%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-b%3Fview%3Ddoc_embed%22%2C%22detail%22%3A%7B%22title%22%3A%22%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3%22%2C%22type%22%3A%22doc%22%2C%22url%22%3A%22https%3A%2F%2Fwww.yuque.com%2Fteam%2Frepo%2Fdoc-b%22%2C%22target_type%22%3A%22Doc%22%7D%2C%22margin%22%3A%7B%22top%22%3Atrue%2C%22bottom%22%3Atrue%7D%2C%22id%22%3A%22yfm-generated-page-card-3%22%7D"></card>
+```

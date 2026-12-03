@@ -1,0 +1,47 @@
+{
+  "type": "element",
+  "id": "uac3775c3",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "u61047312",
+      "name": "hole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "card",
+          "id": "yfm-calendar-1-1",
+          "name": "calendar",
+          "attrs": {
+            "value": {
+              "currentDate": 20261101,
+              "colorIndex": 0,
+              "schedules": {
+                "20261110": [
+                  {
+                    "id": "yfm-calendar-event-1",
+                    "start": 20261110,
+                    "end": 20261110,
+                    "colorIndex": 0,
+                    "title": "评测集评审"
+                  }
+                ]
+              },
+              "__spacing": "both"
+            },
+            "cardType": "block"
+          },
+          "cardType": "block"
+        }
+      ]
+    }
+  ]
+}

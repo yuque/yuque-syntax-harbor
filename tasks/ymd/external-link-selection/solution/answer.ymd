@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "<link-card/>",
+    "reason": "外部网页需要块级卡片。"
+  },
+  "B": {
+    "label": "<page-title-card/>",
+    "reason": "语雀页面需要行内标题引用。"
+  },
+  "C": {
+    "label": "[外部地址](https://example.com/)",
+    "reason": "段落中顺带提及地址。"
+  }
+}

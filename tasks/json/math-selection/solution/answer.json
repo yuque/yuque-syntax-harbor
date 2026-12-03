@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "{\n  \"type\": \"element\",\n  \"id\": \"u5d62dda8\",\n  \"name\": \"#root\",\n  \"attrs\": {\n    \"meta\": {\n      \"viewport\": \"fixed\",\n      \"typography\": \"classic\",\n      \"paragraphSpacing\": \"relax\"\n    }\n  },\n  \"children\": [\n    {\n      \"type\": \"element\",\n      \"id\": \"u947b3b1b\",\n      \"name\": \"p\",\n      \"attrs\": {},\n      \"children\": [\n        {\n          \"type\": \"card\",\n          \"id\": \"yfm-generated-math-1\",\n          \"name\": \"math\",\n          \"attrs\": {\n            \"value\": {\n              \"code\": \"x = \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}\"\n            },\n            \"cardType\": \"inline\"\n          },\n          \"cardType\": \"inline\"\n        }\n      ]\n    }\n  ]\n}",
+    "reason": "数学表达式需要渲染。"
+  },
+  "B": {
+    "label": "{\n  \"type\": \"element\",\n  \"id\": \"u287d93d6\",\n  \"name\": \"#root\",\n  \"attrs\": {\n    \"meta\": {\n      \"viewport\": \"fixed\",\n      \"typography\": \"classic\",\n      \"paragraphSpacing\": \"relax\"\n    }\n  },\n  \"children\": [\n    {\n      \"type\": \"element\",\n      \"id\": \"u109cb119\",\n      \"name\": \"p\",\n      \"attrs\": {},\n      \"children\": [\n        {\n          \"type\": \"element\",\n          \"id\": \"u613953fe\",\n          \"name\": \"code\",\n          \"attrs\": {},\n          \"children\": [\n            {\n              \"type\": \"text\",\n              \"id\": \"u2fa71b50\",\n              \"name\": \"#text\",\n              \"attrs\": {},\n              \"data\": \"x\"\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+    "reason": "变量名是代码标识符。"
+  },
+  "C": {
+    "label": "{\n  \"type\": \"element\",\n  \"id\": \"u8e7e4adf\",\n  \"name\": \"#root\",\n  \"attrs\": {\n    \"meta\": {\n      \"viewport\": \"fixed\",\n      \"typography\": \"classic\",\n      \"paragraphSpacing\": \"relax\"\n    }\n  },\n  \"children\": [\n    {\n      \"type\": \"element\",\n      \"id\": \"ue004fb06\",\n      \"name\": \"p\",\n      \"attrs\": {},\n      \"children\": [\n        {\n          \"type\": \"text\",\n          \"id\": \"u67b081b6\",\n          \"name\": \"#text\",\n          \"attrs\": {},\n          \"data\": \"这段文字用于解释公式含义。\"\n        }\n      ]\n    }\n  ]\n}",
+    "reason": "解释性文字不需要公式渲染。"
+  }
+}

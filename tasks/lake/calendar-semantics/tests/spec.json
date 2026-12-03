@@ -1,0 +1,29 @@
+{
+  "format": "lake",
+  "task_name": "calendar-semantics",
+  "task_kind": "semantics",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "instruction_file": "instruction.md",
+  "reference_file": "reference.txt",
+  "dimensions": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明 calendar-card 表示日历卡片，calendar-event 表示日历中的一个日程事件。两点均须表达；把事件解释成另一张日历或普通文本不通过。不查属性和具体包含关系。只依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求复述日程名称、具体日期、配色编号，不要求编号对应的具体颜色、持续天数或题目未出现的事件属性。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明 currentDate 指定日历展示月份；colorIndex 指定配色索引；start/end 分别指定事件开始/结束日期；title 指定事件标题。全部正确才通过；把展示月当事件开始日期、配色索引当数量、颠倒起止日期含义等不通过。只判断各属性的作用，不检查属性挂在哪个标签上，标签归属由结构关系维度判断。只依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求复述日程名称、具体日期、配色编号，不要求编号对应的具体颜色、持续天数或题目未出现的事件属性。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "reference": true,
+      "rubric": "说明外层日历包含一个直接、自闭合的事件子标签；currentDate/colorIndex 属于日历，start/end/title 属于事件。全部正确才通过；事件当日历外同级元素或事件标题归为日历标题不通过。只判断结构归属，不重复判属性含义。只依据答案明确表达的含义判断，允许等价措辞，不要求固定句式。当前维度必答要点全部正确才通过；缺失、错误、矛盾不通过。不从题目或参考答案补全，仅复制源码不算解释。不查其他维度或未列出内容，其他维度的错误或遗漏不得影响本维度。不要求复述日程名称、具体日期、配色编号，不要求编号对应的具体颜色、持续天数或题目未出现的事件属性。 注意：若题目输入为 Directive Markdown、lakex-doc JSON 或 Lake 格式，模型按对应格式的真实节点名/指令名/属性名（如 JSON 中的 alert/type、collapse/summary、colWidths/colSpan/cellBgColor、card value，或 Directive Markdown 中的 :::callout、::audio、:span 等）准确解释同等语义即判通过。"
+    }
+  ]
+}

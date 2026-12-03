@@ -1,0 +1,5 @@
+<image-gallery-card showType="carousel">
+<image-gallery-item src="https://example.com/a.jpg" title="开幕"/>
+<image-gallery-item src="https://example.com/b.jpg" title="分享"/>
+<image-gallery-item src="https://example.com/c.jpg" title="合影"/>
+</image-gallery-card>

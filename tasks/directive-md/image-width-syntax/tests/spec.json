@@ -1,0 +1,29 @@
+{
+  "format": "directive-md",
+  "task_name": "image-width-syntax",
+  "task_kind": "syntax",
+  "aggregation": "mean",
+  "oracle_ceiling": 0.8,
+  "dimensions": [
+    {
+      "name": "仅插入单张图片组件",
+      "type": "rule"
+    },
+    {
+      "name": "地址：src=\"https://example.com/login.png\"",
+      "type": "rule"
+    },
+    {
+      "name": "替代文本：独立字段 alt=\"登录页\"",
+      "type": "rule"
+    },
+    {
+      "name": "标题：独立字段 title=\"新版登录页\"",
+      "type": "rule"
+    },
+    {
+      "name": "固定宽度：width=320",
+      "type": "rule"
+    }
+  ]
+}

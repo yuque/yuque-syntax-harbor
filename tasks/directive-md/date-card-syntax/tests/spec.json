@@ -1,0 +1,17 @@
+{
+  "format": "directive-md",
+  "task_name": "date-card-syntax",
+  "task_kind": "syntax",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "行内日期卡片嵌在句子中",
+      "type": "rule"
+    },
+    {
+      "name": "日期值：date=\"2026-11-10\"",
+      "type": "rule"
+    }
+  ]
+}
