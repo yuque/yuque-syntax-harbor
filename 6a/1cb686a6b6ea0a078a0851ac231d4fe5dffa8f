@@ -1,0 +1,18 @@
+docs/assets/capability-benchmark-dark.svg
+  h_e71c5f234cc147 4-5,8-9
+docs/assets/capability-benchmark.svg
+  h_e71c5f234cc147 4-5,8-9
+scripts/generate_readme_charts.py
+  h_e71c5f234cc147 16-19,83,114,155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "6a1cb686a6b6ea0a078a0851ac231d4fe5dffa8f",
+  "prompts": {},
+  "humans": {
+    "h_e71c5f234cc147": {
+      "author": "chen201724 <1227646458@qq.com>"
+    }
+  }
+}
