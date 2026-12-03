@@ -4,33 +4,26 @@
 
 <h1>Yuque Syntax Harbor</h1>
 
-Benchmarking rich-text document formats for AI agents on [Yuque (语雀)](https://www.yuque.com/)<br>across read/write capability, token efficiency, and streaming latency.
+Evaluating rich-text document formats for AI agents on [Yuque (语雀)](https://www.yuque.com/)<br>51 real-world tasks · Comparing accuracy, token overhead, and streaming latency.
 
-[Overview](#overview) · [Dimensions](#evaluation-dimensions) · [Results](#benchmark-results) · [Quick Start](#quick-start) · [中文文档](./README.zh-CN.md)
+[Formats](#evaluated-formats) · [Results](#benchmark-results) · [Quick Start](#quick-start) · [中文文档](./README.zh-CN.md)
 
 </div>
 
-## Overview
+## Evaluated Formats
 
-`yuque-syntax-harbor` evaluates how effectively large language models read and author rich-text documents across **51 real-world tasks** (17 reading comprehension · 34 authoring & component selection) under both **Zero-shot** (no format documentation) and **With Spec** (paired format specification) conditions:
-
-- **`YMD`** — Markdown-first representation extended with controlled semantic tags for AI agents.
-- **`Lake`** — Native `text/lake` persistence markup used by `lakex-doc`.
-- **`JSON`** — Native `getDocument('json')` full AST node tree used by `lakex-doc`.
-- **`Directive Markdown`** — CommonMark + GFM + generic colon directives (`:::` / `::` / `:`) with raw HTML disabled (unexpressible rich-text constructs count toward fidelity loss).
-
-## Evaluation Dimensions
-
-| Dimension | Metrics | Direction |
-| :--- | :--- | :---: |
-| **Read/Write Capability** | **Overall Score** (mean score across 51 tasks vs. zero-shot baseline) · **Reading** (17 comprehension tasks) · **Writing** (34 generation & selection tasks) | Higher is better ↑ |
-| **Token & Latency Efficiency** | **Tokens per Task** (dynamic input + output tokens) · **Response Time** (time to first visible content & full completion) · **Dynamic Cost per 1k Tasks** | Lower is better ↓ |
+| Format | Syntax Sample | Description | Expressiveness |
+| :--- | :--- | :--- | :---: |
+| **`YMD`** | `Markdown` + `<callout>` | Semantic rich-text markup designed for AI agents | Lossless (`100%`) |
+| **`Lake`** | `<!doctype lake><card ...>` | Yuque native XML-like persistence markup | Lossless (`100%`) |
+| **`JSON`** | `{"type": "root", "children": [...]}` | Yuque native full document AST node tree | Lossless (`100%`) |
+| **`Directive MD`** | `:::callout` · `:badge[...]` | CommonMark + colon directives (no raw HTML) | Lossy (`76.8%`) |
 
 ## Benchmark Results
 
-Evaluated with `deepseek/deepseek-chat` over 408 streaming trials (`51 tasks × 4 formats × 2 conditions`).
+> Evaluated with `deepseek/deepseek-chat` across 408 streaming trials (**17 reading + 34 writing tasks**, comparing **Zero-Shot** and **With Spec** conditions).
 
-### 1. Rich-Text Read/Write Capability
+### 1. Read/Write Capability
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/capability-benchmark-dark.svg" />
