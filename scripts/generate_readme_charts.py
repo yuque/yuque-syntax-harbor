@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 CAP_ORDER = ["ymd", "lake", "json", "directive-md"]
 
 FMT_STYLE = {
-    "ymd": {"label": "YMD", "light": "#2b9e44", "dark": "#3fb950", "glyph": "&lt;/&gt;"},
-    "lake": {"label": "Lake", "light": "#0866ff", "dark": "#388bfd", "glyph": "&#9672;"},
-    "json": {"label": "JSON", "light": "#18181b", "dark": "#e6edf3", "glyph": "{}"},
-    "directive-md": {"label": "Directive MD", "light": "#f97316", "dark": "#fb923c", "glyph": ":::"},
+    "ymd": {"label": "YMD", "light": "#2b9e44", "dark": "#3fb950"},
+    "lake": {"label": "Lake", "light": "#0866ff", "dark": "#388bfd"},
+    "json": {"label": "JSON", "light": "#18181b", "dark": "#e6edf3"},
+    "directive-md": {"label": "Directive MD", "light": "#f97316", "dark": "#fb923c"},
 }
 
 THEMES = {
@@ -80,7 +80,7 @@ def build_capability_svg(cmp_data: dict, manifest: dict, theme_name: str) -> str
     t = THEMES[theme_name]
     W, H = 820, 362
     cw, ch = 398, 354
-    top_y, bot_y = 122.0, 298.0
+    top_y, bot_y = 122.0, 308.0
     plot_h = bot_y - top_y
     y_val = lambda v: bot_y - (v / 100.0) * plot_h
     matrix = cmp_data["matrix"]
@@ -111,9 +111,7 @@ def build_capability_svg(cmp_data: dict, manifest: dict, theme_name: str) -> str
             f'<rect x="{cx - bw/2:.1f}" y="{by:.1f}" width="{bw:.0f}" height="{bh:.1f}" rx="6" fill="{col}"/>'
             f'<text x="{cx:.1f}" y="{by + 23:.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{num_fill}">{s1}</text>'
             f'<circle cx="{cx:.1f}" cy="{y_val(s0):.1f}" r="5" fill="{t["dot_fill"]}" stroke="{dot_stroke}" stroke-width="1.8"/>'
-            f'<rect x="{cx - 12:.1f}" y="{bot_y + 10:.0f}" width="24" height="18" rx="4" fill="{t["badge_bg"]}"/>'
-            f'<text x="{cx:.1f}" y="{bot_y + 22.5:.1f}" text-anchor="middle" font-size="10" font-weight="700" fill="{t["badge_ink"]}">{st["glyph"]}</text>'
-            f'<text x="{cx:.1f}" y="{bot_y + 44:.0f}" text-anchor="middle" font-size="12.5" font-weight="500" fill="{t["ink"]}">{escape(st["label"])}</text>'
+            f'<text x="{cx:.1f}" y="{bot_y + 24:.0f}" text-anchor="middle" font-size="12.5" font-weight="500" fill="{t["ink"]}">{escape(st["label"])}</text>'
             f'</g>'
         )
 
@@ -154,9 +152,7 @@ def build_capability_svg(cmp_data: dict, manifest: dict, theme_name: str) -> str
             f'<text x="{cx - bw/2 - 2:.1f}" y="{ry + 19:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{t["read_ink"]}">{read_sc}</text>'
             f'<rect x="{cx + 2:.1f}" y="{wy:.1f}" width="{bw:.0f}" height="{wh:.1f}" rx="5" fill="{col}"/>'
             f'<text x="{cx + bw/2 + 2:.1f}" y="{wy + 19:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{w_num_fill}">{write_sc}</text>'
-            f'<rect x="{cx - 12:.1f}" y="{bot_y + 10:.0f}" width="24" height="18" rx="4" fill="{t["badge_bg"]}"/>'
-            f'<text x="{cx:.1f}" y="{bot_y + 22.5:.1f}" text-anchor="middle" font-size="10" font-weight="700" fill="{t["badge_ink"]}">{st["glyph"]}</text>'
-            f'<text x="{cx:.1f}" y="{bot_y + 44:.0f}" text-anchor="middle" font-size="12.5" font-weight="500" fill="{t["ink"]}">{escape(st["label"])}</text>'
+            f'<text x="{cx:.1f}" y="{bot_y + 24:.0f}" text-anchor="middle" font-size="12.5" font-weight="500" fill="{t["ink"]}">{escape(st["label"])}</text>'
             f'</g>'
         )
 
