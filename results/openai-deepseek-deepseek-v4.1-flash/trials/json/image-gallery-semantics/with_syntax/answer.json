@@ -1,0 +1,5 @@
+1. 外层是块级卡片 `block`，其 `value.cardName` 为 `imageGallery`，表示一个图片集（图集）组件；内部 `imageList` 中的每个对象（如 `yfm-image-gallery-item-1`、`yfm-image-gallery-item-2`）表示图集里的单个图片项。
+
+2. `showType: "carouselWithThumb"` 表示图集的展示形态为带缩略图的轮播；`src` 是单张图片的地址；`title`（及同值的 `name`）是图片标题；`link` 是点击该图片的跳转链接。
+
+3. 图集通过 `imageList` 包含图片项，共 2 张图；第二张图（`yfm-image-gallery-item-2`）没有 `link` 字段，表示该图片未设置跳转链接。

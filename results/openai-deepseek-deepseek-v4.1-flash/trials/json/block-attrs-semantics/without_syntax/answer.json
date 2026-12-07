@@ -1,0 +1,20 @@
+1. 基础块与列表元素：
+- `h2`：二级标题块。
+- `p`：段落块。
+- `uli`：无序列表项（列表元素）。
+- `#text`：文本叶子节点，作为上述块的内容载体。
+- 顶层 `#root`：文档根元素。
+
+2. 锚点与排版/层级字段：
+- 标题锚点标识：`h2` 的 `id`（如 `sec-1`）作为该标题的锚点标识，用于定位/引用该标题；`name: "h2"` 表示标题层级为二级。
+- `alignment`：出现在 `h2`（`center`）与 `p`（`right`）上，控制该块内文本的对齐方式，取值 `center`/`right`。
+- `textIndent: true`：出现在 `p` 上，表示该段落启用首行缩进。
+- 列表层级属性：`uli` 上 `level: 1` 表示列表层级为第 1 层；`list: "u8deac080"` 标识所属列表；`indexType: 0`、`index: 0`、`parentIndex: [null]`、`indexStyle: {}`、`fid` 描述列表项序号与样式归属。
+- 根节点 `attrs.meta`：`viewport: "fixed"`、`typography: "classic"`、`paragraphSpacing: "relax"` 为文档级排版元信息。
+
+3. 作用范围：
+- 锚点 `id` 仅作用于对应 `h2` 标题元素。
+- `alignment` 仅作用于所在块（该 `h2` 或该 `p`），不影响其他块。
+- `textIndent` 仅作用于该 `p` 段落。
+- 列表的 `level`、`list`、`index` 等仅作用于该 `uli` 列表项及其缩进/编号，不改变其他块。
+- 根节点 `meta` 为文档级设置，作用于整篇文档的排版基调，但不改变各块自身的对齐、缩进等局部属性。

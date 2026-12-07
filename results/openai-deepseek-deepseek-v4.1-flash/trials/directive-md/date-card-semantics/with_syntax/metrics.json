@@ -1,0 +1,31 @@
+{
+  "format": "directive-md",
+  "outputFile": "answer.md",
+  "llmCalls": 1,
+  "stopReason": "stop",
+  "usage": {
+    "input": 306,
+    "output": 139,
+    "cacheRead": 2048,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 2493,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "ttftMs": 1535,
+  "ttfrMs": 1535,
+  "renderLagMs": 0,
+  "firstRenderableChars": 1,
+  "decodeMs": 686,
+  "tpotMs": 4.97,
+  "elapsedMs": 2221,
+  "piVersion": "1.5.2",
+  "toolCalls": 0
+}

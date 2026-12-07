@@ -1,0 +1,13 @@
+{
+  "models": [
+    {
+      "slug": "openai-deepseek-deepseek-v4.1-flash",
+      "model": "openai/deepseek/deepseek-v4.1-flash",
+      "label": "DeepSeek V4.1 Flash",
+      "batch": "syntax-cmp-openai-deepseek-deepseek-v4.1-flash-20261207-233209-batch",
+      "backend": "local",
+      "total_runs": 136,
+      "audit_passed": 136
+    }
+  ]
+}

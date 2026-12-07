@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "json",
+  "task_name": "video-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明该组件是 video 视频卡片，attrs.cardType 为 \"block\"，属于块级卡片（独立成块），不是行内内容，完整表达了视频卡片及块级性质两点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 971,
+        "total_tokens": 1026,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00017865",
+        "cost_details": {
+          "prompt": "0.00014565",
+          "completion": "0.000033",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 videoId 是视频资源标识、用于定位实际视频资源，name 是视频文件名，size 是文件大小且单位为字节，三点均正确，等价措辞符合判据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 54,
+        "prompt_tokens": 1021,
+        "total_tokens": 1075,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000110286",
+        "cost_details": {
+          "prompt": "0.00007635",
+          "completion": "0.0000324",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    }
+  ]
+}

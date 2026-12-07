@@ -1,0 +1,73 @@
+{
+  "reward": 0.3333333333333333,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "calendar-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 0,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案将外层容器称为 `::: calendar` 日历容器，将内部项称为列表项形式的日程事件，未说明 calendar-card 表示日历卡片、calendar-event 表示日程事件这两个真实节点名/语义；虽语义近似，但未按当前格式准确解释对应结构名称，且源码中并无 `::: calendar` 与 `theme=\"violet\"`，属误称包含。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 94,
+        "prompt_tokens": 892,
+        "total_tokens": 986,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001902",
+        "cost_details": {
+          "prompt": "0.0001338",
+          "completion": "0.0000564",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 `2026-11` 为展示月份、`theme=\"violet\"` 为主题配色索引、`2026-11-10 ~ 2026-11-12` 为事件开始/结束日期、`评审` 为事件标题，各属性作用均正确，未出现颠倒或误用。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 82,
+        "prompt_tokens": 932,
+        "total_tokens": 1014,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.000189",
+        "cost_details": {
+          "prompt": "0.0001398",
+          "completion": "0.0000492",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案将外层容器称为 `::: calendar` 指令块，并称 `theme=\"violet\"` 为容器属性，但源码中并无 `::: calendar` 指令块和 `theme` 属性；源码实际是 `calendar-card` 容器（currentDate、colorIndex）内含自闭合 `calendar-event`（start/end/title）。答案未说明事件是直接、自闭合的子标签，且虚构了不存在的指令与属性，结构归属错误。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 111,
+        "prompt_tokens": 912,
+        "total_tokens": 1023,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0002034",
+        "cost_details": {
+          "prompt": "0.0001368",
+          "completion": "0.0000666",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

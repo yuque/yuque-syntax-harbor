@@ -135,6 +135,14 @@ def axis_step(peak: float, default_step: int) -> float:
     return int(step) if float(step).is_integer() else step
 
 
+def bar_number_y(bar_top: float, dot_y: float, floor_y: float) -> float:
+    """Baseline of the value printed inside a bar, moved below the zero-shot dot when the two would collide."""
+    y = bar_top + 23
+    if dot_y - 8 < y + 3 and dot_y + 8 > y - 12 and dot_y + 22 <= floor_y - 6:
+        y = dot_y + 22
+    return y
+
+
 def card_shell(
     t: dict,
     s: dict,
@@ -190,7 +198,7 @@ def build_capability_svg(cmp_data: dict, theme_name: str, lang: str) -> str:
         bars1.append(
             f'<g>'
             f'<rect x="{cx - bw/2:.1f}" y="{by:.1f}" width="{bw:.0f}" height="{bh:.1f}" rx="6" fill="{col}"/>'
-            f'<text x="{cx:.1f}" y="{by + 23:.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{num_fill}">{s1}</text>'
+            f'<text x="{cx:.1f}" y="{bar_number_y(by, y_val(s0), bot_y):.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{num_fill}">{s1}</text>'
             f'<circle cx="{cx:.1f}" cy="{y_val(s0):.1f}" r="5" fill="{t["dot_fill"]}" stroke="{dot_stroke}" stroke-width="1.8"/>'
             f'<text x="{cx:.1f}" y="{bot_y + 24:.0f}" text-anchor="middle" font-size="12.5" font-weight="500" fill="{t["ink"]}">{escape(st["label"])}</text>'
             f'</g>'
@@ -223,7 +231,7 @@ def build_capability_svg(cmp_data: dict, theme_name: str, lang: str) -> str:
         num_fill = t["bar_ink_on_json"] if fmt == "json" else "#ffffff"
         dot_stroke = t["dot_stroke_json"] if fmt == "json" else t["dot_stroke"]
         num = (
-            f'<text x="{cx:.1f}" y="{by + 23:.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{num_fill}">{p1}</text>'
+            f'<text x="{cx:.1f}" y="{bar_number_y(by, y_cnt(p0), bot_y):.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{num_fill}">{p1}</text>'
             if bh >= 30
             else f'<text x="{cx:.1f}" y="{by - 8:.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{t["ink"]}">{p1}</text>'
         )

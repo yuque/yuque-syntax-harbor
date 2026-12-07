@@ -1,0 +1,16 @@
+1. 表格结构说明：
+- `tableHole` 是表格的容器槽位，包裹 `table` 块级元素。
+- `table` 表示整张表格，`attrs` 定义表格整体属性：`colWidths` 为各列宽度数组，`rowCount` 为行数，`colCount` 为列数，`rowHead` 为表头样式，`fitWidth` 控制是否自适应宽度，`spacing` 控制单元格间距。
+- `tr` 表示表格的一行，`children` 为该行的单元格列表。
+- `td` 表示一个单元格，`attrs.col` 标记其所在列索引，`children` 内包裹 `p` 等块节点承载内容。
+
+2. 字段语义：
+- `rowHead: "#f0f0f0;#000000"`：开启首行表头标记，分号前为表头背景色，分号后为表头文字色。
+- `colWidths: [187, 187]`：两列各宽 187（像素），即等宽两列。
+- `colSpan: 2`：该单元格横向跨两列合并。
+- `cellBgColor: "#f5f5f5"`：为该单元格设置浅灰背景色。
+
+3. 包含关系与行结构：
+- 层级为 `tableHole` → `table` → `tr` → `td` → `p` → `#text`；列由 `colWidths`/`colCount` 定义，行由 `tr` 承载，单元格由 `td` 承载。
+- 第一行（`yfm-tr-1-1`）含两个 `td`（`col` 为 0 和 1），配合 `rowHead` 即为标题行。
+- 第二行（`yfm-tr-1-4`）只有一个 `td`，因其 `colSpan: 2` 横跨两列，故单单元格即覆盖整行两列宽度。

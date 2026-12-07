@@ -1,0 +1,5 @@
+1. 外层分栏容器是 `class="lake-columns"` 的 `<article>`，表示整个分栏区块；内部分栏子项是 `class="lake-column-item"` 的 `<article>`，表示该分栏区块中的单个栏位。
+
+2. 示例包含 3 栏。外层容器与各栏之间是包含与被包含的关系：3 个 `lake-column-item` 都是外层 `lake-columns` 的直接子项。各栏之间是并列关系，按文档顺序排列，并通过 `style="width: 33.333333%"` 分别占据约三分之一宽度。
+
+3. 每个分栏子项内部的 `<p>`、`<strong>`、`<span>` 等内容均归属于该分栏子项自身，即分别属于对应的 `lake-column-item` 栏位，而不是外层容器或其他栏位。

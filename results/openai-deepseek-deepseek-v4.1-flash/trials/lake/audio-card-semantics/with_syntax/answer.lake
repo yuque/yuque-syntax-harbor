@@ -1,0 +1,8 @@
+1. 该节点是**音频卡片**（`name="audio"`）。虽然 `type="inline"`，但它独占顶层、不嵌在 `<p>` 内，且 payload 中 `margin` 含 `top: true` 与 `bottom: true`，按规范应识别为**块级卡片**（块卡）。
+
+2. 核心字段：
+- `audioId`：音频资源标识，值为 `audio_inputs/2026/sample.wav`，用于定位/引用已上传的音频资源。
+- `fileName`：音频文件名，值为 `sample-audio.wav`，用于展示与下载命名。
+- `fileSize`：文件大小，值为 `441233`，单位为**字节（byte）**。
+
+（其余字段如 `status`、`message`、`download`、`id`、`margin` 为状态与展示控制，不属于上述三个核心字段。）

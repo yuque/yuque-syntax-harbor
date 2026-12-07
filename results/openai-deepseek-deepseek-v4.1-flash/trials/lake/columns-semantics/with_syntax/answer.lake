@@ -1,0 +1,5 @@
+1. 外层容器：`<article class="lake-columns" data-lake-id="yfm-columns-1-1" id="yfm-columns-1-1">` 表示分栏容器（columns），用于承载多个分栏子项。内部分栏子项：`<article class="lake-column-item" style="width: 33.333333%">` 表示单个分栏（column item），`style="width: ..."` 指定该栏宽度占比。
+
+2. 示例包含 3 栏（`yfm-column-1-2`、`yfm-column-1-3`、`yfm-column-1-4`，各 `width: 33.333333%`）。外层与各栏之间是父子包含关系：三个 `lake-column-item` 均直接嵌套在同一个 `lake-columns` 容器内。各栏之间是同级并列关系，按文档顺序从左到右排列，宽度合计约 100%。
+
+3. 每个分栏子项内部的 `<p>` 段落（含 `<strong>`、`<span>` 等行内内容）归属于该分栏子项，即只在该栏内显示，不跨栏共享。

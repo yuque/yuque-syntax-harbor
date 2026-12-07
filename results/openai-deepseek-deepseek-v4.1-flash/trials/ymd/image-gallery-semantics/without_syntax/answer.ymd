@@ -1,0 +1,5 @@
+1. `image-gallery-card` 是图集卡片容器，表示整个图集组件；`image-gallery-item` 是图集内的单个图片项，表示一张图片及其相关属性。
+
+2. `showType` 用于指定图集的展示类型；`src` 指定图片地址；`title` 指定图片标题；`link` 指定该图片关联的链接。`carouselWithThumb` 表示以带缩略图的轮播方式展示图集。
+
+3. 图集与图片项是包含关系：`image-gallery-card` 包含多个 `image-gallery-item`。当前示例包含 2 个图片项。展示方式由 `showType` 控制为带缩略图的轮播；各图片属性作用于对应的单个图片项。第二项未设置 `link`，表示该图片没有关联链接。

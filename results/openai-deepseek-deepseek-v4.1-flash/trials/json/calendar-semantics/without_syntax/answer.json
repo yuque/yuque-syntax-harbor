@@ -1,0 +1,16 @@
+1. 外层容器是 `#root` 根节点，其下通过 `hole` 元素承载一个 `calendar` 卡片，表示文档中的日历容器；内部日程项是 `schedules` 中按日期键（如 `20261110`）存放的数组元素，每个元素表示一条日程事件。
+
+2. 字段作用：
+- `currentDate`：日历当前展示的月份/日期，值为 `20261101`，表示 2026 年 11 月。
+- `colorIndex`：主题配色索引，日历容器上的 `0` 表示该日历使用的配色方案；事件上的 `colorIndex` 表示该事件使用的配色索引。
+- `start` / `end`：事件开始日期与结束日期，如 `20261110` 至 `20261112`。
+- `title`：事件标题，如“评审”。
+- `id`：事件或卡片的唯一标识。
+- `schedules`：以日期为键的事件集合，用于按日期组织日程项。
+- `__spacing`：卡片间距/排版属性，值为 `both`。
+- `cardType`：卡片类型，值为 `block`，表示块级卡片。
+
+3. 包含关系与属性归属：
+- `#root` 包含 `hole`，`hole` 包含 `calendar` 卡片；`calendar` 卡片的 `attrs.value` 中包含 `schedules`，`schedules` 的日期键下包含日程事件对象。即日历容器包含日程事件。
+- 归属于日历容器层的属性：`currentDate`、日历级 `colorIndex`、`schedules`、`__spacing`，以及卡片层的 `cardType`。
+- 归属于日程事件层的属性：事件 `id`、`start`、`end`、事件级 `colorIndex`、`title`。

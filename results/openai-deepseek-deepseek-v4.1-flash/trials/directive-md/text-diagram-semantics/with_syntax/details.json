@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "text-diagram-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明语言标记 mermaid 使该块按文本图组件解析渲染，而非普通源码代码块原样展示，并指出普通源码块只保留代码文本、文本图被渲染为图形，完整覆盖本维度必答要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 805,
+        "total_tokens": 868,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00015855",
+        "cost_details": {
+          "prompt": "0.00012075",
+          "completion": "0.0000378",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明内部图形描述源码是文本图组件的正文内容、整体被围栏包裹并属于该组件，且指出结构在闭合围栏（与开头同数量的三个反引号）处结束，围栏之后不再属于该文本图，符合结束边界与整体渲染关系的要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 806,
+        "total_tokens": 880,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001653",
+        "cost_details": {
+          "prompt": "0.0001209",
+          "completion": "0.0000444",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

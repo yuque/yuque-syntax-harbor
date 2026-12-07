@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "date-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "模型明确说明 `:date{date=\"2026-11-10\"}` 是行内文本指令，嵌在段落文字中，属于行内内容而非块级内容，并称其为行内日期卡片，准确表达了 date-card 的行内日期卡片语义，符合必答要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 74,
+        "prompt_tokens": 739,
+        "total_tokens": 813,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00015525",
+        "cost_details": {
+          "prompt": "0.00011085",
+          "completion": "0.0000444",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "模型答案明确说明 date 字段取值为 2026-11-10，表示公历 2026 年 11 月 10 日，只表达日历中的某一天，不表示具体时间点，符合评分维度要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 756,
+        "total_tokens": 819,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001512",
+        "cost_details": {
+          "prompt": "0.0001134",
+          "completion": "0.0000378",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}
