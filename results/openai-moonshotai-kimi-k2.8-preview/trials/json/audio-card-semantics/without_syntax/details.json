@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "json",
+  "task_name": "audio-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确指出该节点为音频卡片（audio card），并说明 attrs.cardType 与顶层 cardType 均为 \"block\"，作为独立块级元素存在而非行内内容，符合块级音频卡片的语义要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 1060,
+        "total_tokens": 1119,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000119136",
+        "cost_details": {
+          "prompt": "0.0000822",
+          "completion": "0.0000354",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 id 是音频资源定位标识/存储路径，fileName 是原始文件名，fileSize 是文件大小且单位为字节（Bytes），三个核心字段语义均正确，等价措辞可接受。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 1106,
+        "total_tokens": 1162,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "cost": "0.000086604",
+        "cost_details": {
+          "prompt": "0.0000507",
+          "completion": "0.0000336",
+          "input_cache_read": "0.000002304"
+        }
+      }
+    }
+  ]
+}

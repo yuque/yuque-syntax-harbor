@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "details-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明details为可折叠容器、summary为摘要，并指出open=true表示展开状态，折叠时仅显示summary、展开后显示正文，符合语义判据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 1071,
+        "total_tokens": 1119,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000114186",
+        "cost_details": {
+          "prompt": "0.00008385",
+          "completion": "0.0000288",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明summary与后续正文是同级兄弟节点，正文位于summary结束标签之后、不位于summary内部，且都属于外层details容器，符合结构关系要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 1066,
+        "total_tokens": 1112,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000112236",
+        "cost_details": {
+          "prompt": "0.0000831",
+          "completion": "0.0000276",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    }
+  ]
+}

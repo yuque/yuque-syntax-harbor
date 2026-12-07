@@ -409,7 +409,8 @@ def build_models_svg(models: list[dict], theme_name: str, lang: str) -> str:
     slot_w = min(24.0, (group_w - 14.0) / len(CAP_ORDER))
     bw = max(4.0, slot_w - 2.0)
     num_size = 10 if slot_w >= 20 else 8.5
-    label_chars = max(6, int(group_w / 6.4))
+    label_size = 12 if all(len(short_label(m["label"], 99)) <= group_w / 6.6 for m in models) else 11
+    label_chars = max(6, int(group_w / (0.53 * label_size)))
 
     def legend(extra: str = "") -> str:
         parts, x = [], 0.0
@@ -441,9 +442,11 @@ def build_models_svg(models: list[dict], theme_name: str, lang: str) -> str:
                 val = value_of(matrix[fmt])
                 bx = gx + (fi - len(CAP_ORDER) / 2.0) * slot_w + (slot_w - bw) / 2.0
                 by = y_val(val)
+                # Print the value above the bar, and above the zero-shot dot when that sits at or over the bar top.
+                top = min(by, y_val(dot_of(matrix[fmt])) - 5) if dot_of and y_val(dot_of(matrix[fmt])) < by + 12 else by
                 out.append(
                     f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{bot_y - by:.1f}" rx="3" fill="{col}"/>'
-                    f'<text x="{bx + bw / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" font-size="{num_size if val < 1000 else 8.5}" font-weight="600" fill="{t["ink"]}">{val}</text>'
+                    f'<text x="{bx + bw / 2:.1f}" y="{top - 5:.1f}" text-anchor="middle" font-size="{num_size if val < 1000 else 8.5}" font-weight="600" fill="{t["ink"]}">{val}</text>'
                 )
                 if dot_of:
                     dot_stroke = t["dot_stroke_json"] if fmt == "json" else t["dot_stroke"]
@@ -451,7 +454,7 @@ def build_models_svg(models: list[dict], theme_name: str, lang: str) -> str:
                         f'<circle cx="{bx + bw / 2:.1f}" cy="{y_val(dot_of(matrix[fmt])):.1f}" r="3.5" fill="{t["dot_fill"]}" stroke="{dot_stroke}" stroke-width="1.5"/>'
                     )
             out.append(
-                f'<text x="{gx:.1f}" y="{bot_y + 24:.0f}" text-anchor="middle" font-size="12" font-weight="500" fill="{t["ink"]}">{escape(short_label(model["label"], label_chars))}</text>'
+                f'<text x="{gx:.1f}" y="{bot_y + 24:.0f}" text-anchor="middle" font-size="{label_size}" font-weight="500" fill="{t["ink"]}">{escape(short_label(model["label"], label_chars))}</text>'
             )
         return "".join(out)
 

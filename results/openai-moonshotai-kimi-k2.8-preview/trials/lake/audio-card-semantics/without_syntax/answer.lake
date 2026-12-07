@@ -1,0 +1,65 @@
+1. 文档组件类型与内容属性
+
+该元素是一个行内卡片（inline card）。判断依据：
+
+- 根标签为 `<card>`，说明它不是普通文本节点，而是 Lake 存储中的卡片节点。
+- `type="inline"` 明确表示它是行内内容，而不是独立占一行的块级卡片。
+- `name="audio"` 表示这个行内卡片承载的是音频组件。
+
+因此，它表示嵌入在文档正文中的音频组件，属于行内内容。
+
+2. 三个核心字段的语义
+
+这个卡片的 `value` 是一个 URL 编码后的 JSON 对象。解码后核心结构如下：
+
+```json
+{
+  "status": "uploaded",
+  "audioId": "audio_inputs/2026/sample.wav",
+  "fileName": "sample-audio.wav",
+  "fileSize": 441233,
+  "message": null,
+  "download": false,
+  "id": "yfm-generated-audio-1",
+  "margin": {
+    "top": true,
+    "bottom": true
+  }
+}
+```
+
+三个核心字段分别是：
+
+- `audioId`：音频资源标识  
+  用于唯一标识这份音频资源在存储系统中的位置或对象键。这里的值是：
+
+  ```text
+  audio_inputs/2026/sample.wav
+  ```
+
+  它更偏向“资源 ID / 存储路径”，不一定等同于用户看到的文件名。
+
+- `fileName`：文件名  
+  表示该音频在用户界面中展示或下载时使用的文件名。这里的值是：
+
+  ```text
+  sample-audio.wav
+  ```
+
+  它主要用于显示和下载命名，而不是底层资源寻址。
+
+- `fileSize`：文件大小  
+  表示音频文件的大小数值。这里的值是：
+
+  ```json
+  441233
+  ```
+
+  单位是字节（bytes）。  
+  换算后约为 431 KB。
+
+补充说明：
+
+- `audioId` 回答“资源在哪里/如何定位”
+- `fileName` 回答“这个文件叫什么名字”
+- `fileSize` 回答“这个文件有多大，单位是字节”

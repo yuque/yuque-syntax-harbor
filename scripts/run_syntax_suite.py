@@ -119,6 +119,9 @@ def audit_trial(root: Path, item: dict, task_dir: Path, expected_model: str | No
             }
             errors.extend(k for k, ok in checks.items() if not ok)
             usage = metrics.get("usage", {})
+            # Asking for no reasoning is not enough: some models reason regardless.
+            if usage.get("reasoning"):
+                errors.append("reasoning tokens in response")
             cached_input_tokens = usage.get("cacheRead") or 0
             uncached_input_tokens = (usage.get("input") or 0) + (usage.get("cacheWrite") or 0)
             input_tokens = uncached_input_tokens + cached_input_tokens

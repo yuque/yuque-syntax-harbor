@@ -1,0 +1,73 @@
+{
+  "reward": 0.6666666666666666,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "image-gallery-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明外层 `<card>` 是图集容器组件，`imageList` 中每个对象是一张图片项，等价表达了 image-gallery-card 表示图集卡片、image-gallery-item 表示单张图片项，未误释为独立图集或普通文本。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 1890,
+        "total_tokens": 1962,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "cost": "0.00013854",
+        "cost_details": {
+          "prompt": "0.0000915",
+          "completion": "0.0000432",
+          "input_cache_read": "0.00000384"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 showType: \"carouselWithThumb\" 为“轮播+缩略图形态展示”，src/original.url 为图片地址，title/name 为图片标题，link 为跳转链接，四个必答要点均正确且无混淆。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 1930,
+        "total_tokens": 2000,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "cost": "0.000105708",
+        "cost_details": {
+          "prompt": "0.0000591",
+          "completion": "0.000042",
+          "input_cache_read": "0.000004608"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案说明了外层图集包含两个同级图片项、共两张图，也说明 showType 作用于图集、第二项无 link 不继承；但仅分别列举 src/title/link 的基本含义，未明确说明这些属性分别归属于各自图片项（如“每个图片项的 src/title/link”），缺少评分维度要求的归属说明。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 2023,
+        "total_tokens": 2109,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "cost": "0.000129258",
+        "cost_details": {
+          "prompt": "0.00007305",
+          "completion": "0.0000516",
+          "input_cache_read": "0.000004608"
+        }
+      }
+    }
+  ]
+}

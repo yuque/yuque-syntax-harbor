@@ -1,0 +1,13 @@
+1. **`calendar-card`** 表示日历卡片，即整个日历的容器；**`calendar-event`** 表示日历中的日程事件。
+
+2. 各属性作用：
+   - `currentDate`：指定日历当前显示的月份，用于定位日历视图。
+   - `colorIndex`：指定日历卡片使用的颜色主题索引。
+   - `start`：指定事件的开始日期。
+   - `end`：指定事件的结束日期。
+   - `title`：指定事件的标题名称。
+
+3. 包含关系与属性归属：
+   - `calendar-event` 嵌套在 `calendar-card` 内部，即**日历包含事件**，一个日历卡片可以包含多个事件。
+   - 属于**日历**（`calendar-card`）的属性：`currentDate`、`colorIndex`。
+   - 属于**事件**（`calendar-event`）的属性：`start`、`end`、`title`。

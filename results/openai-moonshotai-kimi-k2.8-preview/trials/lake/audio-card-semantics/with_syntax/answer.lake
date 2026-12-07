@@ -1,0 +1,28 @@
+## 1. 文档组件类型与内容层级
+
+这是一个**音频卡片（audio card）**，`name="audio"`。
+
+- `type="inline"` 表明它属于行内卡片，但在本例中它携带了 `"margin":{"top":true,"bottom":true}`，这使其在渲染时被识别为**独占顶层位置的块级音频卡片**（即视觉上按块级元素展示，而非嵌入在段落文字中间）。
+- 解码后的 JSON 内容如下：
+  ```json
+  {
+    "status": "uploaded",
+    "audioId": "audio_inputs/2026/sample.wav",
+    "fileName": "sample-audio.wav",
+    "fileSize": 441233,
+    "message": null,
+    "download": false,
+    "id": "yfm-generated-audio-1",
+    "margin": { "top": true, "bottom": true }
+  }
+  ```
+
+## 2. 三个核心字段的语义
+
+| 字段 | 作用 |
+|------|------|
+| `audioId` | **音频资源标识**。存储桶/对象存储中的资源路径（`audio_inputs/2026/sample.wav`），用于服务端定位和加载音频流，是音频数据的唯一寻址标识。 |
+| `fileName` | **文件名**。展示给用户的原始文件名（`sample-audio.wav`），用于界面显示、下载时的默认文件名等场景。 |
+| `fileSize` | **文件大小**。表示音频文件的体积，**单位为字节（Byte）**。此处 `441233` 即约 441 KB（441233 ÷ 1024 ≈ 431 KB）。 |
+
+其余字段如 `status: "uploaded"` 表示上传状态已完成，`download: false` 表示不提供下载入口，`id` 为卡片自身的 DOM/渲染标识，`margin` 控制上下外边距使其呈现块级布局。

@@ -1,0 +1,73 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "calendar-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 calendar-card 是日历卡片、表示日历整体，calendar-event 是日历事件、表示日程中的一项安排，两点均正确表达，无把事件解释成另一张日历或普通文本的错误。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 837,
+        "total_tokens": 893,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "cost": "0.000121518",
+        "cost_details": {
+          "prompt": "0.00008715",
+          "completion": "0.0000336",
+          "input_cache_read": "0.000000768"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 currentDate 指定日历当前展示的年月、colorIndex 为日历配色索引、start/end 分别为事件开始/结束日期、title 为事件标题，语义均正确，无颠倒或误称。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 877,
+        "total_tokens": 936,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00016695",
+        "cost_details": {
+          "prompt": "0.00013155",
+          "completion": "0.0000354",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 calendar-card 为父容器直接包含自闭合的 calendar-event 子标签，并将 currentDate/colorIndex 归为日历属性、start/end/title 归为事件属性，结构归属全部正确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 857,
+        "total_tokens": 916,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "cost": "0.000126318",
+        "cost_details": {
+          "prompt": "0.00009015",
+          "completion": "0.0000354",
+          "input_cache_read": "0.000000768"
+        }
+      }
+    }
+  ]
+}

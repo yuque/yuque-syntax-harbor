@@ -1,0 +1,73 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "image-gallery-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 0,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型将外层组件称为 imageGallery、内部项称为 image，未按文档格式真实节点名 image-gallery-card 与 image-gallery-item 解释；虽语义近似，但未准确表达对应结构名，判不通过。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 60,
+        "prompt_tokens": 1006,
+        "total_tokens": 1066,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001869",
+        "cost_details": {
+          "prompt": "0.0001509",
+          "completion": "0.000036",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案将单图地址字段称为 `url`，而源码/基准中对应字段为 `src`；虽解释了地址语义，但未准确对应 `src` 字段名，且未说明 `showType` 控制图集展示方式，仅直接解释 `carouselWithThumb`。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 1046,
+        "total_tokens": 1121,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0002019",
+        "cost_details": {
+          "prompt": "0.0001569",
+          "completion": "0.000045",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型答案未说明 src/title/link 分别归属于各自图片项，仅列举字段基本含义；且将外层组件命名为 imageGallery、内部项为 image，未对应源码中的 image-gallery-card/image-gallery-item 结构语义。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 1139,
+        "total_tokens": 1201,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00020805",
+        "cost_details": {
+          "prompt": "0.00017085",
+          "completion": "0.0000372",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

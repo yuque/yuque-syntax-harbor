@@ -1,0 +1,14 @@
+1. **外层图集组件与内部单个图片项分别表示什么**
+   - 外层图集组件是一个块级卡片（`type: "card"`、`name: "block"`、`cardType: "block"`），通过 `attrs.value.cardName: "imageGallery"` 表明它是“图片集”卡片；它整体作为一个独立块，被包裹在 `#root` 下的 `hole` 槽位节点中。
+   - 内部单个图片项是 `cardValue.imageList`（以及同内容的 `editImageList`）数组中的对象，每个对象代表图集中的一张图片，包含该图片自身的 `id`、`src`、`name`、`title`、`link`、`status` 和 `original` 等属性。
+
+2. **展示形态字段与单图地址、标题、跳转链接字段各自的作用**
+   - 展示形态字段：`showType: "carouselWithThumb"`（以及对应的 `editShowType`）表示图集的展示方式为“轮播 + 缩略图”形态，即图片以轮播形式展示，并配有缩略图导航；`editShowType` 则是编辑态下记录的同类展示形态设置。
+   - 单图地址：`src` 是该图片项实际用于展示的图片资源地址；`original.url` 则记录原始图片地址，`original` 还带有 `type: "url"`、`from: "ui"`、`ratio: 1` 等原始信息。
+   - 标题：`title` 是该图片项的展示标题（此处两张图分别为“封面”“内页”），`name` 与 `title` 同值，也用于标识图片项名称。
+   - 跳转链接：`link` 是该图片项被点击时可跳转的外部链接地址；第一张图设置为 `https://example.com/post`，表示点击第一张图会跳转到该链接。
+
+3. **图集与图片项的包含关系、图片数量，以及第二张图未设置跳转链接表示什么**
+   - 包含关系：外层 `imageGallery` 图集卡片通过 `cardValue.imageList` 数组包含若干图片项；每个图片项是该数组中的一个对象，属于图集的内部成员。
+   - 图片数量：`imageList`（及 `editImageList`）中共有 2 个图片项对象，因此该图集包含 2 张图片。
+   - 第二张图未设置跳转链接：第二张图片项中没有 `link` 字段，表示该图片未配置点击跳转链接，通常即点击该图不会触发链接跳转（仅作为展示图片）。

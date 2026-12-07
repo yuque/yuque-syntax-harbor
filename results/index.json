@@ -8,6 +8,24 @@
       "backend": "local",
       "total_runs": 136,
       "audit_passed": 136
+    },
+    {
+      "slug": "openai-qwen-qwen3.8-max",
+      "model": "openai/qwen/qwen3.8-max",
+      "label": "Qwen 3.8 Max",
+      "batch": "syntax-cmp-openai-qwen-qwen3.8-max-20261207-233843-batch",
+      "backend": "local",
+      "total_runs": 136,
+      "audit_passed": 136
+    },
+    {
+      "slug": "openai-moonshotai-kimi-k2.8-preview",
+      "model": "openai/moonshotai/kimi-k2.8-preview",
+      "label": "Kimi K2.8 Preview",
+      "batch": "syntax-cmp-openai-moonshotai-kimi-k2.8-preview-20261207-235138-batch",
+      "backend": "local",
+      "total_runs": 136,
+      "audit_passed": 136
     }
   ]
 }

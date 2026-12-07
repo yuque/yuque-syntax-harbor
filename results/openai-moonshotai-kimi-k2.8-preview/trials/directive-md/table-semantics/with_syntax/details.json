@@ -1,0 +1,73 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "table-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 0.3333,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型将源码误判为 GFM 管道表格，未识别 Directive Markdown 的 table/colgroup/col/tr/td 结构；称不存在 colspan=2 与背景色，且称第二行有两个独立单元格，与参考答案中第二行单单元格 colspan=2 覆盖两列相矛盾。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 1496,
+        "total_tokens": 1574,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0002712",
+        "cost_details": {
+          "prompt": "0.0002244",
+          "completion": "0.0000468",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型答案将源码解释为 GFM 管道表格，称不存在 colspan=2 与背景色，且未说明 width=187 像素列宽；而评分维度要求解释 rowHead=true、width=187 像素、colspan=2 横跨两列、backgroundColor 背景色，模型未准确对应这些属性语义，故不通过。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 1563,
+        "total_tokens": 1649,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "cost": "0.000135522",
+        "cost_details": {
+          "prompt": "0.00008085",
+          "completion": "0.0000516",
+          "input_cache_read": "0.000003072"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型将源码解释为普通 GFM 管道表格，称不存在 colspan=2 与背景色，第二行是两个独立单元格；但评分维度要求说明第二行一个单元格覆盖两列，模型明确否认覆盖关系，故不通过。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 1523,
+        "total_tokens": 1585,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "cost": "0.000115122",
+        "cost_details": {
+          "prompt": "0.00007485",
+          "completion": "0.0000372",
+          "input_cache_read": "0.000003072"
+        }
+      }
+    }
+  ]
+}

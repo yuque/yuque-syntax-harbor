@@ -41,9 +41,27 @@ output_per_1m = 8.0
 [models."openai/deepseek/deepseek-v4.1-flash"]
 label = "DeepSeek V4.1 Flash"
 
+[models."openai/qwen/qwen3.8-max"]
+label = "Qwen 3.8 Max"
+
+[models."openai/moonshotai/kimi-k2.8-preview"]
+label = "Kimi K2.8 Preview"
+
 # ZenMux list prices in USD (first pricing tier of GET /api/v1/models, 2026-12-08).
 [pricing."openai/deepseek/deepseek-v4.1-flash"]
 currency = "USD"
 cache_hit_input_per_1m = 0.0015
 uncached_input_per_1m = 0.075
 output_per_1m = 0.3
+
+[pricing."openai/qwen/qwen3.8-max"]
+currency = "USD"
+cache_hit_input_per_1m = 0.17
+uncached_input_per_1m = 2
+output_per_1m = 6
+
+[pricing."openai/moonshotai/kimi-k2.8-preview"]
+currency = "USD"
+cache_hit_input_per_1m = 0.25
+uncached_input_per_1m = 1
+output_per_1m = 4

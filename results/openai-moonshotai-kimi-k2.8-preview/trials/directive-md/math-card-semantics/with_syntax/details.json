@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "math-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "模型答案明确指出 `:math{code=\"E=mc^2\"}` 是嵌入句子内部的数学公式组件，属于行内内容而非块级内容，并说明 `code` 存放 LaTeX 公式源码、渲染后显示为数学公式，符合行内数学公式卡片的语义要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 75,
+        "prompt_tokens": 715,
+        "total_tokens": 790,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00015225",
+        "cost_details": {
+          "prompt": "0.00010725",
+          "completion": "0.000045",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 code 存放原始 LaTeX 公式源码（E=mc^2），并指出源码作为结构化输入由渲染器按 LaTeX 语法解析后显示为排版后的数学公式，完整表达了源码格式含义及与显示公式的渲染关系。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 66,
+        "prompt_tokens": 729,
+        "total_tokens": 795,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00014895",
+        "cost_details": {
+          "prompt": "0.00010935",
+          "completion": "0.0000396",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

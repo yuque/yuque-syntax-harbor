@@ -1,0 +1,7 @@
+1. 示例中包含两种外部链接组件：
+- `bookmarkInline`（`name: "bookmarkInline"`，`attrs.cardType: "inline"`）：表示**行内标题外链**形态。它作为行内卡片直接嵌套在段落 `p` 的 `children` 中，与前后文本（如“相关资料见”和“。”）处于同一行流式排列。
+- `bookmark`（`name: "bookmark"`，`attrs.cardType: "block"`）：表示**块级外链卡片**形态。它被包裹在 `#root` 下的 `hole` 槽位元素中，作为独立占满一行的块级卡片展示。
+
+2. 目标地址与展示标题字段的作用：
+- **目标地址字段**（`value.src` 以及 `value.detail.url`）：用于指定该外部链接实际指向的目标 URL 地址，是用户点击后发生跳转的真实网络位置。
+- **展示标题字段**（`value.detail.title`）：用于定义该链接在文档编辑器中渲染时向读者展示的友好名称或标题文本（如示例中的“A 文档”、“B 文档”），替代直接裸露显示原始 URL。
