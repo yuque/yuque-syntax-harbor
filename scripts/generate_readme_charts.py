@@ -70,15 +70,12 @@ I18N = {
         "title_font": SERIF_EN,
         "title_size": "24",
         "title_weight": "400",
-        "cap_svg_title": "Overall Score and Reading vs. Writing Capability",
-        "c1_title": "Overall Score",
-        "c1_sub": "Benchmark score across 51 tasks · Higher is better",
+        "cap_svg_title": "Reading Score and Fully Correct Tasks",
+        "c1_title": "Reading Score",
+        "c1_sub": "Mean score across {n} reading tasks · Higher is better",
         "c1_leg": "Zero-shot baseline",
-        "c2_title": "Reading vs. Writing",
-        "c2_sub": "Accuracy by task direction (%) · Higher is better",
-        "c2_leg_r": "Reading (17 tasks)",
-        "c2_leg_w": "Writing (34 tasks)",
-        "c2_leg_w_x": 148,
+        "c2_title": "Full Pass",
+        "c2_sub": "Tasks with every criterion passed (of {n}) · Higher is better",
         "eff_svg_title": "Tokens per Task and Response Time Efficiency",
         "c3_title": "Tokens per Task",
         "c3_sub": "Dynamic input + output tokens · Lower is better",
@@ -90,9 +87,9 @@ I18N = {
         "c4_leg_first": "First visible content",
         "c4_leg_full": "Full completion",
         "c4_leg_full_x": 150,
-        "mod_svg_title": "Overall Score and Tokens per Task by Model",
+        "mod_svg_title": "Reading Score and Tokens per Task by Model",
         "m1_title": "Score by Model",
-        "m1_sub": "With-spec score across 51 tasks · Higher is better",
+        "m1_sub": "With-spec score across {n} reading tasks · Higher is better",
         "m1_leg": "Zero-shot",
         "m2_title": "Tokens by Model",
         "m2_sub": "Dynamic input + output per task · Lower is better",
@@ -101,15 +98,12 @@ I18N = {
         "title_font": TITLE_ZH,
         "title_size": "22",
         "title_weight": "600",
-        "cap_svg_title": "综合得分与富文本读写准确率",
-        "c1_title": "综合得分",
-        "c1_sub": "51 道富文本任务平均得分 · 越高越优",
+        "cap_svg_title": "阅读理解得分与全项通过题数",
+        "c1_title": "阅读理解得分",
+        "c1_sub": "{n} 道阅读题平均得分 · 越高越优",
         "c1_leg": "零样本基线",
-        "c2_title": "阅读与写作",
-        "c2_sub": "按任务方向统计准确率 (%) · 越高越优",
-        "c2_leg_r": "阅读理解 (17 题)",
-        "c2_leg_w": "内容生成 (34 题)",
-        "c2_leg_w_x": 134,
+        "c2_title": "全项通过",
+        "c2_sub": "全部判据通过的题数（共 {n} 题）· 越高越优",
         "eff_svg_title": "单题 Token 消耗与响应耗时",
         "c3_title": "单题 Token 消耗",
         "c3_sub": "动态输入 + 输出 Token · 越低越优",
@@ -121,9 +115,9 @@ I18N = {
         "c4_leg_first": "首字可见",
         "c4_leg_full": "完整生成",
         "c4_leg_full_x": 92,
-        "mod_svg_title": "各模型综合得分与单题 Token 消耗",
+        "mod_svg_title": "各模型阅读理解得分与单题 Token 消耗",
         "m1_title": "各模型得分",
-        "m1_sub": "提供语法说明后 51 题平均得分 · 越高越优",
+        "m1_sub": "提供语法说明后 {n} 道阅读题平均得分 · 越高越优",
         "m1_leg": "零样本",
         "m2_title": "各模型 Token 消耗",
         "m2_sub": "单题动态输入 + 输出 Token · 越低越优",
@@ -207,8 +201,10 @@ def build_capability_svg(cmp_data: dict, theme_name: str, lang: str) -> str:
         f'<text x="15" y="0">{escape(s["c1_leg"])}</text>'
     )
 
-    # Card 2: Reading vs. Writing (17 reading tasks vs 34 generation tasks, YMD first)
+    # Card 2: Full Pass (tasks with every criterion passed; dot = zero-shot)
     c2x, c2y = 420, 4
+    n_tasks = max(matrix[f]["with_syntax"]["scored"] for f in CAP_ORDER)
+    y_cnt = lambda v: bot_y - (v / n_tasks) * plot_h
     grids2 = "".join(
         f'<line x1="{c2x + 30}" y1="{y_val(g):.1f}" x2="{c2x + cw - 30}" y2="{y_val(g):.1f}" stroke="{t["grid"]}" stroke-dasharray="3.5 3.5"/>'
         for g in (0, 25, 50, 75, 100)
@@ -218,45 +214,37 @@ def build_capability_svg(cmp_data: dict, theme_name: str, lang: str) -> str:
     for i, fmt in enumerate(CAP_ORDER):
         st = FMT_STYLE[fmt]
         col = st[theme_name]
-        bk = matrix[fmt]["with_syntax"]["by_kind"]
-        n_syn = bk["syntax"]["count"]
-        n_sel = bk["selection"]["count"]
-        read_sc = round((bk["semantics"]["mean_score"] or 0) * 100)
-        write_sc = round(
-            (((bk["syntax"]["mean_score"] or 0) * n_syn + (bk["selection"]["mean_score"] or 0) * n_sel) / (n_syn + n_sel)) * 100
-        )
-
+        p1 = matrix[fmt]["with_syntax"]["full_pass"]
+        p0 = matrix[fmt]["without_syntax"]["full_pass"]
         cx = c2x + 30 + slot_w * (i + 0.5)
-        bw = 24.0
-        ry, rh = y_val(read_sc), bot_y - y_val(read_sc)
-        wy, wh = y_val(write_sc), bot_y - y_val(write_sc)
-        w_num_fill = t["bar_ink_on_json"] if fmt == "json" else "#ffffff"
-
+        bw = 44.0
+        by = y_cnt(p1)
+        bh = bot_y - by
+        num_fill = t["bar_ink_on_json"] if fmt == "json" else "#ffffff"
+        dot_stroke = t["dot_stroke_json"] if fmt == "json" else t["dot_stroke"]
+        num = (
+            f'<text x="{cx:.1f}" y="{by + 23:.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{num_fill}">{p1}</text>'
+            if bh >= 30
+            else f'<text x="{cx:.1f}" y="{by - 8:.1f}" text-anchor="middle" font-size="14" font-weight="600" fill="{t["ink"]}">{p1}</text>'
+        )
         bars2.append(
             f'<g>'
-            f'<rect x="{cx - bw - 2:.1f}" y="{ry:.1f}" width="{bw:.0f}" height="{rh:.1f}" rx="5" fill="{col}" fill-opacity="0.34"/>'
-            f'<text x="{cx - bw/2 - 2:.1f}" y="{ry + 19:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{t["read_ink"]}">{read_sc}</text>'
-            f'<rect x="{cx + 2:.1f}" y="{wy:.1f}" width="{bw:.0f}" height="{wh:.1f}" rx="5" fill="{col}"/>'
-            f'<text x="{cx + bw/2 + 2:.1f}" y="{wy + 19:.1f}" text-anchor="middle" font-size="11.5" font-weight="700" fill="{w_num_fill}">{write_sc}</text>'
+            f'<rect x="{cx - bw/2:.1f}" y="{by:.1f}" width="{bw:.0f}" height="{bh:.1f}" rx="6" fill="{col}"/>'
+            f'{num}'
+            f'<circle cx="{cx:.1f}" cy="{y_cnt(p0):.1f}" r="5" fill="{t["dot_fill"]}" stroke="{dot_stroke}" stroke-width="1.8"/>'
             f'<text x="{cx:.1f}" y="{bot_y + 24:.0f}" text-anchor="middle" font-size="12.5" font-weight="500" fill="{t["ink"]}">{escape(st["label"])}</text>'
             f'</g>'
         )
 
-    wx = s["c2_leg_w_x"]
-    legend2 = (
-        f'<rect x="0" y="-9" width="12" height="10" rx="2" fill="{t["legend_muted"]}" fill-opacity="0.40"/>'
-        f'<text x="18" y="0">{escape(s["c2_leg_r"])}</text>'
-        f'<rect x="{wx}" y="-9" width="12" height="10" rx="2" fill="{t["legend_solid"]}"/>'
-        f'<text x="{wx + 18}" y="0">{escape(s["c2_leg_w"])}</text>'
-    )
+    legend2 = legend1
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family='{SANS}'>
   <title>{escape(s["cap_svg_title"])}</title>
-  {card_shell(t, s, c1x, c1y, cw, ch, "#8b5cf6", s["c1_title"], s["c1_sub"], legend1)}
+  {card_shell(t, s, c1x, c1y, cw, ch, "#8b5cf6", s["c1_title"], s["c1_sub"].format(n=n_tasks), legend1)}
   {grids1}
   {"".join(bars1)}
 
-  {card_shell(t, s, c2x, c2y, cw, ch, "#22c55e", s["c2_title"], s["c2_sub"], legend2)}
+  {card_shell(t, s, c2x, c2y, cw, ch, "#22c55e", s["c2_title"], s["c2_sub"].format(n=n_tasks), legend2)}
   {grids2}
   {"".join(bars2)}
 </svg>
@@ -464,10 +452,11 @@ def build_models_svg(models: list[dict], theme_name: str, lang: str) -> str:
     tokens = lambda m: round(m["with_syntax"]["mean_dynamic_input_tokens"] or 0) + round(m["with_syntax"]["mean_output_tokens"] or 0)
     tok_step = axis_step(max(tokens(m["comparison"]["matrix"][f]) for m in models for f in CAP_ORDER), 300)
 
+    n_tasks = max(m["comparison"]["matrix"][f]["with_syntax"]["scored"] for m in models for f in CAP_ORDER)
     c1x, c2x, cy = 2, 420, 4
     return f"""<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family='{SANS}'>
   <title>{escape(s["mod_svg_title"])}</title>
-  {card_shell(t, s, c1x, cy, cw, ch, "#8b5cf6", s["m1_title"], s["m1_sub"], legend(s["m1_leg"]))}
+  {card_shell(t, s, c1x, cy, cw, ch, "#8b5cf6", s["m1_title"], s["m1_sub"].format(n=n_tasks), legend(s["m1_leg"]))}
   {grouped(c1x, score, 100.0, (0, 25, 50, 75, 100), base)}
 
   {card_shell(t, s, c2x, cy, cw, ch, "#0ea5e9", s["m2_title"], s["m2_sub"], legend())}
@@ -482,38 +471,36 @@ def build_models_svg(models: list[dict], theme_name: str, lang: str) -> str:
 
 README_I18N = {
     "en": {
-        "intro_one": "> Evaluated with {models} across {trials} streaming trials (**{n_read} reading + {n_write} writing tasks**, comparing **Zero-Shot** and **With Spec** conditions).",
-        "intro_many": "> Evaluated with {count} models ({models}), {trials} streaming trials each (**{n_read} reading + {n_write} writing tasks**, comparing **Zero-Shot** and **With Spec** conditions).",
+        "intro_one": "> Evaluated with {models} across {trials} streaming trials (**{n_read} reading tasks × 4 formats**, comparing **Zero-Shot** and **With Spec** conditions).",
+        "intro_many": "> Evaluated with {count} models ({models}), {trials} streaming trials each (**{n_read} reading tasks × 4 formats**, comparing **Zero-Shot** and **With Spec** conditions).",
         "excluded": "> `{label}`: {n} of {total} trials failed the run audit (infrastructure errors) and are excluded from the means; see `results/{slug}/audit.json`.",
         "across": "### Across Models",
-        "across_alt": "Overall Score and Tokens per Task by Model",
-        "across_score": "Overall score, Zero-Shot → With Spec (best With Spec per model in bold):",
-        "across_rw": "With Spec accuracy, Reading / Writing:",
+        "across_alt": "Reading Score and Tokens per Task by Model",
+        "across_score": "Reading score, Zero-Shot → With Spec (best With Spec per model in bold):",
         "across_eff": "With Spec efficiency, dynamic tokens per task · mean response time:",
         "format": "Format",
-        "h_cap": "### 1. Read/Write Capability",
+        "h_cap": "### 1. Reading Accuracy",
         "h_eff": "### 2. Token & Streaming Efficiency",
-        "cap_alt": "Overall Score and Reading vs. Writing Capability",
+        "cap_alt": "Reading Score and Fully Correct Tasks",
         "eff_alt": "Tokens per Task and Response Time Efficiency",
-        "cap_head": "| Format | Zero-Shot | With Spec ↑ | Reading ({n_read}) | Writing ({n_write}) | Full Pass | Ceiling |",
+        "cap_head": "| Format | Zero-Shot | With Spec ↑ | Full Pass | Ceiling |",
         "eff_head": "| Format | Dynamic Tokens (In + Out) ↓ | First Visible ↓ | Mean Response Time ↓ | Cost / 1k Tasks ↓ |",
         "currency": {"CNY": "CN¥", "USD": "$"},
     },
     "zh-CN": {
-        "intro_one": "> 基于 {models} 完成 {trials} 轮流式评测（**{n_read} 道阅读理解 + {n_write} 道内容生成**，对比**零样本**与**提供语法说明**双条件）。",
-        "intro_many": "> 基于 {count} 个模型（{models}）各完成 {trials} 轮流式评测（**{n_read} 道阅读理解 + {n_write} 道内容生成**，对比**零样本**与**提供语法说明**双条件）。",
+        "intro_one": "> 基于 {models} 完成 {trials} 轮流式评测（**{n_read} 道阅读理解题 × 4 种格式**，对比**零样本**与**提供语法说明**双条件）。",
+        "intro_many": "> 基于 {count} 个模型（{models}）各完成 {trials} 轮流式评测（**{n_read} 道阅读理解题 × 4 种格式**，对比**零样本**与**提供语法说明**双条件）。",
         "excluded": "> `{label}`：{total} 轮中有 {n} 轮未通过运行审计（基础设施错误），未计入均值，详见 `results/{slug}/audit.json`。",
         "across": "### 多模型对比",
-        "across_alt": "各模型综合得分与单题 Token 消耗",
-        "across_score": "综合得分，零样本 → 有说明（各模型有说明最高分加粗）：",
-        "across_rw": "有说明条件下的准确率，阅读理解 / 内容生成：",
+        "across_alt": "各模型阅读理解得分与单题 Token 消耗",
+        "across_score": "阅读理解得分，零样本 → 有说明（各模型有说明最高分加粗）：",
         "across_eff": "有说明条件下的效率，单题动态 Token · 平均响应总耗时：",
         "format": "格式",
-        "h_cap": "### 1. 富文本读写能力",
+        "h_cap": "### 1. 阅读理解准确率",
         "h_eff": "### 2. Token 与响应效率",
-        "cap_alt": "综合得分与富文本读写准确率",
+        "cap_alt": "阅读理解得分与全项通过题数",
         "eff_alt": "单题 Token 消耗与响应耗时",
-        "cap_head": "| 格式 | 零样本基线 | 有说明总分 ↑ | 阅读理解 ({n_read} 题) | 内容生成 ({n_write} 题) | 全项通过 | 理论上限 |",
+        "cap_head": "| 格式 | 零样本基线 | 有说明得分 ↑ | 全项通过 | 理论上限 |",
         "eff_head": "| 格式 | 单题动态 Token (输入 + 输出) ↓ | 首字可见耗时 ↓ | 平均响应总耗时 ↓ | 千次动态成本 ↓ |",
         "currency": {"CNY": "¥", "USD": "$"},
     },
@@ -523,17 +510,12 @@ README_I18N = {
 def format_stats(matrix: dict, fmt: str) -> dict:
     """Every per-format number shown in the README, derived from one comparison.json matrix."""
     w, z = matrix[fmt]["with_syntax"], matrix[fmt]["without_syntax"]
-    bk = w["by_kind"]
-    n_syn, n_sel = bk["syntax"]["count"], bk["selection"]["count"]
     tok_in, tok_out = round(w["mean_dynamic_input_tokens"] or 0), round(w["mean_output_tokens"] or 0)
     cost = w.get("dynamic_cost_per_1k", w.get("dynamic_cost_per_1k_cny"))
     return {
         "zero": z["mean_score"] * 100,
         "spec": w["mean_score"] * 100,
-        "read": bk["semantics"]["mean_score"] * 100,
-        "write": (bk["syntax"]["mean_score"] * n_syn + bk["selection"]["mean_score"] * n_sel) / (n_syn + n_sel) * 100,
-        "n_read": bk["semantics"]["count"],
-        "n_write": n_syn + n_sel,
+        "n_read": w["scored"],
         "full_pass": w["full_pass"],
         "scored": w["scored"],
         "ceiling": w["oracle_ceiling"] * 100,
@@ -580,14 +562,13 @@ def model_section(model: dict, lang: str) -> list[str]:
     s = README_I18N[lang]
     matrix = model["comparison"]["matrix"]
     stats = {f: format_stats(matrix, f) for f in CAP_ORDER}
-    any_fmt = stats[CAP_ORDER[0]]
 
-    best = {k: _best(stats, k) for k in ("zero", "spec", "read", "write", "full_pass")}
+    best = {k: _best(stats, k) for k in ("zero", "spec", "full_pass")}
     lines = [s["h_cap"], "", *picture("capability-benchmark", model, lang, s["cap_alt"]), ""]
-    lines += [s["cap_head"].format(n_read=any_fmt["n_read"], n_write=any_fmt["n_write"]), "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"]
+    lines += [s["cap_head"], "| :--- | :---: | :---: | :---: | :---: |"]
     for f in CAP_ORDER:
         v = stats[f]
-        cells = [_bold(f"{v[k]:.1f}", f in best[k]) for k in ("zero", "spec", "read", "write")]
+        cells = [_bold(f"{v[k]:.1f}", f in best[k]) for k in ("zero", "spec")]
         cells.append(_bold(f"{v['full_pass']} / {v['scored']}", f in best["full_pass"]))
         lines.append(f"| {fmt_label(f)} | {' | '.join(cells)} | {v['ceiling']:.1f} |")
 
@@ -628,15 +609,11 @@ def across_section(models: list[dict], lang: str) -> list[str]:
     def score_cell(st: dict, f: str) -> str:
         return f"{st[f]['zero']:.1f} → " + _bold(f"{st[f]['spec']:.1f}", f in _best(st, "spec"))
 
-    def rw_cell(st: dict, f: str) -> str:
-        return _bold(f"{st[f]['read']:.1f}", f in _best(st, "read")) + " / " + _bold(f"{st[f]['write']:.1f}", f in _best(st, "write"))
-
     def eff_cell(st: dict, f: str) -> str:
         return _bold(str(st[f]["tok"]), f in _best(st, "tok", min)) + " · " + _bold(f"{st[f]['total_s']:.2f}s", f in _best(st, "total_s", min))
 
     lines = [s["across"], "", *picture("model-comparison", None, lang, s["across_alt"]), ""]
     lines += [s["across_score"], "", *table(score_cell)]
-    lines += ["", s["across_rw"], "", *table(rw_cell)]
     lines += ["", s["across_eff"], "", *table(eff_cell)]
     return lines
 
@@ -646,7 +623,7 @@ def render_results_block(models: list[dict], lang: str) -> str:
     first = format_stats(models[0]["comparison"]["matrix"], CAP_ORDER[0])
     names = ", ".join(f"`{m['label']}`" for m in models)
     intro = s["intro_one"] if len(models) == 1 else s["intro_many"]
-    lines = [intro.format(models=names, count=len(models), trials=models[0]["total_runs"], n_read=first["n_read"], n_write=first["n_write"])]
+    lines = [intro.format(models=names, count=len(models), trials=models[0]["total_runs"], n_read=first["n_read"])]
     for m in models:
         if m["audit_passed"] != m["total_runs"]:
             lines += [">", s["excluded"].format(label=m["label"], n=m["total_runs"] - m["audit_passed"], total=m["total_runs"], slug=m["slug"])]

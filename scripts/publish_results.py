@@ -47,6 +47,9 @@ def publish_batch(batch_dir: Path, label: str | None = None, primary: bool = Fal
     if summary.get("completed_runs") != summary.get("total_runs"):
         raise SystemExit(f"Batch is incomplete: {summary.get('completed_runs')}/{summary.get('total_runs')} runs")
 
+    if not any(row.get("passed") for row in audit):
+        raise SystemExit("No trial in this batch passed the run audit (check the API key and endpoint); nothing to publish")
+
     slug = model_slug(model)
     target = RESULTS_DIR / slug
     if target.exists():

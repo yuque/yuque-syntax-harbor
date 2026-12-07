@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run a single multi-format syntax benchmark task via local process isolation or Harbor containers."""
+"""Run a single reading task in one format via local process isolation or Harbor containers."""
 
 from __future__ import annotations
 
@@ -283,7 +283,7 @@ def main() -> None:
     parser.add_argument("--env-file", type=Path, help="Optional .env.ymd file to load")
     parser.add_argument("--backend", choices=("auto", "local", "harbor"), default="auto")
     parser.add_argument("--format", choices=FORMATS, default="ymd", help="Target document format")
-    parser.add_argument("--task", required=True, help="Base task name (e.g. callout-syntax)")
+    parser.add_argument("--task", required=True, help="Base task name (e.g. callout-semantics)")
     parser.add_argument("--oracle", action="store_true", help="Validate reference solution without calling an LLM")
     parser.add_argument("--check", action="store_true", help="Validate configuration only")
     parser.add_argument("--job-name", help="Result directory name under jobs/")

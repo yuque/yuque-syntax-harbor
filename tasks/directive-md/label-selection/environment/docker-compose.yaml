@@ -1,4 +1,0 @@
-# Use host default bridge so Colima/Docker containers resolve external model/judge DNS reliably.
-services:
-  main:
-    network_mode: bridge

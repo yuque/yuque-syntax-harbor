@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run and audit the 4-format × 2-condition horizontal syntax benchmark suite."""
+"""Run and audit the reading benchmark: 17 tasks × 4 formats × 2 conditions, one model per run."""
 
 from __future__ import annotations
 
@@ -284,7 +284,7 @@ def build_cross_format_comparison(
         for cond in conditions:
             runs = [r for r in audit if r["format"] == fmt and r["condition"] == cond and r.get("passed") and r.get("score") is not None]
             by_kind = {}
-            for kind in ("syntax", "semantics", "selection"):
+            for kind in ("semantics",):
                 k_runs = [r for r in runs if r.get("task_kind") == kind]
                 if not k_runs:
                     by_kind[kind] = None
@@ -311,18 +311,14 @@ def build_cross_format_comparison(
     if "ymd" in matrix:
         for cond in conditions:
             ymd_m = matrix["ymd"].get(cond) or {}
-            ymd_sem_in = (ymd_m.get("by_kind", {}).get("semantics") or {}).get("mean_dynamic_input_tokens")
-            ymd_syn_out = (ymd_m.get("by_kind", {}).get("syntax") or {}).get("mean_output_tokens")
+            ymd_in = ymd_m.get("mean_dynamic_input_tokens")
             ymd_out = ymd_m.get("mean_output_tokens")
             ymd_dyn_cost = ymd_m.get("dynamic_cost_per_1k")
             for fmt in formats:
                 m = matrix[fmt].get(cond)
                 if not m:
                     continue
-                sem_in = (m.get("by_kind", {}).get("semantics") or {}).get("mean_dynamic_input_tokens")
-                syn_out = (m.get("by_kind", {}).get("syntax") or {}).get("mean_output_tokens")
-                m["read_bloat_vs_ymd"] = round(sem_in / ymd_sem_in, 2) if sem_in and ymd_sem_in else None
-                m["write_bloat_vs_ymd"] = round(syn_out / ymd_syn_out, 2) if syn_out and ymd_syn_out else None
+                m["input_bloat_vs_ymd"] = round(m["mean_dynamic_input_tokens"] / ymd_in, 2) if m.get("mean_dynamic_input_tokens") and ymd_in else None
                 m["output_bloat_vs_ymd"] = round(m["mean_output_tokens"] / ymd_out, 2) if m.get("mean_output_tokens") and ymd_out else None
                 m["dynamic_cost_ratio_vs_ymd"] = round(m["dynamic_cost_per_1k"] / ymd_dyn_cost, 2) if m.get("dynamic_cost_per_1k") and ymd_dyn_cost else None
 
@@ -366,7 +362,6 @@ def main() -> None:
     parser.add_argument("--formats", nargs="+", choices=FORMATS)
     parser.add_argument("--conditions", nargs="+", choices=CONDITIONS)
     parser.add_argument("--task", action="append", help="Filter to specific base task name(s), repeatable")
-    parser.add_argument("--kind", choices=("syntax", "semantics", "selection"), help="Filter by task kind")
     parser.add_argument("--oracle", action="store_true", help="Run reference answers across selected formats")
     parser.add_argument("--check", action="store_true", help="Dry-run configuration check")
     parser.add_argument("--workers", type=int)
@@ -398,8 +393,8 @@ def main() -> None:
     if not args.prefix:
         tag = "oracle" if args.oracle else model_slug(str(model))
         args.prefix = f"syntax-cmp-{tag}-{started_at:%Y%m%d-%H%M%S}"
-    if args.publish and (args.oracle or args.task or args.kind or args.formats or args.conditions):
-        parser.error("--publish needs a full run: drop --oracle/--task/--kind/--formats/--conditions")
+    if args.publish and (args.oracle or args.task or args.formats or args.conditions):
+        parser.error("--publish needs a full run: drop --oracle/--task/--formats/--conditions")
     skill_map = {fmt: (ROOT / rel).resolve() for fmt, rel in cfg.get("syntax_skills", {}).items()}
 
     selected_tasks: dict[tuple[str, str], Path] = {}
@@ -407,14 +402,10 @@ def main() -> None:
         for (f, t_name), path in discover_tasks(fmt).items():
             if args.task and t_name not in args.task:
                 continue
-            if args.kind:
-                spec = json.loads((path / "tests/spec.json").read_text(encoding="utf-8"))
-                if spec.get("task_kind") != args.kind:
-                    continue
             selected_tasks[(f, t_name)] = path
 
     if not selected_tasks:
-        parser.error("No matching tasks found (did you run `node scripts/materialize_tasks.mjs`?)")
+        parser.error("No matching tasks found under tasks/")
 
     backend = args.backend
     if backend == "auto":
@@ -549,6 +540,9 @@ def main() -> None:
     failed = [r for r in audit if not r.get("passed")]
     if failed:
         print(f"WARNING: {len(failed)} of {len(audit)} trials failed the audit and are excluded from the means; see audit.json", file=sys.stderr, flush=True)
+    if audit and len(failed) == len(audit):
+        first = next((r.get("stderr") for r in completed_records if r.get("stderr")), "")
+        raise SystemExit(f"Every trial failed; nothing was scored. Check the API key and endpoint. {first.strip()[-200:]}")
     if args.publish:
         target = publish_batch(batch_dir, label=label)
         print(f"Published: {target.relative_to(ROOT)}", flush=True)

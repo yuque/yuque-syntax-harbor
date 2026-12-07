@@ -1,82 +1,17 @@
 'use strict';
 
-// Unified Harbor verifier entrypoint for yuque-syntax-harbor.
+// Harbor verifier entrypoint for yuque-syntax-harbor.
 // Usage: node verifier.cjs <answer-file> <spec.json> <reward-dir>
+//
+// Every task is a reading task: the model explains a document snippet given in one of the four
+// formats, and an LLM judge marks each rubric criterion pass/fail. No format parser is involved.
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseCandidate, needsKernel, requireKernel } = require('./codecs.cjs');
-const { SYNTAX_TASK_GRADERS } = require('./checks-syntax.cjs');
-const { SELECTION_TASK_GRADERS, parseSelectionJson } = require('./checks-selection.cjs');
 const { judge, judgeConfig, JudgeInfraError } = require('./judge.cjs');
 
 async function evaluateAnswer(answer, spec, context = {}) {
   const { format, task_name: taskName, task_kind: taskKind } = spec;
-
-  // Fail loudly instead of scoring 0 when a written answer cannot be parsed for lack of the kernel.
-  if (taskKind !== 'semantics' && needsKernel(format)) requireKernel();
-
-  if (taskKind === 'syntax') {
-    const grader = SYNTAX_TASK_GRADERS[taskName];
-    if (!grader) throw new Error(`Missing syntax grader for ${taskName}`);
-    const allowDiagramFence = taskName === 'text-diagram-syntax';
-    let semanticDoc;
-    try {
-      semanticDoc = parseCandidate(format, answer, { allowDiagramFence });
-    } catch (err) {
-      // Parse failure yields 0 across all expected dimensions of this task
-      const templateChecks = grader({ kind: 'document', children: [] });
-      const checks = templateChecks.map(c => ({
-        name: c.name,
-        type: 'rule',
-        passed: false,
-        reason: `格式语法解析失败 (${err.code || 'PARSE_ERROR'}): ${err.message}`,
-      }));
-      return {
-        reward: 0,
-        parse_passed: false,
-        parse_error: `${err.code || 'PARSE_ERROR'}: ${err.message}`,
-        format,
-        task_name: taskName,
-        task_kind: taskKind,
-        oracle_ceiling: spec.oracle_ceiling ?? 1,
-        checks,
-      };
-    }
-    const rawChecks = grader(semanticDoc);
-    const checks = rawChecks.map(c => ({ ...c, type: 'rule' }));
-    const reward = checks.filter(c => c.passed).length / checks.length;
-    return {
-      reward,
-      parse_passed: true,
-      format,
-      task_name: taskName,
-      task_kind: taskKind,
-      oracle_ceiling: spec.oracle_ceiling ?? 1,
-      checks,
-    };
-  }
-
-  if (taskKind === 'selection') {
-    const grader = SELECTION_TASK_GRADERS[taskName];
-    if (!grader) throw new Error(`Missing selection grader for ${taskName}`);
-    const parsedJson = parseSelectionJson(answer, spec.selection_keys || ['A', 'B', 'C']);
-    const rawChecks = grader(format, answer);
-    const checks = rawChecks.map(c => ({ ...c, type: 'rule' }));
-    const reward =
-      spec.aggregation === 'all-pass'
-        ? Number(checks.every(c => c.passed))
-        : checks.filter(c => c.passed).length / checks.length;
-    return {
-      reward,
-      parse_passed: Boolean(parsedJson),
-      format,
-      task_name: taskName,
-      task_kind: taskKind,
-      oracle_ceiling: spec.oracle_ceiling ?? 1,
-      checks,
-    };
-  }
 
   if (taskKind === 'semantics') {
     const config = context.judgeConfig || judgeConfig();
@@ -113,7 +48,7 @@ async function evaluateAnswer(answer, spec, context = {}) {
     };
   }
 
-  throw new Error(`Unsupported task_kind: ${taskKind}`);
+  throw new Error(`Unsupported task_kind: ${taskKind} (this benchmark grades reading tasks only)`);
 }
 
 async function main() {

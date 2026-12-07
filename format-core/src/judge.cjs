@@ -1,6 +1,6 @@
 'use strict';
 
-// LLM judge reused from yuque-harbor, generalized for multi-format semantics evaluation.
+// LLM judge for the reading tasks: one pass/fail verdict per rubric criterion.
 // Credentials come from the verifier environment only; exits 76 on infrastructure errors.
 
 const DEFAULT_BASE_URL = 'https://api.deepseek.com';

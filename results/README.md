@@ -11,7 +11,7 @@ results/
     comparison.json   # aggregated matrix; the source of every README number
     trials/<format>/<task>/<condition>/
       answer.*        # the model's answer exactly as returned
-      details.json    # verifier verdict for every criterion (judge reasons included)
+      details.json    # judge verdict and reason for every criterion
       metrics.json    # token usage and streaming timings
 ```
 
