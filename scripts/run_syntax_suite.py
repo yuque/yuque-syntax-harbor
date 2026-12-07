@@ -19,9 +19,11 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from publish_results import model_slug, publish_batch
 from run_syntax import (
     FORMATS,
     FORMAT_EXTENSIONS,
+    THINKING_FORMATS,
     discover_tasks,
     docker_environment,
     load_env_file,
@@ -53,6 +55,18 @@ def message_text(value: object) -> str:
     if isinstance(value, list):
         return "".join(part.get("text", "") for part in value if isinstance(part, dict) and part.get("type") == "text")
     return ""
+
+
+def reasoning_is_off(req: dict, payload: dict) -> bool:
+    """True when the request that was actually sent asks for no reasoning, in any supported dialect."""
+    if req.get("thinkingFormat") == "omit":
+        return not any(k in payload for k in ("reasoning_effort", "thinking", "enable_thinking", "reasoning"))
+    return (
+        payload.get("reasoning_effort") == "none"
+        or payload.get("thinking") == {"type": "disabled"}
+        or payload.get("enable_thinking") is False
+        or (payload.get("reasoning") or {}).get("effort") == "none"
+    )
 
 
 def audit_trial(root: Path, item: dict, task_dir: Path, expected_model: str | None) -> dict:
@@ -101,10 +115,7 @@ def audit_trial(root: Path, item: dict, task_dir: Path, expected_model: str | No
                 "single tool-free call": metrics.get("llmCalls") == 1 and metrics.get("toolCalls") == 0 and not payload.get("tools"),
                 "exact answer archived": answer_bytes == "".join(p.get("text", "") for p in resp.get("content", []) if p.get("type") == "text").encode("utf-8"),
                 "skill mounting": bool(req.get("skill")) == (item["condition"] == "with_syntax"),
-                "reasoning off": (
-                    payload.get("reasoning_effort") == "none"
-                    or payload.get("thinking") == {"type": "disabled"}
-                ) and payload.get("temperature") == req.get("temperature"),
+                "reasoning off": reasoning_is_off(req, payload) and payload.get("temperature") == req.get("temperature"),
             }
             errors.extend(k for k, ok in checks.items() if not ok)
             usage = metrics.get("usage", {})
@@ -154,12 +165,36 @@ PRICE_CACHE_HIT_PER_1M = 0.5
 PRICE_UNCACHED_IN_PER_1M = 2.0
 PRICE_OUTPUT_PER_1M = 8.0
 
+DEEPSEEK_CHAT_PRICING = {
+    "provider": "deepseek-chat",
+    "currency": "CNY",
+    "cache_hit_input_per_1m": PRICE_CACHE_HIT_PER_1M,
+    "uncached_input_per_1m": PRICE_UNCACHED_IN_PER_1M,
+    "output_per_1m": PRICE_OUTPUT_PER_1M,
+}
+PRICING_FIELDS = ("cache_hit_input_per_1m", "uncached_input_per_1m", "output_per_1m")
+
+
+def resolve_pricing(cfg: dict, model: str | None) -> dict | None:
+    """Per-model list prices from `[pricing."<provider>/<model-id>"]`; None leaves cost columns empty."""
+    entry = (cfg.get("pricing") or {}).get(model or "")
+    if entry is None:
+        return dict(DEEPSEEK_CHAT_PRICING) if model == "deepseek/deepseek-chat" else None
+    missing = [k for k in ("currency", *PRICING_FIELDS) if k not in entry]
+    if missing:
+        raise SystemExit(f"[pricing.\"{model}\"] is missing: {', '.join(missing)}")
+    return {
+        "provider": entry.get("provider", model),
+        "currency": str(entry["currency"]).upper(),
+        **{k: float(entry[k]) for k in PRICING_FIELDS},
+    }
+
 
 def _avg(vals: list[float | int], ndigits: int = 1) -> float | None:
     return round(sum(vals) / len(vals), ndigits) if vals else None
 
 
-def _summarize_slice(runs: list[dict], base_in_lookup: dict[tuple[str, str], int]) -> dict:
+def _summarize_slice(runs: list[dict], base_in_lookup: dict[tuple[str, str], int], pricing: dict | None) -> dict:
     in_toks = [r["input_tokens"] for r in runs if r.get("input_tokens") is not None]
     cached_toks = [r["cached_input_tokens"] for r in runs if r.get("cached_input_tokens") is not None]
     uncached_toks = [r["uncached_input_tokens"] for r in runs if r.get("uncached_input_tokens") is not None]
@@ -189,19 +224,28 @@ def _summarize_slice(runs: list[dict], base_in_lookup: dict[tuple[str, str], int
 
     dyn_cost_1k = None
     out_cost_share = None
-    if mean_dyn_in is not None and mean_out is not None:
-        in_c = mean_dyn_in * PRICE_UNCACHED_IN_PER_1M / 1000.0
-        out_c = mean_out * PRICE_OUTPUT_PER_1M / 1000.0
+    if pricing and mean_dyn_in is not None and mean_out is not None:
+        in_c = mean_dyn_in * pricing["uncached_input_per_1m"] / 1000.0
+        out_c = mean_out * pricing["output_per_1m"] / 1000.0
         total_dyn = in_c + out_c
         dyn_cost_1k = round(total_dyn, 4)
         out_cost_share = round(out_c / total_dyn, 4) if total_dyn > 0 else None
 
     billed_cost_1k = None
-    if mean_cached is not None and mean_uncached is not None and mean_out is not None:
+    if pricing and mean_cached is not None and mean_uncached is not None and mean_out is not None:
         billed_cost_1k = round(
-            (mean_cached * PRICE_CACHE_HIT_PER_1M + mean_uncached * PRICE_UNCACHED_IN_PER_1M + mean_out * PRICE_OUTPUT_PER_1M) / 1000.0,
+            (
+                mean_cached * pricing["cache_hit_input_per_1m"]
+                + mean_uncached * pricing["uncached_input_per_1m"]
+                + mean_out * pricing["output_per_1m"]
+            ) / 1000.0,
             4,
         )
+
+    # Costs are per 1k tasks in the pricing currency; the *_cny keys are kept for CNY-priced models.
+    cost_fields = {"dynamic_cost_per_1k": dyn_cost_1k, "billed_cost_per_1k": billed_cost_1k}
+    if not pricing or pricing["currency"] == "CNY":
+        cost_fields.update({"dynamic_cost_per_1k_cny": dyn_cost_1k, "billed_cost_per_1k_cny": billed_cost_1k})
 
     return {
         "mean_input_tokens": mean_in,
@@ -217,13 +261,18 @@ def _summarize_slice(runs: list[dict], base_in_lookup: dict[tuple[str, str], int
         "mean_tpot_ms": _avg(tpots, 2),
         "mean_elapsed_ms": mean_elapsed,
         "decode_time_share": round(mean_dec / mean_elapsed, 4) if mean_dec is not None and mean_elapsed else None,
-        "dynamic_cost_per_1k_cny": dyn_cost_1k,
-        "billed_cost_per_1k_cny": billed_cost_1k,
+        **cost_fields,
         "output_cost_share": out_cost_share,
     }
 
 
-def build_cross_format_comparison(audit: list[dict], formats: list[str], conditions: list[str]) -> dict:
+def build_cross_format_comparison(
+    audit: list[dict],
+    formats: list[str],
+    conditions: list[str],
+    pricing: dict | None = DEEPSEEK_CHAT_PRICING,
+    model: str | None = None,
+) -> dict:
     base_in_lookup: dict[tuple[str, str], int] = {
         (r["format"], r["task"]): r["input_tokens"]
         for r in audit
@@ -246,7 +295,7 @@ def build_cross_format_comparison(audit: list[dict], formats: list[str], conditi
                     "oracle_ceiling": round(sum(r.get("oracle_ceiling", 1.0) for r in k_runs) / len(k_runs), 4),
                     "full_pass": sum(1 for r in k_runs if r["score"] == 1),
                     "parse_pass_rate": round(sum(1 for r in k_runs if r.get("parse_passed")) / len(k_runs), 4),
-                    **_summarize_slice(k_runs, base_in_lookup),
+                    **_summarize_slice(k_runs, base_in_lookup, pricing),
                 }
             matrix[fmt][cond] = {
                 "scored": len(runs),
@@ -254,7 +303,7 @@ def build_cross_format_comparison(audit: list[dict], formats: list[str], conditi
                 "oracle_ceiling": round(sum(r.get("oracle_ceiling", 1.0) for r in runs) / len(runs), 4) if runs else None,
                 "full_pass": sum(1 for r in runs if r["score"] == 1),
                 "parse_pass_rate": round(sum(1 for r in runs if r.get("parse_passed")) / len(runs), 4) if runs else None,
-                **_summarize_slice(runs, base_in_lookup),
+                **_summarize_slice(runs, base_in_lookup, pricing),
                 "by_kind": by_kind,
             }
 
@@ -265,7 +314,7 @@ def build_cross_format_comparison(audit: list[dict], formats: list[str], conditi
             ymd_sem_in = (ymd_m.get("by_kind", {}).get("semantics") or {}).get("mean_dynamic_input_tokens")
             ymd_syn_out = (ymd_m.get("by_kind", {}).get("syntax") or {}).get("mean_output_tokens")
             ymd_out = ymd_m.get("mean_output_tokens")
-            ymd_dyn_cost = ymd_m.get("dynamic_cost_per_1k_cny")
+            ymd_dyn_cost = ymd_m.get("dynamic_cost_per_1k")
             for fmt in formats:
                 m = matrix[fmt].get(cond)
                 if not m:
@@ -275,7 +324,7 @@ def build_cross_format_comparison(audit: list[dict], formats: list[str], conditi
                 m["read_bloat_vs_ymd"] = round(sem_in / ymd_sem_in, 2) if sem_in and ymd_sem_in else None
                 m["write_bloat_vs_ymd"] = round(syn_out / ymd_syn_out, 2) if syn_out and ymd_syn_out else None
                 m["output_bloat_vs_ymd"] = round(m["mean_output_tokens"] / ymd_out, 2) if m.get("mean_output_tokens") and ymd_out else None
-                m["dynamic_cost_ratio_vs_ymd"] = round(m["dynamic_cost_per_1k_cny"] / ymd_dyn_cost, 2) if m.get("dynamic_cost_per_1k_cny") and ymd_dyn_cost else None
+                m["dynamic_cost_ratio_vs_ymd"] = round(m["dynamic_cost_per_1k"] / ymd_dyn_cost, 2) if m.get("dynamic_cost_per_1k") and ymd_dyn_cost else None
 
     by_task: dict[str, dict] = {}
     for r in audit:
@@ -300,15 +349,10 @@ def build_cross_format_comparison(audit: list[dict], formats: list[str], conditi
         }
 
     return {
+        "model": model,
         "formats": formats,
         "conditions": conditions,
-        "pricing_model": {
-            "provider": "deepseek-chat",
-            "currency": "CNY",
-            "cache_hit_input_per_1m": PRICE_CACHE_HIT_PER_1M,
-            "uncached_input_per_1m": PRICE_UNCACHED_IN_PER_1M,
-            "output_per_1m": PRICE_OUTPUT_PER_1M,
-        },
+        "pricing_model": pricing,
         "matrix": matrix,
         "tasks": [by_task[k] for k in sorted(by_task)],
     }
@@ -326,8 +370,11 @@ def main() -> None:
     parser.add_argument("--oracle", action="store_true", help="Run reference answers across selected formats")
     parser.add_argument("--check", action="store_true", help="Dry-run configuration check")
     parser.add_argument("--workers", type=int)
-    parser.add_argument("--model")
-    parser.add_argument("--prefix", default=f"syntax-cmp-{datetime.now(ZoneInfo('Asia/Shanghai')):%Y%m%d-%H%M%S}")
+    parser.add_argument("--model", help="<provider>/<model-id>; run the suite once per model to compare models")
+    parser.add_argument("--prefix", help="Batch name prefix (default: syntax-cmp-<model-slug>-<timestamp>)")
+    parser.add_argument("--publish", action="store_true", help="Copy the finished batch into results/<model-slug>/ for the README")
+    parser.add_argument("--label", help="Display name for the model in published results (default: the model ID)")
+    parser.add_argument("--thinking-format", choices=THINKING_FORMATS, help="How to turn reasoning off for this model; overrides [models] in the config")
     args = parser.parse_args()
 
     load_env_file(args.env_file)
@@ -340,6 +387,19 @@ def main() -> None:
 
     model = args.model or cfg.get("model") or os.environ.get("OPENAI_MODEL")
     judge_cfg = cfg.get("judge", {})
+    pricing = None if args.oracle else resolve_pricing(cfg, model)
+    model_cfg = (cfg.get("models") or {}).get(model or "", {})
+    thinking_format = args.thinking_format or model_cfg.get("thinking_format")
+    if thinking_format and thinking_format not in THINKING_FORMATS:
+        parser.error(f"thinking_format must be one of: {', '.join(THINKING_FORMATS)}")
+    label = args.label or model_cfg.get("label")
+    model_args = ["--thinking-format", thinking_format] if thinking_format else []
+    started_at = datetime.now(ZoneInfo("Asia/Shanghai"))
+    if not args.prefix:
+        tag = "oracle" if args.oracle else model_slug(str(model))
+        args.prefix = f"syntax-cmp-{tag}-{started_at:%Y%m%d-%H%M%S}"
+    if args.publish and (args.oracle or args.task or args.kind or args.formats or args.conditions):
+        parser.error("--publish needs a full run: drop --oracle/--task/--kind/--formats/--conditions")
     skill_map = {fmt: (ROOT / rel).resolve() for fmt, rel in cfg.get("syntax_skills", {}).items()}
 
     selected_tasks: dict[tuple[str, str], Path] = {}
@@ -371,7 +431,7 @@ def main() -> None:
         if cond == "oracle":
             check_cmd.append("--oracle")
         else:
-            check_cmd.append(str(model))
+            check_cmd.extend([str(model), *model_args])
             if judge_cfg.get("model"):
                 check_cmd.extend(["--judge-provider", judge_cfg.get("provider", "deepseek"), "--judge-model", judge_cfg["model"]])
             if cond == "with_syntax":
@@ -417,6 +477,12 @@ def main() -> None:
         "prefix": args.prefix,
         "backend": backend,
         "model": None if args.oracle else model,
+        "judge": None if args.oracle else {k: judge_cfg[k] for k in ("provider", "model") if k in judge_cfg},
+        "pricing": pricing,
+        "thinking_format": thinking_format,
+        "git_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or None,
+        "started_at": started_at.isoformat(timespec="seconds"),
+        "finished_at": None,
         "formats": formats,
         "conditions": conditions,
         "total_runs": len(plan),
@@ -438,7 +504,7 @@ def main() -> None:
         if item["condition"] == "oracle":
             cmd.append("--oracle")
         else:
-            cmd.append(str(model))
+            cmd.extend([str(model), *model_args])
             if judge_cfg.get("model"):
                 cmd.extend(["--judge-provider", judge_cfg.get("provider", "deepseek"), "--judge-model", judge_cfg["model"]])
             if item["condition"] == "with_syntax":
@@ -474,9 +540,18 @@ def main() -> None:
         for rec in sorted(completed_records, key=lambda x: (x["format"], x["task"], x["condition"]))
     ]
     write_json(batch_dir / "audit.json", audit)
-    comparison = build_cross_format_comparison(audit, formats, conditions)
+    comparison = build_cross_format_comparison(audit, formats, conditions, pricing, None if args.oracle else model)
     write_json(batch_dir / "comparison.json", comparison)
+    summary["finished_at"] = datetime.now(ZoneInfo("Asia/Shanghai")).isoformat(timespec="seconds")
+    write_json(batch_dir / "summary.json", summary)
     print(f"\nBatch finished: {batch_dir.relative_to(ROOT)}/comparison.json", flush=True)
+
+    failed = [r for r in audit if not r.get("passed")]
+    if failed:
+        print(f"WARNING: {len(failed)} of {len(audit)} trials failed the audit and are excluded from the means; see audit.json", file=sys.stderr, flush=True)
+    if args.publish:
+        target = publish_batch(batch_dir, label=label)
+        print(f"Published: {target.relative_to(ROOT)}", flush=True)
 
 
 if __name__ == "__main__":

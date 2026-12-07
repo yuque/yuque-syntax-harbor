@@ -120,3 +120,32 @@ test('multi-chunk SSE records ttftMs and wrapper-delayed ttfrMs for json AST', a
   assert.equal(metrics.renderLagMs, metrics.ttfrMs - metrics.ttftMs);
 });
 
+
+test('thinkingFormat selects the reasoning-off dialect and omit sends no reasoning field', async t => {
+  const reply = response => {
+    response.writeHead(200, { 'Content-Type': 'text/event-stream' });
+    const chunk = {
+      id: 'local', object: 'chat.completion.chunk', model: 'test-model',
+      choices: [{ index: 0, delta: { role: 'assistant', content: 'ok' }, finish_reason: 'stop' }],
+      usage: { prompt_tokens: 3, completion_tokens: 1, total_tokens: 4 },
+    };
+    response.end(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`);
+  };
+  const { input, requests, directory } = await withEndpoint(t, reply);
+  const expected = {
+    qwen: body => assert.equal(body.enable_thinking, false),
+    zai: body => assert.deepEqual(body.thinking, { type: 'disabled' }),
+    deepseek: body => assert.deepEqual(body.thinking, { type: 'disabled' }),
+    openrouter: body => assert.equal(body.reasoning?.effort, 'none'),
+    omit: body => {
+      for (const key of ['reasoning_effort', 'thinking', 'enable_thinking', 'reasoning']) assert.equal(body[key], undefined);
+    },
+  };
+  for (const [thinkingFormat, check] of Object.entries(expected)) {
+    await run({ ...input, thinkingFormat }, path.join(directory, 'output'), path.join(directory, thinkingFormat));
+    check(requests.at(-1).body);
+    const saved = JSON.parse(await readFile(path.join(directory, thinkingFormat, 'request.json'), 'utf8'));
+    assert.equal(saved.thinkingFormat, thinkingFormat);
+  }
+  await assert.rejects(run({ ...input, thinkingFormat: 'bogus' }, path.join(directory, 'output'), directory), /thinkingFormat must be one of/);
+});

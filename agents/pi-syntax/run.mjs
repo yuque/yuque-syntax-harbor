@@ -14,6 +14,11 @@ export const FORMAT_EXTENSIONS = {
   lake: 'lake',
 };
 
+// How "reasoning off" is expressed on the wire. Unset keeps pi-ai's default for the endpoint
+// (OpenAI-style `reasoning_effort: "none"`); `omit` sends no reasoning field at all, for
+// models that have no reasoning mode and reject the parameter.
+export const THINKING_FORMATS = ['deepseek', 'zai', 'qwen', 'openrouter', 'omit'];
+
 const PROVIDERS = {
   openai: { keyEnv: 'OPENAI_API_KEY', label: 'OpenAI' },
   deepseek: { keyEnv: 'DEEPSEEK_API_KEY', label: 'DeepSeek' },
@@ -186,6 +191,10 @@ export async function run(input, outputDir, logsDir) {
     throw new Error('baseUrl must be an HTTP(S) base URL without credentials or query parameters');
   }
   const modelId = match[2];
+  const thinkingFormat = input.thinkingFormat || null;
+  if (thinkingFormat && !THINKING_FORMATS.includes(thinkingFormat)) {
+    throw new Error(`thinkingFormat must be one of: ${THINKING_FORMATS.join(', ')}`);
+  }
   const prompt = await systemPrompt(input);
   const redact = value => String(value).replaceAll(apiKey, '[REDACTED]');
   const save = (name, value) => writeFile(path.join(logsDir, name), redact(JSON.stringify(value, null, 2)) + '\n');
@@ -195,13 +204,14 @@ export async function run(input, outputDir, logsDir) {
   const models = createModels();
   const modelDefinition = {
     id: modelId, name: modelId, provider: match[1].toLowerCase(), api: 'openai-completions',
-    baseUrl: input.baseUrl, reasoning: true, input: ['text'],
+    baseUrl: input.baseUrl, reasoning: thinkingFormat !== 'omit', input: ['text'],
     thinkingLevelMap: { off: 'none' },
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: 0, maxTokens: input.maxTokens,
     compat: {
       supportsStore: false, supportsDeveloperRole: false,
       supportsReasoningEffort: true, maxTokensField: 'max_tokens',
+      ...(thinkingFormat && thinkingFormat !== 'omit' ? { thinkingFormat } : {}),
     },
   };
   models.setProvider(createProvider({
@@ -255,7 +265,7 @@ export async function run(input, outputDir, logsDir) {
 
   const timer = setTimeout(() => agent.abort(), input.timeoutMs);
   await save('request.json', {
-    ...input, format, outputFile, systemPrompt: prompt, tools: [],
+    ...input, format, outputFile, thinkingFormat, systemPrompt: prompt, tools: [],
     piVersion: '1.5.2', maxRetries: 0, thinkingLevel: 'off',
   });
   try {
