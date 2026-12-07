@@ -7,6 +7,16 @@ const path = require('node:path');
 const { evaluateAnswer } = require('../src/verifier.cjs');
 
 const ROOT = path.resolve(__dirname, '../..');
+// Tests that parse YMD / JSON / Lake need the lakex-doc bundle; they are skipped without it.
+const KERNEL = (() => {
+  try {
+    require('../src/codecs.cjs').requireKernel();
+    return {};
+  } catch {
+    return { skip: 'needs the lakex-doc bundle (see README)' };
+  }
+})();
+
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tasks/manifest.json'), 'utf8'));
 
 test('Manifest contains all 51 × 4 = 204 materialized tasks and exact lossless ceilings for ymd/json/lake', () => {
@@ -24,7 +34,7 @@ test('Manifest contains all 51 × 4 = 204 materialized tasks and exact lossless 
   assert.ok(manifest.oracle_summary['directive-md'].syntax_mean_ceiling < 0.9);
 });
 
-test('All 136 deterministic rule tasks (72 syntax + 64 selection) match exact Oracle scores with parse_passed=true', async () => {
+test('All 136 deterministic rule tasks (72 syntax + 64 selection) match exact Oracle scores with parse_passed=true', KERNEL, async () => {
   const ruleTasks = manifest.tasks.filter(t => t.kind === 'syntax' || t.kind === 'selection');
   assert.equal(ruleTasks.length, 136);
 
@@ -44,5 +54,24 @@ test('All 136 deterministic rule tasks (72 syntax + 64 selection) match exact Or
       entry.oracle_ceiling,
       `Oracle score mismatch on ${entry.format}/${entry.task}: got ${result.reward}, expected ${entry.oracle_ceiling}`
     );
+  }
+});
+
+test('Directive Markdown rule tasks grade without the editor kernel and match their Oracle ceilings', async () => {
+  const entries = manifest.tasks.filter(t => t.format === 'directive-md' && t.kind !== 'semantics');
+  assert.equal(entries.length, 34);
+  for (const entry of entries) {
+    const taskDir = path.join(ROOT, 'tasks', entry.format, entry.task);
+    const spec = JSON.parse(fs.readFileSync(path.join(taskDir, 'tests/spec.json'), 'utf8'));
+    const solution = fs.readFileSync(path.join(taskDir, 'solution', entry.output_file), 'utf8');
+    const result = await evaluateAnswer(solution, spec);
+    assert.ok(Math.abs(result.reward - entry.oracle_ceiling) < 1e-3, `${entry.task}: ${result.reward} != ${entry.oracle_ceiling}`);
+  }
+});
+
+test('A written YMD / JSON / Lake answer without the kernel is an infrastructure error, never a score of 0', { skip: KERNEL.skip ? false : 'kernel is installed' }, async () => {
+  for (const format of ['ymd', 'json', 'lake']) {
+    const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'tasks', format, 'callout-syntax/tests/spec.json'), 'utf8'));
+    await assert.rejects(evaluateAnswer('anything', spec), { name: 'KernelUnavailableError' });
   }
 });

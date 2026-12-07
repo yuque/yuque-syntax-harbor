@@ -5,13 +5,16 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseCandidate } = require('./codecs.cjs');
+const { parseCandidate, needsKernel, requireKernel } = require('./codecs.cjs');
 const { SYNTAX_TASK_GRADERS } = require('./checks-syntax.cjs');
 const { SELECTION_TASK_GRADERS, parseSelectionJson } = require('./checks-selection.cjs');
 const { judge, judgeConfig, JudgeInfraError } = require('./judge.cjs');
 
 async function evaluateAnswer(answer, spec, context = {}) {
   const { format, task_name: taskName, task_kind: taskKind } = spec;
+
+  // Fail loudly instead of scoring 0 when a written answer cannot be parsed for lack of the kernel.
+  if (taskKind !== 'semantics' && needsKernel(format)) requireKernel();
 
   if (taskKind === 'syntax') {
     const grader = SYNTAX_TASK_GRADERS[taskName];

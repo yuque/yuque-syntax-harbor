@@ -6,6 +6,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+// Raised when an answer needs the editor kernel and the bundle is not installed. It is an
+// infrastructure error, never a parse failure: callers must not turn it into a score of 0.
+class KernelUnavailableError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'KernelUnavailableError';
+  }
+}
+
 function loadLakexDoc() {
   const candidates = [
     process.env.LAKEX_DOC_ENTRY,
@@ -18,13 +27,19 @@ function loadLakexDoc() {
   try {
     return require('lakex-doc');
   } catch {
-    throw new Error(
+    throw new KernelUnavailableError(
       'lakex-doc headless bundle not found. Set LAKEX_DOC_ENTRY=/path/to/doc/node/main.js or place it under format-core/vendor/lakex-doc/main.js'
     );
   }
 }
 
-const lakexDoc = loadLakexDoc();
+// Loaded on first use: only parsing YMD / JSON / Lake answers and deriving formats need the
+// kernel. Reading (semantics) tasks and every Directive Markdown task grade without it.
+let lakexDocModule = null;
+function lakexDoc() {
+  if (!lakexDocModule) lakexDocModule = loadLakexDoc();
+  return lakexDocModule;
+}
 const { normalizeSemanticINode } = require('./semantic-inode.cjs');
 const {
   parseDirectiveMdToSemantic,
@@ -43,8 +58,13 @@ class FormatParseError extends Error {
   }
 }
 
+// Formats whose written answers can only be parsed by the editor kernel.
+function needsKernel(format) {
+  return format !== 'directive-md';
+}
+
 function withCoreKernel(fn) {
-  const kernel = lakexDoc.createCoreEditor({
+  const kernel = lakexDoc().createCoreEditor({
     image: { isCaptureImageURL: () => false },
   });
   try {
@@ -223,6 +243,9 @@ function deriveFormatsFromYmd(ymdSource) {
 }
 
 module.exports = {
+  KernelUnavailableError,
+  needsKernel,
+  requireKernel: lakexDoc,
   FORMATS,
   FormatParseError,
   parseCandidate,
