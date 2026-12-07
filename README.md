@@ -165,7 +165,7 @@ With Spec efficiency, dynamic tokens per task · mean response time:
 - **Zero-Shot / With Spec**: mean score over the 17 tasks in that condition. The other columns are With Spec.
 - **Full Pass**: number of tasks with every criterion passed.
 - **Ceiling**: the highest score the format allows. It is 100 for the three lossless formats. Directive MD cannot express some components and attributes, so the information needed for some criteria is absent from its source; its ceiling is 77.5 and its results should be read against that. The ceiling is the score of a reference answer written from the Directive MD source alone, not a hard cap: the task's question names the fields it asks about, so a model can pass a criterion by describing a field the source no longer shows (see the calendar task in the published trials).
-- **Dynamic Tokens**: input tokens of the task itself (excluding the syntax reference, which is a fixed, cacheable prefix) plus output tokens. Answers are prose of similar length in every format, so the gap between formats comes from the input side.
+- **Dynamic Tokens**: input tokens of the task itself (excluding the syntax reference, which is a fixed, cacheable prefix) plus output tokens. Answers are prose in every format, but not equally long: models write more when explaining the more verbose formats, so both input and output contribute to the gap.
 - **First Visible**: time until the stream contains displayable content. **Mean Response Time** runs from request to end of stream.
 - **Cost / 1k Tasks**: dynamic tokens at the model's list price on the gateway.
 
