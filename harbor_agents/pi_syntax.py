@@ -75,6 +75,7 @@ class PiSyntaxOptions(InstalledAgentOptions):
     request_timeout_sec: float = Field(default=600.0, gt=0)
     syntax_skill_path: str | None = None
     response_format_path: str | None = None
+    thinking_format: str | None = None
 
 
 class PiSyntax(BaseInstalledAgent):
@@ -127,6 +128,8 @@ class PiSyntax(BaseInstalledAgent):
             "timeoutMs": int(self.options.request_timeout_sec * 1000),
             "condition": "without_syntax",
         }
+        if self.options.thinking_format:
+            config["thinkingFormat"] = self.options.thinking_format
         if self.options.response_format_path:
             response_format = json.loads(Path(self.options.response_format_path).read_text())
             if not isinstance(response_format, dict) or response_format.get("type") not in {"json_object", "json_schema"}:

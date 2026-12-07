@@ -18,6 +18,16 @@ model = "deepseek-chat"
 # The official API currently returns this model ID for the requested alias.
 response_model = "deepseek-flash"
 
+# Optional per-model settings, keyed by the --model value:
+#   label           display name in the README (default: the model ID)
+#   thinking_format how to switch reasoning off when the endpoint does not take OpenAI-style
+#                   `reasoning_effort: "none"`: "deepseek" / "zai" (thinking.type = disabled),
+#                   "qwen" (enable_thinking = false), "openrouter" (reasoning.effort = none),
+#                   "omit" (model has no reasoning mode; send nothing)
+# [models."openai/qwen-plus"]
+# label = "Qwen Plus"
+# thinking_format = "qwen"
+
 # List prices per 1M tokens, used only for the "Cost / 1k Tasks" column. A model without an
 # entry is still scored and timed; its cost column stays empty.
 [pricing."deepseek/deepseek-chat"]

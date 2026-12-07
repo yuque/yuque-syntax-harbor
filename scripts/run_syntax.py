@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 FORMATS = ("ymd", "directive-md", "json", "lake")
 FORMAT_EXTENSIONS = {"ymd": "ymd", "directive-md": "md", "json": "json", "lake": "lake"}
+THINKING_FORMATS = ("deepseek", "zai", "qwen", "openrouter", "omit")
 PROVIDERS = {
     "openai": {
         "key_env": "OPENAI_API_KEY",
@@ -175,6 +176,7 @@ def run_local_trial(
     syntax_skill: Path | None,
     response_format_path: Path | None,
     judge_env: dict[str, str],
+    thinking_format: str | None = None,
 ) -> dict:
     node_bin = find_node_binary()
     ext = FORMAT_EXTENSIONS[fmt]
@@ -205,6 +207,8 @@ def run_local_trial(
             "timeoutMs": 600000,
             "condition": "without_syntax",
         }
+        if thinking_format:
+            input_cfg["thinkingFormat"] = thinking_format
         if response_format_path:
             input_cfg["responseFormat"] = json.loads(response_format_path.read_text(encoding="utf-8"))
         if syntax_skill:
@@ -284,6 +288,11 @@ def main() -> None:
     parser.add_argument("--check", action="store_true", help="Validate configuration only")
     parser.add_argument("--job-name", help="Result directory name under jobs/")
     parser.add_argument("--syntax-skill", type=Path, help="Syntax skill directory for with_syntax condition")
+    parser.add_argument(
+        "--thinking-format",
+        choices=THINKING_FORMATS,
+        help="How to tell the endpoint to turn reasoning off (default: OpenAI-style reasoning_effort=none)",
+    )
     parser.add_argument("--judge-provider", choices=("openai", "deepseek"), default="deepseek")
     parser.add_argument("--judge-model", help="Explicit judge model ID for semantics tasks")
     parser.add_argument("--skip-build", action="store_true", help="Skip rebuilding shared Docker images in harbor mode")
@@ -354,6 +363,7 @@ def main() -> None:
             syntax_skill=args.syntax_skill,
             response_format_path=response_format_path,
             judge_env=j_env_resolved,
+            thinking_format=args.thinking_format,
         )
         if summary["stats"]["n_errored_trials"]:
             print(f"Trial errored; inspect {job_dir}", file=sys.stderr)
@@ -383,6 +393,8 @@ def main() -> None:
             cmd.extend(["--ak", f"response_format_path={response_format_path}"])
         if args.syntax_skill:
             cmd.extend(["--ak", f"syntax_skill_path={args.syntax_skill}"])
+        if args.thinking_format:
+            cmd.extend(["--ak", f"thinking_format={args.thinking_format}"])
 
     with docker_environment(env) as d_env:
         if not args.skip_build:

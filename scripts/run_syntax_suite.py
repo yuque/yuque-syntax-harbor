@@ -23,6 +23,7 @@ from publish_results import model_slug, publish_batch
 from run_syntax import (
     FORMATS,
     FORMAT_EXTENSIONS,
+    THINKING_FORMATS,
     discover_tasks,
     docker_environment,
     load_env_file,
@@ -54,6 +55,18 @@ def message_text(value: object) -> str:
     if isinstance(value, list):
         return "".join(part.get("text", "") for part in value if isinstance(part, dict) and part.get("type") == "text")
     return ""
+
+
+def reasoning_is_off(req: dict, payload: dict) -> bool:
+    """True when the request that was actually sent asks for no reasoning, in any supported dialect."""
+    if req.get("thinkingFormat") == "omit":
+        return not any(k in payload for k in ("reasoning_effort", "thinking", "enable_thinking", "reasoning"))
+    return (
+        payload.get("reasoning_effort") == "none"
+        or payload.get("thinking") == {"type": "disabled"}
+        or payload.get("enable_thinking") is False
+        or (payload.get("reasoning") or {}).get("effort") == "none"
+    )
 
 
 def audit_trial(root: Path, item: dict, task_dir: Path, expected_model: str | None) -> dict:
@@ -102,10 +115,7 @@ def audit_trial(root: Path, item: dict, task_dir: Path, expected_model: str | No
                 "single tool-free call": metrics.get("llmCalls") == 1 and metrics.get("toolCalls") == 0 and not payload.get("tools"),
                 "exact answer archived": answer_bytes == "".join(p.get("text", "") for p in resp.get("content", []) if p.get("type") == "text").encode("utf-8"),
                 "skill mounting": bool(req.get("skill")) == (item["condition"] == "with_syntax"),
-                "reasoning off": (
-                    payload.get("reasoning_effort") == "none"
-                    or payload.get("thinking") == {"type": "disabled"}
-                ) and payload.get("temperature") == req.get("temperature"),
+                "reasoning off": reasoning_is_off(req, payload) and payload.get("temperature") == req.get("temperature"),
             }
             errors.extend(k for k, ok in checks.items() if not ok)
             usage = metrics.get("usage", {})
@@ -364,6 +374,7 @@ def main() -> None:
     parser.add_argument("--prefix", help="Batch name prefix (default: syntax-cmp-<model-slug>-<timestamp>)")
     parser.add_argument("--publish", action="store_true", help="Copy the finished batch into results/<model-slug>/ for the README")
     parser.add_argument("--label", help="Display name for the model in published results (default: the model ID)")
+    parser.add_argument("--thinking-format", choices=THINKING_FORMATS, help="How to turn reasoning off for this model; overrides [models] in the config")
     args = parser.parse_args()
 
     load_env_file(args.env_file)
@@ -377,6 +388,12 @@ def main() -> None:
     model = args.model or cfg.get("model") or os.environ.get("OPENAI_MODEL")
     judge_cfg = cfg.get("judge", {})
     pricing = None if args.oracle else resolve_pricing(cfg, model)
+    model_cfg = (cfg.get("models") or {}).get(model or "", {})
+    thinking_format = args.thinking_format or model_cfg.get("thinking_format")
+    if thinking_format and thinking_format not in THINKING_FORMATS:
+        parser.error(f"thinking_format must be one of: {', '.join(THINKING_FORMATS)}")
+    label = args.label or model_cfg.get("label")
+    model_args = ["--thinking-format", thinking_format] if thinking_format else []
     started_at = datetime.now(ZoneInfo("Asia/Shanghai"))
     if not args.prefix:
         tag = "oracle" if args.oracle else model_slug(str(model))
@@ -414,7 +431,7 @@ def main() -> None:
         if cond == "oracle":
             check_cmd.append("--oracle")
         else:
-            check_cmd.append(str(model))
+            check_cmd.extend([str(model), *model_args])
             if judge_cfg.get("model"):
                 check_cmd.extend(["--judge-provider", judge_cfg.get("provider", "deepseek"), "--judge-model", judge_cfg["model"]])
             if cond == "with_syntax":
@@ -462,6 +479,7 @@ def main() -> None:
         "model": None if args.oracle else model,
         "judge": None if args.oracle else {k: judge_cfg[k] for k in ("provider", "model") if k in judge_cfg},
         "pricing": pricing,
+        "thinking_format": thinking_format,
         "git_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip() or None,
         "started_at": started_at.isoformat(timespec="seconds"),
         "finished_at": None,
@@ -486,7 +504,7 @@ def main() -> None:
         if item["condition"] == "oracle":
             cmd.append("--oracle")
         else:
-            cmd.append(str(model))
+            cmd.extend([str(model), *model_args])
             if judge_cfg.get("model"):
                 cmd.extend(["--judge-provider", judge_cfg.get("provider", "deepseek"), "--judge-model", judge_cfg["model"]])
             if item["condition"] == "with_syntax":
@@ -532,7 +550,7 @@ def main() -> None:
     if failed:
         print(f"WARNING: {len(failed)} of {len(audit)} trials failed the audit and are excluded from the means; see audit.json", file=sys.stderr, flush=True)
     if args.publish:
-        target = publish_batch(batch_dir, label=args.label)
+        target = publish_batch(batch_dir, label=label)
         print(f"Published: {target.relative_to(ROOT)}", flush=True)
 
 
