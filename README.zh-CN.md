@@ -108,3 +108,7 @@ python3 scripts/view_syntax.py --port 8091
 ```
 
 需要 Python ≥ 3.12 和 Node.js ≥ 22.19。新增模型时换一个 `--model` 再运行第一条命令即可：`deepseek/<model-id>`，或用 `openai/<model-id>` 指向 `.env.ymd` 中配置的任意 OpenAI 兼容接口。判分需要加载语雀的无头编辑器内核（`lakex-doc`），位置为 `format-core/vendor/lakex-doc/main.js` 或环境变量 `LAKEX_DOC_ENTRY` 指定的路径。
+
+## 许可证
+
+[MIT](./LICENSE)

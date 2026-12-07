@@ -108,3 +108,7 @@ python3 scripts/view_syntax.py --port 8091
 ```
 
 Requires Python ≥ 3.12 and Node.js ≥ 22.19. To add a model, rerun the first command with another `--model`: `deepseek/<model-id>`, or `openai/<model-id>` for any OpenAI-compatible endpoint set in `.env.ymd`. Grading loads Yuque's headless editor kernel (`lakex-doc`) from `format-core/vendor/lakex-doc/main.js` or the path in `LAKEX_DOC_ENTRY`.
+
+## License
+
+[MIT](./LICENSE)
