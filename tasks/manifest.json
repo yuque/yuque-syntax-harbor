@@ -1,30 +1,37 @@
 {
   "generated_at": "2026-12-02T13:50:14.895Z",
-  "note": "Reading (semantics) tasks only. Derived once from source-tasks/ymd-51.json with the Yuque editor kernel and frozen here; the writing tasks of the original 51 are not part of the public benchmark.",
   "formats": [
     "ymd",
     "directive-md",
     "json",
     "lake"
   ],
-  "total_base_tasks": 17,
-  "total_materialized_tasks": 68,
+  "total_base_tasks": 51,
+  "total_materialized_tasks": 204,
   "oracle_summary": {
     "ymd": {
-      "overall_mean_ceiling": 1.0,
-      "semantics_mean_ceiling": 1.0
+      "overall_mean_ceiling": 1,
+      "syntax_mean_ceiling": 1,
+      "semantics_mean_ceiling": 1,
+      "selection_mean_ceiling": 1
     },
     "directive-md": {
-      "overall_mean_ceiling": 0.7745,
-      "semantics_mean_ceiling": 0.7745
+      "overall_mean_ceiling": 0.768,
+      "syntax_mean_ceiling": 0.8333,
+      "semantics_mean_ceiling": 0.7745,
+      "selection_mean_ceiling": 0.6875
     },
     "json": {
-      "overall_mean_ceiling": 1.0,
-      "semantics_mean_ceiling": 1.0
+      "overall_mean_ceiling": 1,
+      "syntax_mean_ceiling": 1,
+      "semantics_mean_ceiling": 1,
+      "selection_mean_ceiling": 1
     },
     "lake": {
-      "overall_mean_ceiling": 1.0,
-      "semantics_mean_ceiling": 1.0
+      "overall_mean_ceiling": 1,
+      "syntax_mean_ceiling": 1,
+      "semantics_mean_ceiling": 1,
+      "selection_mean_ceiling": 1
     }
   },
   "tasks": [
@@ -38,11 +45,51 @@
     },
     {
       "format": "ymd",
+      "task": "attachment-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 368
+    },
+    {
+      "format": "ymd",
+      "task": "attachment-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 114
+    },
+    {
+      "format": "ymd",
       "task": "audio-card-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 154
+    },
+    {
+      "format": "ymd",
+      "task": "audio-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 87
+    },
+    {
+      "format": "ymd",
+      "task": "audio-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 311
+    },
+    {
+      "format": "ymd",
+      "task": "block-attrs-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 535
     },
     {
       "format": "ymd",
@@ -54,11 +101,43 @@
     },
     {
       "format": "ymd",
+      "task": "block-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 178
+    },
+    {
+      "format": "ymd",
+      "task": "calendar-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 355
+    },
+    {
+      "format": "ymd",
       "task": "calendar-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 329
+    },
+    {
+      "format": "ymd",
+      "task": "calendar-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 148
+    },
+    {
+      "format": "ymd",
+      "task": "callout-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 482
     },
     {
       "format": "ymd",
@@ -70,11 +149,43 @@
     },
     {
       "format": "ymd",
+      "task": "callout-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 76
+    },
+    {
+      "format": "ymd",
+      "task": "columns-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 641
+    },
+    {
+      "format": "ymd",
       "task": "columns-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 234
+    },
+    {
+      "format": "ymd",
+      "task": "columns-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 135
+    },
+    {
+      "format": "ymd",
+      "task": "date-card-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 317
     },
     {
       "format": "ymd",
@@ -86,11 +197,43 @@
     },
     {
       "format": "ymd",
+      "task": "date-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 61
+    },
+    {
+      "format": "ymd",
+      "task": "details-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 366
+    },
+    {
+      "format": "ymd",
       "task": "details-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 243
+    },
+    {
+      "format": "ymd",
+      "task": "details-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 109
+    },
+    {
+      "format": "ymd",
+      "task": "external-link-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 315
     },
     {
       "format": "ymd",
@@ -102,11 +245,43 @@
     },
     {
       "format": "ymd",
+      "task": "external-link-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 68
+    },
+    {
+      "format": "ymd",
+      "task": "image-gallery-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 421
+    },
+    {
+      "format": "ymd",
       "task": "image-gallery-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 407
+    },
+    {
+      "format": "ymd",
+      "task": "image-gallery-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 270
+    },
+    {
+      "format": "ymd",
+      "task": "image-width-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 363
     },
     {
       "format": "ymd",
@@ -118,11 +293,59 @@
     },
     {
       "format": "ymd",
+      "task": "image-width-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 96
+    },
+    {
+      "format": "ymd",
+      "task": "label-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 356
+    },
+    {
+      "format": "ymd",
+      "task": "label-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 65
+    },
+    {
+      "format": "ymd",
       "task": "math-card-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 153
+    },
+    {
+      "format": "ymd",
+      "task": "math-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 64
+    },
+    {
+      "format": "ymd",
+      "task": "math-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 300
+    },
+    {
+      "format": "ymd",
+      "task": "page-reference-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 264
     },
     {
       "format": "ymd",
@@ -134,11 +357,43 @@
     },
     {
       "format": "ymd",
+      "task": "page-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 105
+    },
+    {
+      "format": "ymd",
+      "task": "table-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 435
+    },
+    {
+      "format": "ymd",
       "task": "table-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 308
+    },
+    {
+      "format": "ymd",
+      "task": "table-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 187
+    },
+    {
+      "format": "ymd",
+      "task": "text-attrs-gradient",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 64
     },
     {
       "format": "ymd",
@@ -150,11 +405,35 @@
     },
     {
       "format": "ymd",
+      "task": "text-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 116
+    },
+    {
+      "format": "ymd",
+      "task": "text-diagram-selection",
+      "kind": "selection",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 553
+    },
+    {
+      "format": "ymd",
       "task": "text-diagram-semantics",
       "kind": "semantics",
       "output_file": "answer.ymd",
       "oracle_ceiling": 1,
       "solution_chars": 290
+    },
+    {
+      "format": "ymd",
+      "task": "text-diagram-syntax",
+      "kind": "syntax",
+      "output_file": "answer.ymd",
+      "oracle_ceiling": 1,
+      "solution_chars": 92
     },
     {
       "format": "ymd",
@@ -174,11 +453,51 @@
     },
     {
       "format": "directive-md",
+      "task": "attachment-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 603
+    },
+    {
+      "format": "directive-md",
+      "task": "attachment-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 118
+    },
+    {
+      "format": "directive-md",
       "task": "audio-card-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
       "oracle_ceiling": 1,
       "solution_chars": 154
+    },
+    {
+      "format": "directive-md",
+      "task": "audio-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 82
+    },
+    {
+      "format": "directive-md",
+      "task": "audio-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 420
+    },
+    {
+      "format": "directive-md",
+      "task": "block-attrs-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0,
+      "solution_chars": 435
     },
     {
       "format": "directive-md",
@@ -190,11 +509,43 @@
     },
     {
       "format": "directive-md",
+      "task": "block-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0.2,
+      "solution_chars": 64
+    },
+    {
+      "format": "directive-md",
+      "task": "calendar-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0,
+      "solution_chars": 401
+    },
+    {
+      "format": "directive-md",
       "task": "calendar-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
       "oracle_ceiling": 0,
       "solution_chars": 329
+    },
+    {
+      "format": "directive-md",
+      "task": "calendar-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0.25,
+      "solution_chars": 56
+    },
+    {
+      "format": "directive-md",
+      "task": "callout-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 478
     },
     {
       "format": "directive-md",
@@ -206,11 +557,43 @@
     },
     {
       "format": "directive-md",
+      "task": "callout-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 71
+    },
+    {
+      "format": "directive-md",
+      "task": "columns-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 649
+    },
+    {
+      "format": "directive-md",
       "task": "columns-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
       "oracle_ceiling": 1,
       "solution_chars": 234
+    },
+    {
+      "format": "directive-md",
+      "task": "columns-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 121
+    },
+    {
+      "format": "directive-md",
+      "task": "date-card-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0,
+      "solution_chars": 363
     },
     {
       "format": "directive-md",
@@ -222,11 +605,43 @@
     },
     {
       "format": "directive-md",
+      "task": "date-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 55
+    },
+    {
+      "format": "directive-md",
+      "task": "details-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 367
+    },
+    {
+      "format": "directive-md",
       "task": "details-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
       "oracle_ceiling": 1,
       "solution_chars": 243
+    },
+    {
+      "format": "directive-md",
+      "task": "details-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 85
+    },
+    {
+      "format": "directive-md",
+      "task": "external-link-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 440
     },
     {
       "format": "directive-md",
@@ -238,11 +653,43 @@
     },
     {
       "format": "directive-md",
+      "task": "external-link-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 68
+    },
+    {
+      "format": "directive-md",
+      "task": "image-gallery-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0,
+      "solution_chars": 442
+    },
+    {
+      "format": "directive-md",
       "task": "image-gallery-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
       "oracle_ceiling": 0,
       "solution_chars": 407
+    },
+    {
+      "format": "directive-md",
+      "task": "image-gallery-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0.5,
+      "solution_chars": 140
+    },
+    {
+      "format": "directive-md",
+      "task": "image-width-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0,
+      "solution_chars": 408
     },
     {
       "format": "directive-md",
@@ -254,6 +701,30 @@
     },
     {
       "format": "directive-md",
+      "task": "image-width-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0.8,
+      "solution_chars": 62
+    },
+    {
+      "format": "directive-md",
+      "task": "label-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 394
+    },
+    {
+      "format": "directive-md",
+      "task": "label-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 67
+    },
+    {
+      "format": "directive-md",
       "task": "math-card-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
@@ -262,11 +733,51 @@
     },
     {
       "format": "directive-md",
+      "task": "math-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 58
+    },
+    {
+      "format": "directive-md",
+      "task": "math-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 345
+    },
+    {
+      "format": "directive-md",
+      "task": "page-reference-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 470
+    },
+    {
+      "format": "directive-md",
       "task": "page-reference-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
       "oracle_ceiling": 1,
       "solution_chars": 321
+    },
+    {
+      "format": "directive-md",
+      "task": "page-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 111
+    },
+    {
+      "format": "directive-md",
+      "task": "table-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 435
     },
     {
       "format": "directive-md",
@@ -278,6 +789,22 @@
     },
     {
       "format": "directive-md",
+      "task": "table-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 0.25,
+      "solution_chars": 47
+    },
+    {
+      "format": "directive-md",
+      "task": "text-attrs-gradient",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 59
+    },
+    {
+      "format": "directive-md",
       "task": "text-attrs-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
@@ -286,11 +813,35 @@
     },
     {
       "format": "directive-md",
+      "task": "text-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 111
+    },
+    {
+      "format": "directive-md",
+      "task": "text-diagram-selection",
+      "kind": "selection",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 553
+    },
+    {
+      "format": "directive-md",
       "task": "text-diagram-semantics",
       "kind": "semantics",
       "output_file": "answer.md",
       "oracle_ceiling": 1,
       "solution_chars": 290
+    },
+    {
+      "format": "directive-md",
+      "task": "text-diagram-syntax",
+      "kind": "syntax",
+      "output_file": "answer.md",
+      "oracle_ceiling": 1,
+      "solution_chars": 92
     },
     {
       "format": "directive-md",
@@ -310,11 +861,51 @@
     },
     {
       "format": "json",
+      "task": "attachment-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3355
+    },
+    {
+      "format": "json",
+      "task": "attachment-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 1180
+    },
+    {
+      "format": "json",
       "task": "audio-card-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 154
+    },
+    {
+      "format": "json",
+      "task": "audio-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 929
+    },
+    {
+      "format": "json",
+      "task": "audio-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3289
+    },
+    {
+      "format": "json",
+      "task": "block-attrs-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3043
     },
     {
       "format": "json",
@@ -326,11 +917,43 @@
     },
     {
       "format": "json",
+      "task": "block-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 1369
+    },
+    {
+      "format": "json",
+      "task": "calendar-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 2239
+    },
+    {
+      "format": "json",
       "task": "calendar-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 329
+    },
+    {
+      "format": "json",
+      "task": "calendar-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 1040
+    },
+    {
+      "format": "json",
+      "task": "callout-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 4742
     },
     {
       "format": "json",
@@ -342,11 +965,43 @@
     },
     {
       "format": "json",
+      "task": "callout-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 995
+    },
+    {
+      "format": "json",
+      "task": "columns-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 19160
+    },
+    {
+      "format": "json",
       "task": "columns-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 234
+    },
+    {
+      "format": "json",
+      "task": "columns-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 4964
+    },
+    {
+      "format": "json",
+      "task": "date-card-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 2781
     },
     {
       "format": "json",
@@ -358,11 +1013,43 @@
     },
     {
       "format": "json",
+      "task": "date-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 974
+    },
+    {
+      "format": "json",
+      "task": "details-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3552
+    },
+    {
+      "format": "json",
       "task": "details-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 243
+    },
+    {
+      "format": "json",
+      "task": "details-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 1840
+    },
+    {
+      "format": "json",
+      "task": "external-link-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3446
     },
     {
       "format": "json",
@@ -374,11 +1061,43 @@
     },
     {
       "format": "json",
+      "task": "external-link-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 906
+    },
+    {
+      "format": "json",
+      "task": "image-gallery-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 6938
+    },
+    {
+      "format": "json",
       "task": "image-gallery-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 407
+    },
+    {
+      "format": "json",
+      "task": "image-gallery-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3816
+    },
+    {
+      "format": "json",
+      "task": "image-width-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 5898
     },
     {
       "format": "json",
@@ -390,11 +1109,59 @@
     },
     {
       "format": "json",
+      "task": "image-width-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 1135
+    },
+    {
+      "format": "json",
+      "task": "label-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 2789
+    },
+    {
+      "format": "json",
+      "task": "label-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 985
+    },
+    {
+      "format": "json",
       "task": "math-card-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 153
+    },
+    {
+      "format": "json",
+      "task": "math-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 968
+    },
+    {
+      "format": "json",
+      "task": "math-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 2430
+    },
+    {
+      "format": "json",
+      "task": "page-reference-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3829
     },
     {
       "format": "json",
@@ -406,11 +1173,43 @@
     },
     {
       "format": "json",
+      "task": "page-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 1459
+    },
+    {
+      "format": "json",
+      "task": "table-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 9257
+    },
+    {
+      "format": "json",
       "task": "table-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 308
+    },
+    {
+      "format": "json",
+      "task": "table-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 3574
+    },
+    {
+      "format": "json",
+      "task": "text-attrs-gradient",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 561
     },
     {
       "format": "json",
@@ -422,11 +1221,35 @@
     },
     {
       "format": "json",
+      "task": "text-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 953
+    },
+    {
+      "format": "json",
+      "task": "text-diagram-selection",
+      "kind": "selection",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 9871
+    },
+    {
+      "format": "json",
       "task": "text-diagram-semantics",
       "kind": "semantics",
       "output_file": "answer.json",
       "oracle_ceiling": 1,
       "solution_chars": 290
+    },
+    {
+      "format": "json",
+      "task": "text-diagram-syntax",
+      "kind": "syntax",
+      "output_file": "answer.json",
+      "oracle_ceiling": 1,
+      "solution_chars": 816
     },
     {
       "format": "json",
@@ -446,11 +1269,51 @@
     },
     {
       "format": "lake",
+      "task": "attachment-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1537
+    },
+    {
+      "format": "lake",
+      "task": "attachment-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 528
+    },
+    {
+      "format": "lake",
       "task": "audio-card-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 154
+    },
+    {
+      "format": "lake",
+      "task": "audio-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 366
+    },
+    {
+      "format": "lake",
+      "task": "audio-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1277
+    },
+    {
+      "format": "lake",
+      "task": "block-attrs-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 954
     },
     {
       "format": "lake",
@@ -462,11 +1325,43 @@
     },
     {
       "format": "lake",
+      "task": "block-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 470
+    },
+    {
+      "format": "lake",
+      "task": "calendar-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 971
+    },
+    {
+      "format": "lake",
       "task": "calendar-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 329
+    },
+    {
+      "format": "lake",
+      "task": "calendar-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 475
+    },
+    {
+      "format": "lake",
+      "task": "callout-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1254
     },
     {
       "format": "lake",
@@ -478,11 +1373,43 @@
     },
     {
       "format": "lake",
+      "task": "callout-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 255
+    },
+    {
+      "format": "lake",
+      "task": "columns-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 4432
+    },
+    {
+      "format": "lake",
       "task": "columns-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 234
+    },
+    {
+      "format": "lake",
+      "task": "columns-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1211
+    },
+    {
+      "format": "lake",
+      "task": "date-card-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1041
     },
     {
       "format": "lake",
@@ -494,11 +1421,43 @@
     },
     {
       "format": "lake",
+      "task": "date-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 346
+    },
+    {
+      "format": "lake",
+      "task": "details-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1024
+    },
+    {
+      "format": "lake",
       "task": "details-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 243
+    },
+    {
+      "format": "lake",
+      "task": "details-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 532
+    },
+    {
+      "format": "lake",
+      "task": "external-link-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1517
     },
     {
       "format": "lake",
@@ -510,11 +1469,43 @@
     },
     {
       "format": "lake",
+      "task": "external-link-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 476
+    },
+    {
+      "format": "lake",
+      "task": "image-gallery-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 3405
+    },
+    {
+      "format": "lake",
       "task": "image-gallery-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 407
+    },
+    {
+      "format": "lake",
+      "task": "image-gallery-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 2432
+    },
+    {
+      "format": "lake",
+      "task": "image-width-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 2883
     },
     {
       "format": "lake",
@@ -526,11 +1517,59 @@
     },
     {
       "format": "lake",
+      "task": "image-width-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 559
+    },
+    {
+      "format": "lake",
+      "task": "label-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 882
+    },
+    {
+      "format": "lake",
+      "task": "label-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 365
+    },
+    {
+      "format": "lake",
       "task": "math-card-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 153
+    },
+    {
+      "format": "lake",
+      "task": "math-card-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 360
+    },
+    {
+      "format": "lake",
+      "task": "math-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 815
+    },
+    {
+      "format": "lake",
+      "task": "page-reference-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 1861
     },
     {
       "format": "lake",
@@ -542,11 +1581,43 @@
     },
     {
       "format": "lake",
+      "task": "page-title-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 741
+    },
+    {
+      "format": "lake",
+      "task": "table-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 2258
+    },
+    {
+      "format": "lake",
       "task": "table-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 308
+    },
+    {
+      "format": "lake",
+      "task": "table-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 808
+    },
+    {
+      "format": "lake",
+      "task": "text-attrs-gradient",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 154
     },
     {
       "format": "lake",
@@ -558,11 +1629,35 @@
     },
     {
       "format": "lake",
+      "task": "text-attrs-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 371
+    },
+    {
+      "format": "lake",
+      "task": "text-diagram-selection",
+      "kind": "selection",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 2857
+    },
+    {
+      "format": "lake",
       "task": "text-diagram-semantics",
       "kind": "semantics",
       "output_file": "answer.lake",
       "oracle_ceiling": 1,
       "solution_chars": 290
+    },
+    {
+      "format": "lake",
+      "task": "text-diagram-syntax",
+      "kind": "syntax",
+      "output_file": "answer.lake",
+      "oracle_ceiling": 1,
+      "solution_chars": 409
     },
     {
       "format": "lake",

@@ -151,7 +151,9 @@ With Spec efficiency, dynamic tokens per task · mean response time:
 
 ## Methodology
 
-**Tasks.** 17 reading tasks cover Yuque components such as callouts, tables, columns, attachments, calendars, math and text diagrams. Each task shows the model a short document snippet and asks it to explain what the elements, attributes and nesting mean. The same snippet is given in each of the four formats, so the 68 format-tasks under [`tasks/`](./tasks) differ only in the format of the source the model reads. The snippets were authored in YMD and converted once to the other formats with Yuque's editor; the converted sources are frozen in this repository, so running the benchmark needs nothing beyond API keys.
+**Tasks.** 17 reading tasks cover Yuque components such as callouts, tables, columns, attachments, calendars, math and text diagrams. Each task shows the model a short document snippet and asks it to explain what the elements, attributes and nesting mean. The same snippet is given in each of the four formats, so the 68 reading format-tasks under [`tasks/`](./tasks) (`*-semantics`) differ only in the format of the source the model reads. The snippets were authored in YMD and converted once to the other formats with Yuque's editor; the converted sources are frozen in this repository, so running the reading tasks needs nothing beyond API keys.
+
+**Writing tasks (optional).** The repository also holds 34 writing tasks per format: 18 ask the model to write a component (`*-syntax`), 16 to choose the right element for a need. A model can write an answer anywhere, but checking it means parsing the written YMD / JSON / Lake into a document tree, and the only parser for those is Yuque's editor kernel (`lakex-doc`), which is not distributed. Without the kernel the suite runs the reading tasks only; with it (`LAKEX_DOC_ENTRY=/path/to/main.js`, or `format-core/vendor/lakex-doc/main.js`) the same command also runs and grades the writing tasks. Directive MD answers are parsed without the kernel. Charts and headline tables always show the reading tasks, so every published model is compared on the same 17.
 
 **Conditions.** Every trial is one tool-free streaming generation at temperature 0 with reasoning off, and the answer is graded exactly as returned.
 
@@ -173,7 +175,7 @@ With Spec efficiency, dynamic tokens per task · mean response time:
 
 **Scope and limits.**
 
-- This benchmark measures how well and how cheaply a model *reads* each format. It does not measure writing; see the appendix for an earlier run that did.
+- The published results measure how well and how cheaply a model *reads* each format. No writing results are published for the current models, because the writing tasks could not be graded where these runs were made; see the appendix for an earlier run that included them.
 - The 17 tasks are a public subset of a larger internal Yuque evaluation. Figures quoted elsewhere from the internal set use different tasks and are not comparable with this table.
 - Each trial runs once. One task is worth about 6 points of a 17-task mean, so small gaps are within noise.
 - The snippets are short and isolate one component each; whole documents amplify the size differences between formats.
@@ -184,7 +186,7 @@ With Spec efficiency, dynamic tokens per task · mean response time:
 ## Quick Start
 
 ```bash
-# Run the full suite for one model (17 tasks × 4 formats × 2 conditions) and publish it to results/
+# Run the full suite for one model (17 reading tasks × 4 formats × 2 conditions; plus the writing tasks if the editor kernel is installed) and publish it to results/
 python3 scripts/run_syntax_suite.py --env-file .env.ymd --backend local --model openai/deepseek/deepseek-v4.1-flash --workers 16 --publish
 
 # Regenerate the SVG charts and README result tables from results/
@@ -198,7 +200,7 @@ Requires Python ≥ 3.12 and Node.js ≥ 22.19. `.env.ymd` holds `OPENAI_API_KEY
 
 ## Appendix: Earlier Read + Write Run
 
-Before this repository was narrowed to reading, one run with `deepseek/deepseek-chat` (2026-12-02) also covered 34 writing tasks, 51 tasks in total. Writing answers were parsed and checked with Yuque's internal editor kernel, which is not distributed, so that part cannot be reproduced from this repository and its raw trials are not published here. The numbers are kept for the record; With Spec unless noted.
+One earlier run with `deepseek/deepseek-chat` (2026-12-02) covered all 51 tasks, the 34 writing tasks included. Writing answers were parsed and checked with Yuque's internal editor kernel, which is not distributed, so that part can only be rerun where the kernel is installed; the raw trials of this run are not published here. The judge was a different model from the one used for the results above, so the reading columns are not comparable either. The numbers are kept for the record; With Spec unless noted.
 
 | Format | Zero-Shot (51) | With Spec (51) | Reading (17) | Writing (34) | Full Pass | Ceiling |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

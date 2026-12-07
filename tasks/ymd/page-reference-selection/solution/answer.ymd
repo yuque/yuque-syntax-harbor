@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "<page-title-card/>",
+    "reason": "行内提及语雀页面。"
+  },
+  "B": {
+    "label": "<page-card/>",
+    "reason": "独立展示页面入口。"
+  },
+  "C": {
+    "label": "<link-card/>",
+    "reason": "引用外部网页。"
+  }
+}

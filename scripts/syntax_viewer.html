@@ -250,14 +250,15 @@
   <!-- MODULE 3: PER-TASK DRILLDOWN -->
   <section class="module-block" aria-labelledby="taskHeading">
     <div class="header-bar">
-      <h2 class="section-title" id="taskHeading">三、17 道阅读题逐题四格式得分与流式耗时明细</h2>
+      <h2 class="section-title" id="taskHeading">三、逐题四格式得分与流式耗时明细</h2>
     </div>
     <div tabindex="0" role="region" aria-labelledby="task-table-caption" class="table-wrapper task-scroll">
       <table class="data-tbl clickable">
-        <caption id="task-table-caption" class="visually-hidden">17 道阅读题在四种文档格式下的逐题得分与耗时明细</caption>
+        <caption id="task-table-caption" class="visually-hidden">各题在四种文档格式下的逐题得分与耗时明细</caption>
         <thead>
           <tr>
             <th scope="col">题目 (点击展开四格式模型原始回答、TTFT/TTFR 与逐项判分)</th>
+            <th scope="col">题型</th>
             <th scope="col">YMD</th>
             <th scope="col">Directive Markdown</th>
             <th scope="col">Lake</th>
@@ -346,9 +347,18 @@ async function init() {
   renderAll();
 }
 
+// Modules 1 and 2 always show the reading tasks, so a batch that also ran the writing tasks
+// stays comparable with reading-only batches. Writing scores appear per task in module 3.
 function getCondNode(fmt, cond = currentCond) {
-  return batchData?.matrix?.[fmt]?.[cond] || batchData?.matrix?.[fmt]?.oracle || null;
+  const node = batchData?.matrix?.[fmt]?.[cond] || batchData?.matrix?.[fmt]?.oracle || null;
+  const sem = node?.by_kind?.semantics;
+  return sem ? { ...sem, scored: sem.count } : node;
 }
+const readCeil = fmt => {
+  const o = manifestData.oracle_summary[fmt];
+  return o.semantics_mean_ceiling ?? o.overall_mean_ceiling;
+};
+const KIND_LABELS = { semantics: '阅读', syntax: '写作·语法', selection: '写作·选型' };
 
 function renderAll() {
   document.querySelectorAll('#condSwitch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cond === currentCond)));
@@ -372,7 +382,7 @@ function renderCapability() {
   FORMAT_ORDER.forEach((fmt, idx) => {
     const gx = padL + idx * gW;
     const cx = gx + gW / 2;
-    const ceil = manifestData.oracle_summary[fmt].overall_mean_ceiling * 100;
+    const ceil = readCeil(fmt) * 100;
     const mBase = getCondNode(fmt, 'without_syntax');
     const mWith = getCondNode(fmt, 'with_syntax');
     const mCurr = getCondNode(fmt, currentCond);
@@ -394,7 +404,7 @@ function renderCapability() {
       `;
     } else {
       // Oracle view (no batch selected): one bar per format, the score of the reference answer.
-      const v = ((mCurr ? mCurr.mean_score : manifestData.oracle_summary[fmt].overall_mean_ceiling) || 0) * 100;
+      const v = ((mCurr ? mCurr.mean_score : readCeil(fmt)) || 0) * 100;
       const bw = 34;
       bars += `
         <rect x="${cx - bw/2}" y="${y(v)}" width="${bw}" height="${Math.max(2, plotH - (y(v) - padT))}" rx="5" fill="#0071e3" />
@@ -432,17 +442,17 @@ function renderCapability() {
   renderPareto();
 
   document.getElementById('capTableRows').innerHTML = FORMAT_ORDER.map(fmt => {
-    const ceil = manifestData.oracle_summary[fmt];
+    const ceil = readCeil(fmt);
     const mBase = getCondNode(fmt, 'without_syntax');
     const mCurr = getCondNode(fmt, currentCond);
-    const overall = mCurr ? mCurr.mean_score : ceil.overall_mean_ceiling;
-    const nTasks = manifestData.total_base_tasks;
+    const overall = mCurr ? mCurr.mean_score : ceil;
+    const nTasks = manifestData.tasks.filter(t => t.format === 'ymd' && t.kind === 'semantics').length;
     return `<tr>
       <th scope="row">${FORMAT_LABELS[fmt]}</th>
       <td>${mBase ? pct(mBase.mean_score, 2) : '—'}</td>
       <td><b>${pct(overall, 2)}</b></td>
       <td>${mCurr ? `${mCurr.full_pass} / ${mCurr.scored}` : `— / ${nTasks}`}</td>
-      <td>${ceil.overall_mean_ceiling < 1 ? `<span class="badge badge-warn">${pct(ceil.overall_mean_ceiling, 2)}</span>` : '100.00'}</td>
+      <td>${ceil < 1 ? `<span class="badge badge-warn">${pct(ceil, 2)}</span>` : '100.00'}</td>
     </tr>`;
   }).join('');
 }
@@ -455,7 +465,7 @@ function renderPareto() {
     return {
       fmt,
       label: FORMAT_LABELS[fmt],
-      score: (m?.mean_score ?? manifestData.oracle_summary[fmt].overall_mean_ceiling) * 100,
+      score: (m?.mean_score ?? readCeil(fmt)) * 100,
       cost: costOf(m),
     };
   }).filter(p => p.cost != null);
@@ -613,7 +623,12 @@ function renderEfficiency() {
 }
 
 function renderTasks() {
-  const baseTasks = manifestData.tasks.filter(t => t.format === 'ymd');
+  // With a batch selected, list the tasks it ran; otherwise every task in the repository.
+  const ran = batchData ? new Set(batchData.tasks.map(t => t.task)) : null;
+  const kindRank = { semantics: 0, syntax: 1, selection: 2 };
+  const baseTasks = manifestData.tasks
+    .filter(t => t.format === 'ymd' && (!ran || ran.has(t.task)))
+    .sort((a, b) => (kindRank[a.kind] - kindRank[b.kind]) || a.task.localeCompare(b.task));
   const ceilMap = {};
   for (const t of manifestData.tasks) ceilMap[`${t.format}:${t.task}`] = t.oracle_ceiling;
 
@@ -633,7 +648,7 @@ function renderTasks() {
       }
       return `<td>${pct(c, 1)}</td>`;
     }).join('');
-    tr.innerHTML = `<th scope="row">${bt.task}</th>${cells}`;
+    tr.innerHTML = `<th scope="row">${bt.task}</th><td><span class="pill">${KIND_LABELS[bt.kind] || bt.kind}</span></td>${cells}`;
     tr.addEventListener('click', () => loadTaskDetail(bt.task));
     tbody.appendChild(tr);
   }

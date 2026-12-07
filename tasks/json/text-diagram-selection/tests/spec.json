@@ -1,0 +1,19 @@
+{
+  "format": "json",
+  "task_name": "text-diagram-selection",
+  "task_kind": "selection",
+  "aggregation": "all-pass",
+  "selection_keys": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "能力选择：A、D 文本图，B 代码块，C 表格",
+      "type": "rule"
+    }
+  ]
+}

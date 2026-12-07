@@ -1,0 +1,18 @@
+{
+  "format": "ymd",
+  "task_name": "date-card-selection",
+  "task_kind": "selection",
+  "aggregation": "all-pass",
+  "selection_keys": [
+    "A",
+    "B",
+    "C"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "能力选择：A 普通段落文字、B 日期卡片、C 日历卡片",
+      "type": "rule"
+    }
+  ]
+}

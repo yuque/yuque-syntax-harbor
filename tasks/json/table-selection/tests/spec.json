@@ -1,0 +1,18 @@
+{
+  "format": "json",
+  "task_name": "table-selection",
+  "task_kind": "selection",
+  "aggregation": "all-pass",
+  "selection_keys": [
+    "A",
+    "B",
+    "C"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "能力选择：A 表格、B 列表、C 段落",
+      "type": "rule"
+    }
+  ]
+}

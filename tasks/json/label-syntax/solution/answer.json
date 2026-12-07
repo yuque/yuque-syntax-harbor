@@ -1,0 +1,49 @@
+{
+  "type": "element",
+  "id": "u4ec840d4",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "ud1bf735c",
+      "name": "p",
+      "attrs": {},
+      "children": [
+        {
+          "type": "text",
+          "id": "u187ea932-part-1",
+          "name": "#text",
+          "attrs": {},
+          "data": "本次发布"
+        },
+        {
+          "type": "card",
+          "id": "yfm-generated-label-1",
+          "name": "label",
+          "attrs": {
+            "value": {
+              "label": "新增",
+              "colorIndex": 1
+            },
+            "cardType": "inline"
+          },
+          "cardType": "inline"
+        },
+        {
+          "type": "text",
+          "id": "u187ea932-part-2",
+          "name": "#text",
+          "attrs": {},
+          "data": "标签。"
+        }
+      ]
+    }
+  ]
+}

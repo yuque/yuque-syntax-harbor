@@ -1,0 +1,31 @@
+{
+  "type": "element",
+  "id": "ua7aa7be5",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "u344ce95b",
+      "name": "p",
+      "attrs": {},
+      "children": [
+        {
+          "type": "text",
+          "id": "u03bb77c6",
+          "name": "#text",
+          "attrs": {
+            "color": "#1677ff, #ff77ff"
+          },
+          "data": "让知识流动起来"
+        }
+      ]
+    }
+  ]
+}

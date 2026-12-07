@@ -1,0 +1,18 @@
+{
+  "format": "lake",
+  "task_name": "label-selection",
+  "task_kind": "selection",
+  "aggregation": "all-pass",
+  "selection_keys": [
+    "A",
+    "B",
+    "C"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "能力选择：A标签、B提示块、C加粗",
+      "type": "rule"
+    }
+  ]
+}

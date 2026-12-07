@@ -1,0 +1,41 @@
+{
+  "type": "element",
+  "id": "u9745e3ac",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "ue0129be6",
+      "name": "hole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "card",
+          "id": "yfm-generated-bookmark-1",
+          "name": "bookmark",
+          "attrs": {
+            "value": {
+              "mode": "card",
+              "src": "https://example.com/release",
+              "text": "https://example.com/release",
+              "detail": {
+                "title": "发布说明",
+                "url": "https://example.com/release"
+              },
+              "__spacing": "both"
+            },
+            "cardType": "block"
+          },
+          "cardType": "block"
+        }
+      ]
+    }
+  ]
+}

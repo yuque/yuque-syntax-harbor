@@ -1,0 +1,18 @@
+{
+  "A": {
+    "label": "<card type=\"block\" name=\"diagram\" value=\"data:%7B%22type%22%3A%22mermaid%22%2C%22code%22%3A%22graph%20LR%5Cn%20%20A%5B%E6%8F%90%E4%BA%A4%5D%20--%3E%20B%5B%E5%AE%A1%E6%A0%B8%5D%20--%3E%20C%5B%E5%AE%8C%E6%88%90%5D%22%2C%22url%22%3Anull%2C%22id%22%3A%22HRmXF%22%2C%22margin%22%3A%7B%22top%22%3Atrue%2C%22bottom%22%3Atrue%7D%7D\"></card>",
+    "reason": "流程和箭头适合文本图。"
+  },
+  "B": {
+    "label": "<card type=\"inline\" name=\"codeblock\" value=\"data:%7B%22search%22%3A%22%22%2C%22mode%22%3A%22yaml%22%2C%22code%22%3A%22name%3A%20example%22%2C%22autoWrap%22%3Afalse%2C%22lineNumbers%22%3Atrue%2C%22heightLimit%22%3Atrue%2C%22collapsed%22%3Afalse%2C%22hideToolbar%22%3Afalse%2C%22name%22%3A%22%22%2C%22tabSize%22%3Anull%2C%22indentWithTab%22%3Afalse%2C%22lightLines%22%3A%5B%5D%2C%22foldLines%22%3A%5B%5D%2C%22customStyle%22%3A%5B%5D%2C%22theme%22%3A%22default%22%2C%22__spacing%22%3A%22both%22%2C%22id%22%3A%22dmARV%22%2C%22margin%22%3A%7B%22top%22%3Atrue%2C%22bottom%22%3Atrue%7D%7D\"></card>",
+    "reason": "YAML 配置应保留为代码。"
+  },
+  "C": {
+    "label": "<table data-lake-id=\"HwaDP\" id=\"HwaDP\" margin=\"true\" class=\"lake-table\" style=\"width: 750px\"><colgroup><col width=\"250\"><col width=\"250\"><col width=\"250\"></colgroup><tbody><tr data-lake-id=\"u6c25c164\" id=\"u6c25c164\"><td data-lake-id=\"u9e566b32\" id=\"u9e566b32\"><p data-lake-id=\"u1e55be3e\" id=\"u1e55be3e\"><span data-lake-id=\"u54ad6ced\" id=\"u54ad6ced\">方案</span></p></td><td data-lake-id=\"u66bda962\" id=\"u66bda962\"><p data-lake-id=\"ud1de2d52\" id=\"ud1de2d52\"><span data-lake-id=\"u06e470c1\" id=\"u06e470c1\">优点</span></p></td><td data-lake-id=\"u2d391e7c\" id=\"u2d391e7c\"><p data-lake-id=\"u4712f24e\" id=\"u4712f24e\"><span data-lake-id=\"u4bb910da\" id=\"u4bb910da\">缺点</span></p></td></tr><tr data-lake-id=\"u8bcba734\" id=\"u8bcba734\"><td data-lake-id=\"u65d35278\" id=\"u65d35278\"><p data-lake-id=\"ue45f6015\" id=\"ue45f6015\"><span data-lake-id=\"u88d15165\" id=\"u88d15165\">方案一</span></p></td><td data-lake-id=\"ub7888417\" id=\"ub7888417\"><p data-lake-id=\"u484a9bd8\" id=\"u484a9bd8\"><span data-lake-id=\"u4f99c4d4\" id=\"u4f99c4d4\">优点</span></p></td><td data-lake-id=\"u7815bc0a\" id=\"u7815bc0a\"><p data-lake-id=\"u7e09c209\" id=\"u7e09c209\"><span data-lake-id=\"u1e874904\" id=\"u1e874904\">缺点</span></p></td></tr></tbody></table>",
+    "reason": "方案对照适合表格。"
+  },
+  "D": {
+    "label": "<card type=\"block\" name=\"diagram\" value=\"data:%7B%22type%22%3A%22puml%22%2C%22code%22%3A%22%40startuml%5CnA%20-%3E%20B%3A%20%E8%AF%B7%E6%B1%82%5Cn%40enduml%22%2C%22url%22%3Anull%2C%22id%22%3A%22n2k47%22%2C%22margin%22%3A%7B%22top%22%3Atrue%2C%22bottom%22%3Atrue%7D%7D\"></card>",
+    "reason": "PlantUML 源码可渲染为文本图。"
+  }
+}

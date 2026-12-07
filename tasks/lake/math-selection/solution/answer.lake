@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "<p data-lake-id=\"ub2c5339c\" id=\"ub2c5339c\"><card type=\"inline\" name=\"math\" value=\"data:%7B%22code%22%3A%22x%20%3D%20%5C%5Cfrac%7B-b%20%5C%5Cpm%20%5C%5Csqrt%7Bb%5E2%20-%204ac%7D%7D%7B2a%7D%22%2C%22id%22%3A%22yfm-generated-math-1%22%7D\"></card></p>",
+    "reason": "数学表达式需要渲染。"
+  },
+  "B": {
+    "label": "<p data-lake-id=\"u42babcd8\" id=\"u42babcd8\"><code data-lake-id=\"u05973100\" id=\"u05973100\"><span data-lake-id=\"u28046ed2\" id=\"u28046ed2\">x</span></code></p>",
+    "reason": "变量名是代码标识符。"
+  },
+  "C": {
+    "label": "<p data-lake-id=\"u7c64a985\" id=\"u7c64a985\"><span data-lake-id=\"u3aa9a1df\" id=\"u3aa9a1df\">这段文字用于解释公式含义。</span></p>",
+    "reason": "解释性文字不需要公式渲染。"
+  }
+}

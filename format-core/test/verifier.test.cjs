@@ -10,13 +10,12 @@ const { evaluateAnswer } = require('../src/verifier.cjs');
 const ROOT = path.resolve(__dirname, '../..');
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'tasks/manifest.json'), 'utf8'));
 
-test('Manifest lists 17 reading tasks in each of the 4 formats, and every task directory is complete', () => {
-  assert.equal(manifest.total_base_tasks, 17);
-  assert.equal(manifest.tasks.length, 68);
-  for (const fmt of ['ymd', 'json', 'lake']) assert.equal(manifest.oracle_summary[fmt].overall_mean_ceiling, 1);
-  assert.equal(manifest.oracle_summary['directive-md'].overall_mean_ceiling, 0.7745);
-  for (const entry of manifest.tasks) {
-    assert.equal(entry.kind, 'semantics');
+test('Manifest lists 17 reading tasks in each of the 4 formats, and every reading task directory is complete', () => {
+  const reading = manifest.tasks.filter(t => t.kind === 'semantics');
+  assert.equal(reading.length, 68);
+  for (const fmt of ['ymd', 'json', 'lake']) assert.equal(manifest.oracle_summary[fmt].semantics_mean_ceiling, 1);
+  assert.equal(manifest.oracle_summary['directive-md'].semantics_mean_ceiling, 0.7745);
+  for (const entry of reading) {
     const dir = path.join(ROOT, 'tasks', entry.format, entry.task);
     const spec = JSON.parse(fs.readFileSync(path.join(dir, 'tests/spec.json'), 'utf8'));
     assert.equal(spec.task_kind, 'semantics');
@@ -26,10 +25,6 @@ test('Manifest lists 17 reading tasks in each of the 4 formats, and every task d
       assert.ok(fs.readFileSync(path.join(dir, file), 'utf8').trim(), `${entry.format}/${entry.task}/${file}`);
     }
   }
-});
-
-test('Non-reading task kinds are rejected instead of being scored', async () => {
-  await assert.rejects(evaluateAnswer('x', { format: 'ymd', task_name: 'callout-syntax', task_kind: 'syntax' }), /reading tasks only/);
 });
 
 test('Semantics task grades cleanly via LLM judge HTTP endpoint across formats', async t => {

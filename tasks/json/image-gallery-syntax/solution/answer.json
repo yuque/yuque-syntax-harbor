@@ -1,0 +1,121 @@
+{
+  "type": "element",
+  "id": "u809d942a",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "u75729947",
+      "name": "hole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "card",
+          "id": "yfm-imageGallery-1-1",
+          "name": "block",
+          "attrs": {
+            "value": {
+              "cardName": "imageGallery",
+              "cardValue": {
+                "imageList": [
+                  {
+                    "id": "yfm-image-gallery-item-1",
+                    "src": "https://example.com/a.jpg",
+                    "original": {
+                      "type": "url",
+                      "from": "ui",
+                      "ratio": 1,
+                      "url": "https://example.com/a.jpg"
+                    },
+                    "status": "done",
+                    "name": "开幕",
+                    "title": "开幕"
+                  },
+                  {
+                    "id": "yfm-image-gallery-item-2",
+                    "src": "https://example.com/b.jpg",
+                    "original": {
+                      "type": "url",
+                      "from": "ui",
+                      "ratio": 1,
+                      "url": "https://example.com/b.jpg"
+                    },
+                    "status": "done",
+                    "name": "分享",
+                    "title": "分享"
+                  },
+                  {
+                    "id": "yfm-image-gallery-item-3",
+                    "src": "https://example.com/c.jpg",
+                    "original": {
+                      "type": "url",
+                      "from": "ui",
+                      "ratio": 1,
+                      "url": "https://example.com/c.jpg"
+                    },
+                    "status": "done",
+                    "name": "合影",
+                    "title": "合影"
+                  }
+                ],
+                "editImageList": [
+                  {
+                    "id": "yfm-image-gallery-item-1",
+                    "src": "https://example.com/a.jpg",
+                    "original": {
+                      "type": "url",
+                      "from": "ui",
+                      "ratio": 1,
+                      "url": "https://example.com/a.jpg"
+                    },
+                    "status": "done",
+                    "name": "开幕",
+                    "title": "开幕"
+                  },
+                  {
+                    "id": "yfm-image-gallery-item-2",
+                    "src": "https://example.com/b.jpg",
+                    "original": {
+                      "type": "url",
+                      "from": "ui",
+                      "ratio": 1,
+                      "url": "https://example.com/b.jpg"
+                    },
+                    "status": "done",
+                    "name": "分享",
+                    "title": "分享"
+                  },
+                  {
+                    "id": "yfm-image-gallery-item-3",
+                    "src": "https://example.com/c.jpg",
+                    "original": {
+                      "type": "url",
+                      "from": "ui",
+                      "ratio": 1,
+                      "url": "https://example.com/c.jpg"
+                    },
+                    "status": "done",
+                    "name": "合影",
+                    "title": "合影"
+                  }
+                ],
+                "showType": "carousel",
+                "editShowType": "carousel"
+              },
+              "__spacing": "both"
+            },
+            "cardType": "block"
+          },
+          "cardType": "block"
+        }
+      ]
+    }
+  ]
+}

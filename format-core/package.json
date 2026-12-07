@@ -2,10 +2,14 @@
   "name": "yuque-syntax-harbor-format-core",
   "version": "1.0.0",
   "private": true,
-  "engines": {
-    "node": ">=22.19.0"
-  },
+  "engines": { "node": ">=22.19.0" },
   "scripts": {
     "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "remark-directive": "^4.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "unified": "^11.0.5"
   }
 }

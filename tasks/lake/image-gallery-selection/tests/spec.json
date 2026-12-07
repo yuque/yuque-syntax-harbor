@@ -1,0 +1,18 @@
+{
+  "format": "lake",
+  "task_name": "image-gallery-selection",
+  "task_kind": "selection",
+  "aggregation": "all-pass",
+  "selection_keys": [
+    "A",
+    "B",
+    "C"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "能力选择：A单图、B图片集、C两张定宽图片",
+      "type": "rule"
+    }
+  ]
+}

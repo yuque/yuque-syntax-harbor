@@ -1,0 +1,23 @@
+{
+  "format": "directive-md",
+  "task_name": "callout-selection",
+  "task_kind": "selection",
+  "aggregation": "mean",
+  "selection_keys": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "语法选择：四项均选择 callout 提示块",
+      "type": "rule"
+    },
+    {
+      "name": "类型选择：info、danger、warning、tips 对应正确",
+      "type": "rule"
+    }
+  ]
+}

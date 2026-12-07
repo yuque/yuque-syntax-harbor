@@ -1,0 +1,18 @@
+{
+  "A": {
+    "label": "<h2 data-lake-id=\"sec-1\" id=\"sec-1\"><span data-lake-id=\"u1b6c45e5\" id=\"u1b6c45e5\">标题</span></h2>",
+    "reason": "标题通过 id 锚点供其他文档跳转。"
+  },
+  "B": {
+    "label": "<p data-lake-id=\"u067d66e3\" id=\"u067d66e3\"><span data-lake-id=\"u459ae490\" id=\"u459ae490\" style=\"color: #ff0000\">词语</span></p>",
+    "reason": "局部词语使用文本颜色属性。"
+  },
+  "C": {
+    "label": "<p data-lake-id=\"yfm-p-1-1\" id=\"yfm-p-1-1\" style=\"text-align: right\"><span data-lake-id=\"u9c471951\" id=\"u9c471951\">段落</span></p>",
+    "reason": "整个段落使用块级对齐。"
+  },
+  "D": {
+    "label": "<ul list=\"u93ffb08f\" data-lake-indent=\"1\"><li fid=\"u823b2ca3\" data-lake-id=\"yfm-uli-1-1\" id=\"yfm-uli-1-1\"><span data-lake-id=\"u62611800\" id=\"u62611800\">列表项</span></li></ul>",
+    "reason": "通过列表缩进表达第二级位置，不补造父项。"
+  }
+}

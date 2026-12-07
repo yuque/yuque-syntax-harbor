@@ -1,0 +1,18 @@
+{
+  "format": "lake",
+  "task_name": "audio-selection",
+  "task_kind": "selection",
+  "aggregation": "all-pass",
+  "selection_keys": [
+    "A",
+    "B",
+    "C"
+  ],
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "能力选择：A 音频卡片、B 视频卡片、C 普通链接",
+      "type": "rule"
+    }
+  ]
+}

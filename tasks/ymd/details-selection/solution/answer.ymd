@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "<details><summary>查看日志</summary>报错日志</details>",
+    "reason": "默认收起，需要时展开。"
+  },
+  "B": {
+    "label": "<callout>风险警告</callout>",
+    "reason": "必须直接可见并强调。"
+  },
+  "C": {
+    "label": "这是一段普通的产品介绍。",
+    "reason": "不需要收起或强调。"
+  }
+}

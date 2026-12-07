@@ -1,0 +1,52 @@
+{
+  "type": "element",
+  "id": "ub0940a38",
+  "name": "#root",
+  "attrs": {
+    "meta": {
+      "viewport": "fixed",
+      "typography": "classic",
+      "paragraphSpacing": "relax"
+    }
+  },
+  "children": [
+    {
+      "type": "element",
+      "id": "udb8060f7",
+      "name": "p",
+      "attrs": {},
+      "children": [
+        {
+          "type": "card",
+          "id": "yfm-generated-image-1",
+          "name": "image",
+          "attrs": {
+            "value": {
+              "src": "https://example.com/login.png",
+              "original": {
+                "type": "binary",
+                "ratio": 1
+              },
+              "width": 320,
+              "status": "done",
+              "style": "none",
+              "linkExternal": false,
+              "crop": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "showTitle": false,
+              "title": "新版登录页",
+              "rotation": 0,
+              "alt": "登录页"
+            },
+            "cardType": "inline"
+          },
+          "cardType": "inline"
+        }
+      ]
+    }
+  ]
+}

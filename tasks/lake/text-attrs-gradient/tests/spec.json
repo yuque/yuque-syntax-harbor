@@ -1,0 +1,13 @@
+{
+  "format": "lake",
+  "task_name": "text-attrs-gradient",
+  "task_kind": "syntax",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "双色连续文字渐变：同一文本节点携带 #1677ff, #ff77ff",
+      "type": "rule"
+    }
+  ]
+}

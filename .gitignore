@@ -6,6 +6,7 @@ node_modules/
 .env
 .env.*
 !.env.ymd.example
+format-core/vendor/
 jobs/
 reports/
 .DS_Store

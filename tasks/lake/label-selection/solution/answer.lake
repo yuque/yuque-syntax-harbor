@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "<p data-lake-id=\"u5a9b80d0\" id=\"u5a9b80d0\"><card type=\"inline\" name=\"label\" value=\"data:%7B%22label%22%3A%22%E5%B7%B2%E5%8F%91%E5%B8%83%22%2C%22colorIndex%22%3A0%2C%22id%22%3A%22yfm-generated-label-1%22%7D\"></card></p>",
+    "reason": "这是句内的行内状态标记。"
+  },
+  "B": {
+    "label": "<blockquote data-lake-id=\"yfm-callout-1-1\" id=\"yfm-callout-1-1\" class=\"lake-alert lake-alert-warning\"><p data-lake-id=\"u7104fc62\" id=\"u7104fc62\"><span data-lake-id=\"u06d7e9e3\" id=\"u06d7e9e3\">风险说明</span></p></blockquote>",
+    "reason": "整段风险说明需要块级强调。"
+  },
+  "C": {
+    "label": "<p data-lake-id=\"u6aca48b4\" id=\"u6aca48b4\"><strong><span data-lake-id=\"uc0aead94\" id=\"uc0aead94\">需要强调的短语</span></strong></p>",
+    "reason": "短语需要文本强调，不需要卡片。"
+  }
+}

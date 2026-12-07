@@ -1,0 +1,18 @@
+{
+  "A": {
+    "label": "<blockquote data-lake-id=\"yfm-callout-1-1\" id=\"yfm-callout-1-1\" class=\"lake-alert lake-alert-info\"><p data-lake-id=\"uce8cc9fe\" id=\"uce8cc9fe\"><span data-lake-id=\"u6a780ef6\" id=\"u6a780ef6\">内容</span></p></blockquote>",
+    "reason": "普通建议，不需要强警告。"
+  },
+  "B": {
+    "label": "<blockquote data-lake-id=\"yfm-callout-1-1\" id=\"yfm-callout-1-1\" class=\"lake-alert lake-alert-danger\"><p data-lake-id=\"ub23258f9\" id=\"ub23258f9\"><span data-lake-id=\"u9c091d4c\" id=\"u9c091d4c\">内容</span></p></blockquote>",
+    "reason": "数据丢失属于高风险。"
+  },
+  "C": {
+    "label": "<blockquote data-lake-id=\"yfm-callout-1-1\" id=\"yfm-callout-1-1\" class=\"lake-alert lake-alert-warning\"><p data-lake-id=\"uf6694b27\" id=\"uf6694b27\"><span data-lake-id=\"u663d409d\" id=\"u663d409d\">内容</span></p></blockquote>",
+    "reason": "发布前事项需要注意。"
+  },
+  "D": {
+    "label": "<blockquote data-lake-id=\"yfm-callout-1-1\" id=\"yfm-callout-1-1\" class=\"lake-alert lake-alert-tips\"><p data-lake-id=\"uc3dfd261\" id=\"uc3dfd261\"><span data-lake-id=\"u310b19f7\" id=\"u310b19f7\">内容</span></p></blockquote>",
+    "reason": "适合表达效率小技巧。"
+  }
+}

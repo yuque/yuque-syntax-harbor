@@ -491,6 +491,9 @@ README_I18N = {
         "across_eff": "With Spec efficiency, dynamic tokens per task · mean response time:",
         "format": "Format",
         "h_cap": "### 1. Reading Accuracy",
+        "h_write": "### 3. Writing (With Spec)",
+        "write_note": "Mean score and fully correct tasks. Written YMD / JSON / Lake answers are parsed with Yuque's editor kernel, so this part can only be rerun where the kernel is installed.",
+        "write_head": "| Format | Write the syntax (18) | Choose the right element (16) |",
         "h_eff": "### 2. Token & Streaming Efficiency",
         "cap_alt": "Reading Score and Fully Correct Tasks",
         "eff_alt": "Tokens per Task and Response Time Efficiency",
@@ -508,6 +511,9 @@ README_I18N = {
         "across_eff": "有说明条件下的效率，单题动态 Token · 平均响应总耗时：",
         "format": "格式",
         "h_cap": "### 1. 阅读理解准确率",
+        "h_write": "### 3. 写作（提供语法说明）",
+        "write_note": "平均分与全项通过题数。YMD / JSON / Lake 的写作答案需要用语雀编辑器内核解析后才能检查，因此这一部分只能在装有内核的环境中重跑。",
+        "write_head": "| 格式 | 写对语法（18 题） | 选对元素（16 题） |",
         "h_eff": "### 2. Token 与响应效率",
         "cap_alt": "阅读理解得分与全项通过题数",
         "eff_alt": "单题 Token 消耗与响应耗时",
@@ -605,7 +611,7 @@ def model_section(model: dict, lang: str) -> list[str]:
             cost_ratio = v["cost"] / ymd["cost"]
             cost = f"{_bold(cost_text, f in low['cost'])} (`{cost_ratio:.1f}×`)"
         lines.append(f"| {fmt_label(f)} | {tok} | {first} | {total} | {cost} |")
-    return lines
+    return lines + writing_section(model, lang)
 
 
 def across_section(models: list[dict], lang: str) -> list[str]:
@@ -658,6 +664,33 @@ def update_readme(path: Path, block: str) -> None:
     path.write_text(pattern.sub(lambda _: f"{BLOCK_BEGIN}\n{block}\n{BLOCK_END}", text), encoding="utf-8")
 
 
+def reading_view(comparison: dict) -> dict:
+    """The comparison restricted to reading tasks. Charts and headline tables always show this slice,
+    so a batch that also ran the writing tasks stays comparable with reading-only batches."""
+    matrix = {}
+    for fmt, conds in comparison["matrix"].items():
+        matrix[fmt] = {}
+        for cond, node in conds.items():
+            sem = ((node or {}).get("by_kind") or {}).get("semantics")
+            matrix[fmt][cond] = {**sem, "scored": sem["count"]} if sem else node
+    return {**comparison, "matrix": matrix, "full_matrix": comparison["matrix"]}
+
+
+def writing_section(model: dict, lang: str) -> list[str]:
+    """With Spec scores of the writing task kinds, shown only for batches that ran them."""
+    s = README_I18N[lang]
+    full = model["comparison"].get("full_matrix") or {}
+    rows = []
+    for f in CAP_ORDER:
+        bk = ((full.get(f) or {}).get("with_syntax") or {}).get("by_kind") or {}
+        syn, sel = bk.get("syntax"), bk.get("selection")
+        if not syn and not sel:
+            return []
+        cell = lambda k: f"{k['mean_score'] * 100:.1f} ({k['full_pass']} / {k['count']})" if k else "—"
+        rows.append(f"| {fmt_label(f)} | {cell(syn)} | {cell(sel)} |")
+    return ["", s["h_write"], "", s["write_note"], "", s["write_head"], "| :--- | :---: | :---: |", *rows]
+
+
 def load_published() -> list[dict]:
     index_file = RESULTS_DIR / "index.json"
     if not index_file.is_file():
@@ -665,7 +698,7 @@ def load_published() -> list[dict]:
     models = json.loads(index_file.read_text(encoding="utf-8"))["models"]
     for i, m in enumerate(models):
         m["primary"] = i == 0
-        m["comparison"] = json.loads((RESULTS_DIR / m["slug"] / "comparison.json").read_text(encoding="utf-8"))
+        m["comparison"] = reading_view(json.loads((RESULTS_DIR / m["slug"] / "comparison.json").read_text(encoding="utf-8")))
     return models
 
 
@@ -683,7 +716,7 @@ def main() -> None:
 
     if args.batch:
         cmp_data = json.loads((ROOT / "jobs" / args.batch / "comparison.json").read_text(encoding="utf-8"))
-        models = [{"slug": args.batch, "label": cmp_data.get("model") or args.batch, "primary": True, "comparison": cmp_data}]
+        models = [{"slug": args.batch, "label": cmp_data.get("model") or args.batch, "primary": True, "comparison": reading_view(cmp_data)}]
     else:
         models = load_published()
 

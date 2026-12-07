@@ -1,0 +1,13 @@
+{
+  "format": "json",
+  "task_name": "text-diagram-syntax",
+  "task_kind": "syntax",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "文本绘图组件生成且语言为 mermaid/plantuml/flowchart/graphviz 之一",
+      "type": "rule"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format": "ymd",
+  "task_name": "text-attrs-syntax",
+  "task_kind": "syntax",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "正文与作用范围：仅“今天 18:00”带样式，前后文字无污染",
+      "type": "rule"
+    },
+    {
+      "name": "下划线属性：underline=true",
+      "type": "rule"
+    },
+    {
+      "name": "文字颜色：color=\"#1677ff\"",
+      "type": "rule"
+    },
+    {
+      "name": "背景颜色：bgColor=\"#fff566\"",
+      "type": "rule"
+    }
+  ]
+}

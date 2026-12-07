@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Run and audit the reading benchmark: 17 tasks × 4 formats × 2 conditions, one model per run."""
+"""Run and audit the benchmark, one model per run: 17 reading tasks × 4 formats × 2 conditions,
+plus the 34 writing tasks when the editor kernel that grades them is installed."""
 
 from __future__ import annotations
 
@@ -55,6 +56,15 @@ def message_text(value: object) -> str:
     if isinstance(value, list):
         return "".join(part.get("text", "") for part in value if isinstance(part, dict) and part.get("type") == "text")
     return ""
+
+
+KINDS = ("semantics", "syntax", "selection")
+
+
+def kernel_available() -> bool:
+    """True when format-core can load the editor kernel that parses written YMD / JSON / Lake answers."""
+    probe = "require('./format-core/src/codecs.cjs').requireKernel()"
+    return subprocess.run(["node", "-e", probe], cwd=ROOT, capture_output=True).returncode == 0
 
 
 def reasoning_is_off(req: dict, payload: dict) -> bool:
@@ -287,7 +297,7 @@ def build_cross_format_comparison(
         for cond in conditions:
             runs = [r for r in audit if r["format"] == fmt and r["condition"] == cond and r.get("passed") and r.get("score") is not None]
             by_kind = {}
-            for kind in ("semantics",):
+            for kind in KINDS:
                 k_runs = [r for r in runs if r.get("task_kind") == kind]
                 if not k_runs:
                     by_kind[kind] = None
@@ -365,6 +375,7 @@ def main() -> None:
     parser.add_argument("--formats", nargs="+", choices=FORMATS)
     parser.add_argument("--conditions", nargs="+", choices=CONDITIONS)
     parser.add_argument("--task", action="append", help="Filter to specific base task name(s), repeatable")
+    parser.add_argument("--kind", action="append", choices=KINDS, help="Task kind(s) to run, repeatable. Default: reading (semantics), plus the writing kinds when the editor kernel is installed")
     parser.add_argument("--oracle", action="store_true", help="Run reference answers across selected formats")
     parser.add_argument("--check", action="store_true", help="Dry-run configuration check")
     parser.add_argument("--workers", type=int)
@@ -396,15 +407,26 @@ def main() -> None:
     if not args.prefix:
         tag = "oracle" if args.oracle else model_slug(str(model))
         args.prefix = f"syntax-cmp-{tag}-{started_at:%Y%m%d-%H%M%S}"
-    if args.publish and (args.oracle or args.task or args.formats or args.conditions):
-        parser.error("--publish needs a full run: drop --oracle/--task/--formats/--conditions")
+    if args.publish and (args.oracle or args.task or args.kind or args.formats or args.conditions):
+        parser.error("--publish needs a full run: drop --oracle/--task/--kind/--formats/--conditions")
     skill_map = {fmt: (ROOT / rel).resolve() for fmt, rel in cfg.get("syntax_skills", {}).items()}
+
+    # Writing answers in YMD / JSON / Lake are parsed by the editor kernel before they can be checked.
+    # Without it the default run is the reading tasks; naming --kind or --task overrides that.
+    kinds = set(args.kind) if args.kind else None
+    if kinds is None and not args.task and not kernel_available():
+        kinds = {"semantics"}
+        print("Editor kernel (lakex-doc) not found: running the 17 reading tasks only. Writing tasks need it for grading.", flush=True)
 
     selected_tasks: dict[tuple[str, str], Path] = {}
     for fmt in formats:
         for (f, t_name), path in discover_tasks(fmt).items():
             if args.task and t_name not in args.task:
                 continue
+            if kinds is not None:
+                spec = json.loads((path / "tests/spec.json").read_text(encoding="utf-8"))
+                if spec.get("task_kind") not in kinds:
+                    continue
             selected_tasks[(f, t_name)] = path
 
     if not selected_tasks:

@@ -1,0 +1,29 @@
+{
+  "format": "lake",
+  "task_name": "block-attrs-syntax",
+  "task_kind": "syntax",
+  "aggregation": "mean",
+  "oracle_ceiling": 1,
+  "dimensions": [
+    {
+      "name": "基础结构与正文：包含二级标题“背景”、段落与列表项正文",
+      "type": "rule"
+    },
+    {
+      "name": "锚点：二级标题 id=\"sec-1\"",
+      "type": "rule"
+    },
+    {
+      "name": "对齐：二级标题居中对齐 (center)",
+      "type": "rule"
+    },
+    {
+      "name": "首行缩进：段落开启首行缩进 (2em)",
+      "type": "rule"
+    },
+    {
+      "name": "列表独立缩进：列表项无父项独立缩进一级 (level=1)",
+      "type": "rule"
+    }
+  ]
+}
