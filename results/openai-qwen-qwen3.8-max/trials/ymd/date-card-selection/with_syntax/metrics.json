@@ -1,0 +1,31 @@
+{
+  "format": "ymd",
+  "outputFile": "answer.ymd",
+  "llmCalls": 1,
+  "stopReason": "stop",
+  "usage": {
+    "input": 268,
+    "output": 180,
+    "cacheRead": 4352,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 4800,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "ttftMs": 1450,
+  "ttfrMs": 1584,
+  "renderLagMs": 134,
+  "firstRenderableChars": 19,
+  "decodeMs": 3750,
+  "tpotMs": 20.95,
+  "elapsedMs": 5200,
+  "piVersion": "1.5.2",
+  "toolCalls": 0
+}

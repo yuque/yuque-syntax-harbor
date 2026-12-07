@@ -1,0 +1,18 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "INVALID_CARD_JSON: Lake <card> value URL 编码 JSON 解析失败: Unexpected token 'a', \"applicatio\"... is not valid JSON",
+  "format": "lake",
+  "task_name": "text-diagram-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "文本绘图组件生成且语言为 mermaid/plantuml/flowchart/graphviz 之一",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (INVALID_CARD_JSON): Lake <card> value URL 编码 JSON 解析失败: Unexpected token 'a', \"applicatio\"... is not valid JSON"
+    }
+  ]
+}

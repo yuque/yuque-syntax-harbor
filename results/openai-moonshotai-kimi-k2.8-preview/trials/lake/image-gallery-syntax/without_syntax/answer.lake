@@ -1,0 +1,3 @@
+:::lake
+{"type":"gallery","attrs":{"layout":"carousel"},"content":[{"type":"image","attrs":{"src":"https://example.com/a.jpg","alt":"开幕"}},{"type":"image","attrs":{"src":"https://example.com/b.jpg","alt":"分享"}},{"type":"image","attrs":{"src":"https://example.com/c.jpg","alt":"合影"}}]}
+:::

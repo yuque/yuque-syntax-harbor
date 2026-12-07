@@ -1,0 +1,16 @@
+```json
+{
+  "type": "paragraph",
+  "children": [
+    {
+      "type": "text",
+      "text": "让知识流动起来",
+      "color": "#1677ff",
+      "backgroundColor": "linear-gradient(90deg, #1677ff 0%, #ff77ff 100%)",
+      "backgroundClip": "text",
+      "webkitBackgroundClip": "text",
+      "fillColor": "transparent"
+    }
+  ]
+}
+```

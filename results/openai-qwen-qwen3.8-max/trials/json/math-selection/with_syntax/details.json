@@ -1,0 +1,17 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "json",
+  "task_name": "math-selection",
+  "task_kind": "selection",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：A 公式卡片、B 行内代码、C 普通段落",
+      "passed": false,
+      "reason": "A公式/B行内代码/C普通段落未全部匹配",
+      "type": "rule"
+    }
+  ]
+}

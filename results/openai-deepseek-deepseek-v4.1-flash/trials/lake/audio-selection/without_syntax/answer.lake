@@ -1,0 +1,1 @@
+{"A":{"label":"!audio[访谈录音](https://example.com/interview.mp3)","reason":"Lake 的音频语法 !audio[标题](地址) 会在页面内嵌入播放器，适合访谈录音的页内播放需求。"},"B":{"label":"!video[产品演示视频](https://example.com/demo.mp4)","reason":"Lake 的视频语法 !video[标题](地址) 会在页面内嵌入视频播放器，适合产品演示视频的展示。"},"C":{"label":"[音频下载地址](https://example.com/interview.mp3)","reason":"仅需给出下载地址时使用普通链接语法，不嵌入播放器，点击即可访问或下载音频文件。"}}

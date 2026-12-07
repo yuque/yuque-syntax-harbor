@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "{\"type\":\"text\",\"text\":\"已发布\",\"marks\":[{\"type\":\"bold\"}]}",
+    "reason": "使用 bold 标记对状态词“已发布”进行加粗，符合一句话中状态词需要突出显示的场景。"
+  },
+  "B": {
+    "label": "{\"type\":\"blockquote\",\"children\":[{\"type\":\"paragraph\",\"children\":[{\"type\":\"text\",\"text\":\"风险说明：本项目存在延期风险，请谨慎评估。\"}]}]}",
+    "reason": "使用 blockquote 块引用将整段风险说明包裹，实现整体强调，符合一段需要整体强调的风险说明场景。"
+  },
+  "C": {
+    "label": "{\"type\":\"text\",\"text\":\"关键路径\",\"marks\":[{\"type\":\"italic\"}]}",
+    "reason": "使用 italic 斜体标记对段落中的短语“关键路径”进行强调，符合段落中一个需要强调的短语场景。"
+  }
+}

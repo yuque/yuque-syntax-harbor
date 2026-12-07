@@ -1,0 +1,36 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "NOT_LAKE_MARKUP: Lake 格式必须以合法 HTML/Lake 标签开头和结尾",
+  "format": "lake",
+  "task_name": "text-attrs-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "正文与作用范围：仅“今天 18:00”带样式，前后文字无污染",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    },
+    {
+      "name": "下划线属性：underline=true",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    },
+    {
+      "name": "文字颜色：color=\"#1677ff\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    },
+    {
+      "name": "背景颜色：bgColor=\"#fff566\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    }
+  ]
+}

@@ -6,8 +6,11 @@
       "label": "DeepSeek V4.1 Flash",
       "batch": "syntax-cmp-openai-deepseek-deepseek-v4.1-flash-20261207-233209-batch",
       "backend": "local",
-      "total_runs": 136,
-      "audit_passed": 136
+      "total_runs": 408,
+      "audit_passed": 408,
+      "merged_batches": [
+        "syntax-cmp-openai-deepseek-deepseek-v4.1-flash-20261208-002602"
+      ]
     },
     {
       "slug": "openai-qwen-qwen3.8-max",
@@ -15,8 +18,11 @@
       "label": "Qwen 3.8 Max",
       "batch": "syntax-cmp-openai-qwen-qwen3.8-max-20261207-233843-batch",
       "backend": "local",
-      "total_runs": 136,
-      "audit_passed": 136
+      "total_runs": 408,
+      "audit_passed": 408,
+      "merged_batches": [
+        "syntax-cmp-openai-qwen-qwen3.8-max-20261208-004606"
+      ]
     },
     {
       "slug": "openai-moonshotai-kimi-k2.8-preview",
@@ -24,8 +30,11 @@
       "label": "Kimi K2.8 Preview",
       "batch": "syntax-cmp-openai-moonshotai-kimi-k2.8-preview-20261207-235138-batch",
       "backend": "local",
-      "total_runs": 136,
-      "audit_passed": 136
+      "total_runs": 408,
+      "audit_passed": 408,
+      "merged_batches": [
+        "syntax-cmp-openai-moonshotai-kimi-k2.8-preview-20261208-003853"
+      ]
     }
   ]
 }

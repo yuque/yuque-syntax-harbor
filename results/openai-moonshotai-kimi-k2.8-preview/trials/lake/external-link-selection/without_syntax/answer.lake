@@ -1,0 +1,1 @@
+{"A":{"label":"[card](https://example.com/blog-post \"外部博客标题\")","reason":"块级卡片引用外部博客，使用 Lake 的 card 链接语法，将外部 URL 渲染为卡片形式，适合引用外部博客内容。"},"B":{"label":"[语雀页面标题](https://www.yuque.com/xxx/yyy \"语雀页面标题\")","reason":"行内标题引用语雀页面，使用标准链接语法在段落中内联引用，点击可跳转至对应语雀页面。"},"C":{"label":"https://example.com","reason":"段落中顺带提及外部地址，直接书写原始 URL 即可，Lake 会自动识别并渲染为可点击链接，无需额外标记。"}}

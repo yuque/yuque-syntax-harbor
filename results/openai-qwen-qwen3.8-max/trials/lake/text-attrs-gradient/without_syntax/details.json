@@ -1,0 +1,17 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "text-attrs-gradient",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "双色连续文字渐变：同一文本节点携带 #1677ff, #ff77ff",
+      "passed": false,
+      "reason": "实际文本与颜色={\"text\":\"让知识流动起来\",\"color\":\"\"}",
+      "type": "rule"
+    }
+  ]
+}

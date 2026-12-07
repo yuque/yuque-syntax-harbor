@@ -1,0 +1,31 @@
+{
+  "format": "lake",
+  "outputFile": "answer.lake",
+  "llmCalls": 1,
+  "stopReason": "stop",
+  "usage": {
+    "input": 631,
+    "output": 186,
+    "cacheRead": 2176,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 2993,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "ttftMs": 2455,
+  "ttfrMs": 2798,
+  "renderLagMs": 343,
+  "firstRenderableChars": 41,
+  "decodeMs": 2734,
+  "tpotMs": 14.78,
+  "elapsedMs": 5189,
+  "piVersion": "1.5.2",
+  "toolCalls": 0
+}

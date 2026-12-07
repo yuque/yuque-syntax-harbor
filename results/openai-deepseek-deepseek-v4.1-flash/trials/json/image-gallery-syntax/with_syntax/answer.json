@@ -1,0 +1,51 @@
+{
+  "type": "element",
+  "id": "root-1",
+  "name": "#root",
+  "attrs": {},
+  "children": [
+    {
+      "type": "element",
+      "name": "hole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "card",
+          "name": "block",
+          "attrs": {
+            "cardType": "block",
+            "value": {
+              "cardName": "imageGallery",
+              "cardValue": {
+                "showType": "carousel",
+                "imageList": [
+                  {
+                    "id": "img-1",
+                    "src": "https://example.com/a.jpg",
+                    "title": "开幕",
+                    "name": "开幕",
+                    "status": "done"
+                  },
+                  {
+                    "id": "img-2",
+                    "src": "https://example.com/b.jpg",
+                    "title": "分享",
+                    "name": "分享",
+                    "status": "done"
+                  },
+                  {
+                    "id": "img-3",
+                    "src": "https://example.com/c.jpg",
+                    "title": "合影",
+                    "name": "合影",
+                    "status": "done"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

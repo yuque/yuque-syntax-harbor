@@ -1,0 +1,30 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "UNCLOSED_DIRECTIVE: 存在未正确闭合的容器指令围栏: :::details 查看完整日志\n第一行日志\n第二行日志\n第三行日志\n:::",
+  "format": "directive-md",
+  "task_name": "details-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "折叠块容器与摘要槽位结构生成",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::details 查看完整日志\n第一行日志\n第二行日志\n第三行日志\n:::"
+    },
+    {
+      "name": "摘要文字为“查看完整日志”",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::details 查看完整日志\n第一行日志\n第二行日志\n第三行日志\n:::"
+    },
+    {
+      "name": "折叠正文包含三行日志且不混入摘要",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::details 查看完整日志\n第一行日志\n第二行日志\n第三行日志\n:::"
+    }
+  ]
+}

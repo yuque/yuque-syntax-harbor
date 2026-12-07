@@ -1,0 +1,29 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "callout-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "提示块容器结构生成",
+      "passed": false,
+      "reason": "未生成 callout/alert 提示块容器",
+      "type": "rule"
+    },
+    {
+      "name": "类型属性：显式指定有效 kind（info/warning/success/danger/tips）",
+      "passed": false,
+      "reason": "实际 kind=无",
+      "type": "rule"
+    },
+    {
+      "name": "正文归属：提示块内部保留“发布会前请冻结代码”",
+      "passed": false,
+      "reason": "提示块内部缺少要求的正文",
+      "type": "rule"
+    }
+  ]
+}

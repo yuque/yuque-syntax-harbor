@@ -1,0 +1,37 @@
+{
+  "type": "element",
+  "id": "root-1",
+  "name": "#root",
+  "attrs": {},
+  "children": [
+    {
+      "type": "element",
+      "name": "p",
+      "attrs": {},
+      "children": [
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {},
+          "data": "请计算以下求和公式："
+        },
+        {
+          "type": "card",
+          "name": "math",
+          "attrs": {
+            "cardType": "inline",
+            "value": {
+              "code": "\\sum_{i=0}^n i^2"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {},
+          "data": "，并将结果代入后续推导。"
+        }
+      ]
+    }
+  ]
+}

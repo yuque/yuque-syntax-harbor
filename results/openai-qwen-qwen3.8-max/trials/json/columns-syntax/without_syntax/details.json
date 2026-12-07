@@ -1,0 +1,30 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "MISSING_ROOT: 顶层节点 name 必须为 \"#root\"",
+  "format": "json",
+  "task_name": "columns-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "分栏容器结构生成",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "栏数：恰好包含两个并列分栏 (2 columns)",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "各栏内容：左栏“优点（上手快、文档全）”，右栏“缺点（定制少、生态新）”",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    }
+  ]
+}

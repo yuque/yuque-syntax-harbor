@@ -1,0 +1,23 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "date-card-syntax",
+  "task_kind": "syntax",
+  "parser": "yuque-open-api",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "行内日期卡片嵌在句子中",
+      "passed": false,
+      "reason": "未在段落句子中生成行内日期卡片",
+      "type": "rule"
+    },
+    {
+      "name": "日期值：date=\"2026-11-10\"",
+      "passed": false,
+      "reason": "实际 date=无",
+      "type": "rule"
+    }
+  ]
+}

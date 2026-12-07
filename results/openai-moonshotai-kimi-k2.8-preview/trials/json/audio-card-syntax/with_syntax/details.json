@@ -1,0 +1,41 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "json",
+  "task_name": "audio-card-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "音频卡片组件生成",
+      "passed": true,
+      "reason": "音频卡片组件生成：通过",
+      "type": "rule"
+    },
+    {
+      "name": "位置：块级音频卡片独占块级位置",
+      "passed": true,
+      "reason": "位置：块级音频卡片独占块级位置：通过",
+      "type": "rule"
+    },
+    {
+      "name": "地址：src=\"audio_inputs/2026/sample.wav\"",
+      "passed": true,
+      "reason": "地址：src=\"audio_inputs/2026/sample.wav\"：通过",
+      "type": "rule"
+    },
+    {
+      "name": "文件名：name=\"sample-audio.wav\"",
+      "passed": true,
+      "reason": "文件名：name=\"sample-audio.wav\"：通过",
+      "type": "rule"
+    },
+    {
+      "name": "大小：size=441233",
+      "passed": true,
+      "reason": "大小：size=441233：通过",
+      "type": "rule"
+    }
+  ]
+}

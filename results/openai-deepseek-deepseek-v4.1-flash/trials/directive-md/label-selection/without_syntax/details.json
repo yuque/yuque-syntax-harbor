@@ -1,0 +1,17 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "label-selection",
+  "task_kind": "selection",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：A标签、B提示块、C加粗",
+      "passed": false,
+      "reason": "A行内标签/B提示块/C文本加粗未全部匹配",
+      "type": "rule"
+    }
+  ]
+}

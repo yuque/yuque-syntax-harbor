@@ -491,9 +491,11 @@ README_I18N = {
         "across_eff": "With Spec efficiency, dynamic tokens per task · mean response time:",
         "format": "Format",
         "h_cap": "### 1. Reading Accuracy",
-        "h_write": "### 3. Writing (With Spec)",
-        "write_note": "Mean score and fully correct tasks. Written YMD / JSON / Lake answers are parsed with Yuque's editor kernel, so this part can only be rerun where the kernel is installed.",
-        "write_head": "| Format | Write the syntax (18) | Choose the right element (16) |",
+        "intro_write": "> Evaluated with {count} models ({models}), {trials} streaming trials each (**{n_read} reading + {n_write} writing tasks × 4 formats**, comparing **Zero-Shot** and **With Spec** conditions). Charts show the reading tasks; writing scores are in their own tables.",
+        "across_write": "Writing score, Zero-Shot → With Spec (rule-graded; best With Spec per model in bold):",
+        "h_write": "### 3. Writing",
+        "write_note": "Rule-graded, no judge: written YMD is parsed by the Yuque Open API, Lake / JSON / Directive MD locally (see Methodology). The last two columns split With Spec into its two task kinds: mean score (fully correct / tasks).",
+        "write_head": "| Format | Zero-Shot | With Spec ↑ | Write the syntax | Choose the right element | Ceiling |",
         "h_eff": "### 2. Token & Streaming Efficiency",
         "cap_alt": "Reading Score and Fully Correct Tasks",
         "eff_alt": "Tokens per Task and Response Time Efficiency",
@@ -511,9 +513,11 @@ README_I18N = {
         "across_eff": "有说明条件下的效率，单题动态 Token · 平均响应总耗时：",
         "format": "格式",
         "h_cap": "### 1. 阅读理解准确率",
-        "h_write": "### 3. 写作（提供语法说明）",
-        "write_note": "平均分与全项通过题数。YMD / JSON / Lake 的写作答案需要用语雀编辑器内核解析后才能检查，因此这一部分只能在装有内核的环境中重跑。",
-        "write_head": "| 格式 | 写对语法（18 题） | 选对元素（16 题） |",
+        "intro_write": "> 基于 {count} 个模型（{models}）各完成 {trials} 轮流式评测（**{n_read} 道阅读理解题 + {n_write} 道写作题 × 4 种格式**，对比**零样本**与**提供语法说明**双条件）。图表展示阅读理解题，写作成绩单独成表。",
+        "across_write": "写作得分，零样本 → 有说明（按规则判分；各模型有说明最高分加粗）：",
+        "h_write": "### 3. 写作",
+        "write_note": "按规则判分，不经过判分模型：YMD 答案由语雀开放 API 解析，Lake / JSON / Directive MD 在本地解析（见“评测方法”）。最后两列把有说明条件按两类题拆开：平均分（全项通过 / 题数）。",
+        "write_head": "| 格式 | 零样本基线 | 有说明得分 ↑ | 写对语法 | 选对元素 | 理论上限 |",
         "h_eff": "### 2. Token 与响应效率",
         "cap_alt": "阅读理解得分与全项通过题数",
         "eff_alt": "单题 Token 消耗与响应耗时",
@@ -632,6 +636,10 @@ def across_section(models: list[dict], lang: str) -> list[str]:
     lines = [s["across"], "", *picture("model-comparison", None, lang, s["across_alt"]), ""]
     lines += [s["across_score"], "", *table(score_cell)]
     lines += ["", s["across_eff"], "", *table(eff_cell)]
+    wstats = [writing_stats(m) for m in models]
+    if all(wstats):
+        stats[:] = wstats
+        lines += ["", s["across_write"], "", *table(score_cell)]
     return lines
 
 
@@ -639,8 +647,10 @@ def render_results_block(models: list[dict], lang: str) -> str:
     s = README_I18N[lang]
     first = format_stats(models[0]["comparison"]["matrix"], CAP_ORDER[0])
     names = ", ".join(f"`{m['label']}`" for m in models)
-    intro = s["intro_one"] if len(models) == 1 else s["intro_many"]
-    lines = [intro.format(models=names, count=len(models), trials=models[0]["total_runs"], n_read=first["n_read"])]
+    w = writing_stats(models[0])
+    intro = s["intro_one"] if len(models) == 1 else s["intro_write"] if w and all(writing_stats(m) for m in models) else s["intro_many"]
+    n_write = w["ymd"]["count"] if w else 0
+    lines = [intro.format(models=names, count=len(models), trials=models[0]["total_runs"], n_read=first["n_read"], n_write=n_write)]
     for m in models:
         if m["audit_passed"] != m["total_runs"]:
             lines += [">", s["excluded"].format(label=m["label"], n=m["total_runs"] - m["audit_passed"], total=m["total_runs"], slug=m["slug"])]
@@ -676,19 +686,42 @@ def reading_view(comparison: dict) -> dict:
     return {**comparison, "matrix": matrix, "full_matrix": comparison["matrix"]}
 
 
-def writing_section(model: dict, lang: str) -> list[str]:
-    """With Spec scores of the writing task kinds, shown only for batches that ran them."""
-    s = README_I18N[lang]
+WRITING_KINDS = ("syntax", "selection")
+
+
+def writing_stats(model: dict) -> dict | None:
+    """Writing scores per format (both writing kinds pooled), or None for a batch without them."""
     full = model["comparison"].get("full_matrix") or {}
-    rows = []
+    out = {}
     for f in CAP_ORDER:
-        bk = ((full.get(f) or {}).get("with_syntax") or {}).get("by_kind") or {}
-        syn, sel = bk.get("syntax"), bk.get("selection")
-        if not syn and not sel:
-            return []
-        cell = lambda k: f"{k['mean_score'] * 100:.1f} ({k['full_pass']} / {k['count']})" if k else "—"
-        rows.append(f"| {fmt_label(f)} | {cell(syn)} | {cell(sel)} |")
-    return ["", s["h_write"], "", s["write_note"], "", s["write_head"], "| :--- | :---: | :---: |", *rows]
+        row = {}
+        for cond, key in (("without_syntax", "zero"), ("with_syntax", "spec")):
+            bk = ((full.get(f) or {}).get(cond) or {}).get("by_kind") or {}
+            kinds = [bk.get(k) for k in WRITING_KINDS]
+            if not all(kinds):
+                return None
+            n = sum(k["count"] for k in kinds)
+            row[key] = sum(k["mean_score"] * k["count"] for k in kinds) / n * 100
+            if key == "spec":
+                row.update(count=n, ceiling=sum(k["oracle_ceiling"] * k["count"] for k in kinds) / n * 100)
+                row.update({k: bk[k] for k in WRITING_KINDS})
+        out[f] = row
+    return out
+
+
+def writing_section(model: dict, lang: str) -> list[str]:
+    s = README_I18N[lang]
+    st = writing_stats(model)
+    if not st:
+        return []
+    best = {k: _best(st, k) for k in ("zero", "spec")}
+    cell = lambda k: f"{k['mean_score'] * 100:.1f} ({k['full_pass']} / {k['count']})"
+    rows = []
+    for f, v in st.items():
+        zero = _bold(f"{v['zero']:.1f}", f in best["zero"])
+        spec = _bold(f"{v['spec']:.1f}", f in best["spec"])
+        rows.append(f"| {fmt_label(f)} | {zero} | {spec} | {cell(v['syntax'])} | {cell(v['selection'])} | {v['ceiling']:.1f} |")
+    return ["", s["h_write"], "", s["write_note"], "", s["write_head"], "| :--- | :---: | :---: | :---: | :---: | :---: |", *rows]
 
 
 def load_published() -> list[dict]:

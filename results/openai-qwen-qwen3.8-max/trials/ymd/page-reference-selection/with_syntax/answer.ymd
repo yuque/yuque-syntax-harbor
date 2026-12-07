@@ -1,0 +1,1 @@
+{"A":{"label":"详见[操作指南](https://example.com/guide)","reason":"在段落中引用外部链接，使用标准 Markdown 行内链接语法即可。"},"B":{"label":"<page-card src=\"https://example.yuque.com/docs/design\" mode=\"card\" title=\"设计文档\"/>","reason":"将语雀页面作为独立块展示，应使用 page-card 并设置 mode=\"card\"。"},"C":{"label":"<link-card src=\"https://example.com\" title=\"外部网页\"/>","reason":"引用外部网页并以块级卡片形态展示，应使用 link-card。"}}

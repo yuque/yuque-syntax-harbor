@@ -1,0 +1,1 @@
+{"type":"root","children":[{"type":"paragraph","children":[{"type":"text","text":"正文中一行提到外部网页 "},{"type":"link","href":"https://example.com/release","children":[{"type":"text","text":"https://example.com/release"}]},{"type":"text","text":""}]},{"type":"card","name":"bookmark","id":"bookmark1","data":{"url":"https://example.com/release","title":"发布说明"}}]}

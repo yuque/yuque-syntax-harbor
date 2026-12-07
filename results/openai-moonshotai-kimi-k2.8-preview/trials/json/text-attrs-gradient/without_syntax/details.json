@@ -1,0 +1,18 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "OUTER_CODE_FENCE: 输出被额外代码围栏包裹",
+  "format": "json",
+  "task_name": "text-attrs-gradient",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "双色连续文字渐变：同一文本节点携带 #1677ff, #ff77ff",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (OUTER_CODE_FENCE): 输出被额外代码围栏包裹"
+    }
+  ]
+}

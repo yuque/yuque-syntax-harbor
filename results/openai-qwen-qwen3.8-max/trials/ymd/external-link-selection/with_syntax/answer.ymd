@@ -1,0 +1,1 @@
+{"A":{"label":"<link-card src=\"https://example.com/blog\" title=\"外部博客\"/>","reason":"引用外部网页且需要块级卡片形态，应使用 link-card。"},"B":{"label":"<page-title-card src=\"https://yuque.com/example/doc\" title=\"语雀页面\"/>","reason":"引用语雀页面且需要行内标题形态，应使用 page-title-card。"},"C":{"label":"[外部地址](https://example.com)","reason":"段落中顺带提及外部地址，使用标准 Markdown 行内链接即可。"}}

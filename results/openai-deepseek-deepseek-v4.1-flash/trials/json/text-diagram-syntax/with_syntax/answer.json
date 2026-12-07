@@ -1,0 +1,1 @@
+{"type":"element","id":"root-1","name":"#root","attrs":{},"children":[{"type":"element","name":"hole","attrs":{},"children":[{"type":"card","name":"textDiagram","attrs":{"cardType":"block","value":{"type":"mermaid","code":"graph LR\n  A[开始] --> B[收集需求]\n  B --> C[评审]\n  C --> D[结束]"}}}]}]}

@@ -1,0 +1,35 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "image-gallery-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "三张图片地址与顺序正确 (a.jpg / b.jpg / c.jpg)",
+      "passed": false,
+      "reason": "三张图片地址或数量不匹配",
+      "type": "rule"
+    },
+    {
+      "name": "三张图片标题对应“开幕”“分享”“合影”",
+      "passed": false,
+      "reason": "三张图片标题缺失或不匹配",
+      "type": "rule"
+    },
+    {
+      "name": "图集容器组件生成且包含 3 个子图项",
+      "passed": false,
+      "reason": "未使用图片集卡片容器（如降级为普通独立图片）",
+      "type": "rule"
+    },
+    {
+      "name": "轮播模式：showType=\"carousel\"",
+      "passed": false,
+      "reason": "实际 showType=无",
+      "type": "rule"
+    }
+  ]
+}

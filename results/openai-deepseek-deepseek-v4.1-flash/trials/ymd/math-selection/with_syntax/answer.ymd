@@ -1,0 +1,1 @@
+{"A":{"label":"<math-card code=\"x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\"/>","reason":"公式使用 math-card 表达，code 属性承载 LaTeX 源码，适合行内数学公式。"},"B":{"label":"`x`","reason":"变量名是行内代码，使用反引号 code span 表达，保留字面量。"},"C":{"label":"这个公式用于求二次方程 ax² + bx + c = 0 的根，其中 a ≠ 0。","reason":"解释性内容为普通段落文字，直接使用 Markdown 纯文本表达即可。"}}

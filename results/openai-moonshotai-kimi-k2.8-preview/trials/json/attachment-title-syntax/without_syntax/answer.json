@@ -1,0 +1,1 @@
+{"#root":{"type":"root","children":[{"type":"paragraph","children":[{"type":"text","value":"在句子中插入一个附件标题卡片，指向 "},{"type":"attachment","attrs":{"name":"report.pdf","url":"https://example.com/report.pdf","size":3564106,"ext":"pdf"}},{"type":"text","value":""}]}]}}

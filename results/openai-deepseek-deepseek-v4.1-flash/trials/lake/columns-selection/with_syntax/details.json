@@ -1,0 +1,17 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "format": "lake",
+  "task_name": "columns-selection",
+  "task_kind": "selection",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：A分栏、B表格、C有序列表、D表格",
+      "passed": false,
+      "reason": "JSON 结构不合法",
+      "type": "rule"
+    }
+  ]
+}

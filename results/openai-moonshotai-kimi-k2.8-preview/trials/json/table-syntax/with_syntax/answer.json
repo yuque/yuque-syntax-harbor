@@ -1,0 +1,111 @@
+{
+  "type": "element",
+  "id": "root-1",
+  "name": "#root",
+  "attrs": {},
+  "children": [
+    {
+      "type": "element",
+      "name": "tableHole",
+      "attrs": {},
+      "children": [
+        {
+          "type": "element",
+          "name": "table",
+          "attrs": {
+            "colWidths": [
+              187,
+              187
+            ],
+            "rowCount": 2,
+            "colCount": 2
+          },
+          "children": [
+            {
+              "type": "element",
+              "name": "tr",
+              "attrs": {},
+              "children": [
+                {
+                  "type": "element",
+                  "name": "td",
+                  "attrs": {
+                    "colSpan": 2,
+                    "cellBgColor": "#f5f5f5",
+                    "col": 0
+                  },
+                  "children": [
+                    {
+                      "type": "element",
+                      "name": "p",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "type": "text",
+                          "name": "#text",
+                          "attrs": {},
+                          "data": "合并单元格"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "element",
+              "name": "tr",
+              "attrs": {},
+              "children": [
+                {
+                  "type": "element",
+                  "name": "td",
+                  "attrs": {
+                    "col": 0
+                  },
+                  "children": [
+                    {
+                      "type": "element",
+                      "name": "p",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "type": "text",
+                          "name": "#text",
+                          "attrs": {},
+                          "data": "a"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "element",
+                  "name": "td",
+                  "attrs": {
+                    "col": 1
+                  },
+                  "children": [
+                    {
+                      "type": "element",
+                      "name": "p",
+                      "attrs": {},
+                      "children": [
+                        {
+                          "type": "text",
+                          "name": "#text",
+                          "attrs": {},
+                          "data": "b"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

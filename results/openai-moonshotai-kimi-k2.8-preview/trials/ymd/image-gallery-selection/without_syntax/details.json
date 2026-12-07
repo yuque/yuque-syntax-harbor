@@ -1,0 +1,17 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "image-gallery-selection",
+  "task_kind": "selection",
+  "parser": "yuque-open-api",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：A单图、B图片集、C两张定宽图片",
+      "passed": false,
+      "reason": "A单图/B图片集/C两张定宽图片未全部满足",
+      "type": "rule"
+    }
+  ]
+}

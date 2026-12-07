@@ -1,0 +1,1 @@
+{"type":"element","id":"root-1","name":"#root","attrs":{},"children":[{"type":"element","name":"hole","attrs":{},"children":[{"type":"card","name":"textDiagram","attrs":{"cardType":"block","value":{"type":"flowchart","code":"graph LR\nA[开始] --> B[收集需求]\nB --> C[评审]\nC --> D[结束]"}}}]}]}

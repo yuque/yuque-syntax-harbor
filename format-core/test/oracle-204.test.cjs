@@ -69,9 +69,61 @@ test('Directive Markdown rule tasks grade without the editor kernel and match th
   }
 });
 
-test('A written YMD / JSON / Lake answer without the kernel is an infrastructure error, never a score of 0', { skip: KERNEL.skip ? false : 'kernel is installed' }, async () => {
-  for (const format of ['ymd', 'json', 'lake']) {
-    const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'tasks', format, 'callout-syntax/tests/spec.json'), 'utf8'));
+// Without the kernel, written YMD goes through the Yuque Open API. The tests read the API's answers
+// from a committed cache so they need no network or token (a dummy token is never sent: every
+// reference answer is cached).
+function withYuqueFixtures(fn) {
+  return async () => {
+    const saved = { ...process.env };
+    process.env.YUQUE_TOKEN = 'offline-fixture';
+    process.env.YUQUE_GRADING_REPO = 'offline/fixture';
+    process.env.YUQUE_PARSE_CACHE = path.join(__dirname, 'fixtures/yuque-api-cache');
+    process.env.YUQUE_BASE_URL = 'http://127.0.0.1:9';
+    try {
+      await fn();
+    } finally {
+      for (const k of ['YUQUE_TOKEN', 'YUQUE_GRADING_REPO', 'YUQUE_PARSE_CACHE', 'YUQUE_BASE_URL']) {
+        if (k in saved) process.env[k] = saved[k];
+        else delete process.env[k];
+      }
+    }
+  };
+}
+
+test(
+  'Without the kernel, all 136 rule tasks match their Oracle ceilings (YMD via the Yuque Open API, JSON / Lake parsed locally)',
+  { skip: KERNEL.skip ? false : 'kernel is installed' },
+  withYuqueFixtures(async () => {
+    const ruleTasks = manifest.tasks.filter(t => t.kind === 'syntax' || t.kind === 'selection');
+    assert.equal(ruleTasks.length, 136);
+    for (const entry of ruleTasks) {
+      const taskDir = path.join(ROOT, 'tasks', entry.format, entry.task);
+      const spec = JSON.parse(fs.readFileSync(path.join(taskDir, 'tests/spec.json'), 'utf8'));
+      const solution = fs.readFileSync(path.join(taskDir, 'solution', entry.output_file), 'utf8');
+      const result = await evaluateAnswer(solution, spec);
+      if (entry.format !== 'directive-md') assert.equal(result.parse_passed, true, `${entry.format}/${entry.task}: ${result.parse_error}`);
+      assert.ok(Math.abs(result.reward - entry.oracle_ceiling) < 1e-3, `${entry.format}/${entry.task}: ${result.reward} != ${entry.oracle_ceiling}`);
+    }
+  })
+);
+
+test('Without the kernel or Yuque credentials, a written YMD answer is an infrastructure error, never a score of 0', { skip: KERNEL.skip ? false : 'kernel is installed' }, async () => {
+  const saved = { token: process.env.YUQUE_TOKEN, repo: process.env.YUQUE_GRADING_REPO };
+  delete process.env.YUQUE_TOKEN;
+  delete process.env.YUQUE_GRADING_REPO;
+  try {
+    const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'tasks/ymd/callout-syntax/tests/spec.json'), 'utf8'));
     await assert.rejects(evaluateAnswer('anything', spec), { name: 'KernelUnavailableError' });
+  } finally {
+    if (saved.token !== undefined) process.env.YUQUE_TOKEN = saved.token;
+    if (saved.repo !== undefined) process.env.YUQUE_GRADING_REPO = saved.repo;
   }
 });
+
+test('A YMD answer the Yuque Open API rejects scores 0 with parse_passed=false', { skip: KERNEL.skip ? false : 'kernel is installed' }, withYuqueFixtures(async () => {
+  const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'tasks/ymd/callout-syntax/tests/spec.json'), 'utf8'));
+  const result = await evaluateAnswer('<callout kind="warning">\n未闭合\n', spec);
+  assert.equal(result.parse_passed, false);
+  assert.equal(result.reward, 0);
+  assert.match(result.parse_error, /closing tag/);
+}));

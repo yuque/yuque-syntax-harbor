@@ -1,0 +1,1 @@
+{"root":{"type":"root","children":[{"type":"heading","attrs":{"level":2,"id":"sec-1","align":"center"},"children":[{"type":"text","text":"背景"}]},{"type":"paragraph","children":[{"type":"text","text":"这是正文第一段。"}]},{"type":"list","attrs":{"indent":1},"children":[{"type":"list-item","children":[{"type":"text","text":"独立缩进的列表项"}]}]}]}}

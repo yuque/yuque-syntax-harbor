@@ -1,7 +1,13 @@
 'use strict';
 
-// Unified 4-format codec layer (`ymd`, `directive-md`, `json`, `lake`)
-// backed by lakex-doc headless core editor and remark-directive.
+// Unified 4-format codec layer (`ymd`, `directive-md`, `json`, `lake`).
+//
+// Written answers are parsed into the kernel's raw node tree and normalized for grading:
+// - with the lakex-doc editor kernel installed, YMD / JSON / Lake go through the kernel;
+// - without it, YMD goes through the Yuque Open API (yuque-parser.cjs, prefetched with
+//   prefetchYmd() because grading is synchronous), Lake is parsed locally (lake-inode.cjs)
+//   and JSON is checked structurally;
+// - Directive Markdown is always parsed locally with remark-directive.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -41,6 +47,8 @@ function lakexDoc() {
   return lakexDocModule;
 }
 const { normalizeSemanticINode } = require('./semantic-inode.cjs');
+const { lakeToINode } = require('./lake-inode.cjs');
+const { yuqueConfig, parseYmdViaYuque } = require('./yuque-parser.cjs');
 const {
   parseDirectiveMdToSemantic,
   serializeSemanticToDirectiveMd,
@@ -58,9 +66,68 @@ class FormatParseError extends Error {
   }
 }
 
-// Formats whose written answers can only be parsed by the editor kernel.
+let kernelState = null;
+function kernelAvailable() {
+  if (kernelState === null) {
+    try {
+      lakexDoc();
+      kernelState = true;
+    } catch (err) {
+      if (!(err instanceof KernelUnavailableError)) throw err;
+      kernelState = false;
+    }
+  }
+  return kernelState;
+}
+
+// How written answers in `format` are parsed here: 'kernel', 'yuque-open-api', 'local', or null
+// when they cannot be parsed (YMD with neither the kernel nor Yuque API credentials).
+function parserFor(format) {
+  if (format === 'directive-md') return 'local';
+  if (kernelAvailable()) return 'kernel';
+  if (format === 'ymd') return yuqueConfig() ? 'yuque-open-api' : null;
+  return 'local';
+}
+
+// Formats whose written answers cannot be parsed in this environment.
 function needsKernel(format) {
-  return format !== 'directive-md';
+  return parserFor(format) === null;
+}
+
+// YMD sources parsed through the Yuque Open API ahead of synchronous grading.
+const ymdParsed = new Map();
+async function prefetchYmd(sources) {
+  if (parserFor('ymd') !== 'yuque-open-api') return;
+  for (const src of new Set(sources)) {
+    if (src && src.trim() && !ymdParsed.has(src)) ymdParsed.set(src, await parseYmdViaYuque(src));
+  }
+}
+
+function parseYmdWithoutKernel(source) {
+  const res = ymdParsed.get(source);
+  if (!res) throw new KernelUnavailableError('YMD answer was not parsed through the Yuque Open API before grading (call prefetchYmd first)');
+  if (res.rejected) throw new FormatParseError('ymd', 'YMD_STRICT_REJECT', res.rejected);
+  return normalizeSemanticINode(lakeToINode(res.lake));
+}
+
+// Structural check of a JSON node tree when the kernel's schema is not available.
+function validateJsonNodeTreeLocally(node, isRoot = false) {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) {
+    throw new FormatParseError('json', 'INVALID_NODE_OBJECT', 'JSON 节点必须是非数组对象');
+  }
+  if (isRoot && node.name !== '#root') {
+    throw new FormatParseError('json', 'MISSING_ROOT', '顶层节点 name 必须为 "#root"');
+  }
+  if (typeof node.name !== 'string' || !node.name) {
+    throw new FormatParseError('json', 'MISSING_NODE_NAME', 'JSON 节点缺少字符串字段 name');
+  }
+  if (node.type && !['element', 'text', 'card'].includes(node.type)) {
+    throw new FormatParseError('json', 'NODE_TYPE_MISMATCH', `节点 "${node.name}" 的 type 无效："${node.type}"`);
+  }
+  if (node.children !== undefined && !Array.isArray(node.children)) {
+    throw new FormatParseError('json', 'INVALID_CHILDREN', `节点 "${node.name}" 的 children 必须是数组`);
+  }
+  for (const child of node.children || []) validateJsonNodeTreeLocally(child, false);
 }
 
 function withCoreKernel(fn) {
@@ -169,6 +236,7 @@ function parseCandidate(format, rawText, { allowDiagramFence = false, fragment =
   }
 
   if (format === 'ymd') {
+    if (!kernelAvailable()) return parseYmdWithoutKernel(source);
     return withCoreKernel(kernel => {
       try {
         kernel.setDocument('text/ymd', source, { strict: true });
@@ -185,6 +253,15 @@ function parseCandidate(format, rawText, { allowDiagramFence = false, fragment =
       parsed = JSON.parse(source);
     } catch (err) {
       throw new FormatParseError('json', 'JSON_SYNTAX_ERROR', `JSON 语法错误: ${err.message}`);
+    }
+    if (!kernelAvailable()) {
+      let rootObj = parsed;
+      if (fragment && parsed && typeof parsed === 'object' && !Array.isArray(parsed) && parsed.name !== '#root') {
+        const isInline = parsed.type === 'text' || parsed.attrs?.cardType === 'inline' || ['code', 'link', 'mark'].includes(parsed.name);
+        rootObj = { type: 'element', name: '#root', attrs: {}, children: isInline ? [{ type: 'element', name: 'p', attrs: {}, children: [parsed] }] : [parsed] };
+      }
+      validateJsonNodeTreeLocally(rootObj, true);
+      return normalizeSemanticINode(rootObj);
     }
     return withCoreKernel(kernel => {
       let rootObj = parsed;
@@ -214,6 +291,7 @@ function parseCandidate(format, rawText, { allowDiagramFence = false, fragment =
   if (format === 'lake') {
     const lakeSource = fragment && !source.trim().startsWith('<') ? `<p>${source}</p>` : source;
     validateLakeMarkup(lakeSource);
+    if (!kernelAvailable()) return normalizeSemanticINode(lakeToINode(lakeSource));
     return withCoreKernel(kernel => {
       try {
         kernel.setDocument('text/lake', lakeSource);
@@ -245,6 +323,9 @@ function deriveFormatsFromYmd(ymdSource) {
 module.exports = {
   KernelUnavailableError,
   needsKernel,
+  parserFor,
+  kernelAvailable,
+  prefetchYmd,
   requireKernel: lakexDoc,
   FORMATS,
   FormatParseError,

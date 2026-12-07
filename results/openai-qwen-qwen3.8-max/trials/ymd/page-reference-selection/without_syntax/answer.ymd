@@ -1,0 +1,1 @@
+{"A":{"label":"详见[操作指南](/docs/operation-guide)","reason":"在段落中引用其他文档应使用行内链接语法，将提示文字作为链接文本，URL指向目标文档路径。"},"B":{"label":"<card type=\"inline\" name=\"doc\" url=\"/docs/design-doc\"></card>","reason":"语雀中使用卡片（card）语法可以将一篇文档作为独立的块级元素嵌入展示，type为inline、name为doc表示嵌入文档卡片。"},"C":{"label":"[外部网页标题](https://example.com)","reason":"引用外部网页使用标准Markdown行内链接语法，将网页标题作为链接文本，URL填写完整的外部地址即可。"}}

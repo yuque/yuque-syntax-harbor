@@ -1,0 +1,1 @@
+{"A":{"label":"[audio](https://example.com/interview.mp3)","reason":"访谈录音需页面内播放，使用YMD音频嵌入语法，浏览器直接渲染播放器。"},"B":{"label":"[video](https://example.com/demo.mp4)","reason":"产品演示视频需页面内播放，使用YMD视频嵌入语法，支持内嵌播放。"},"C":{"label":"[下载音频](https://example.com/audio.mp3)","reason":"仅需提供音频下载地址，使用YMD普通链接语法，点击即可下载。"}}

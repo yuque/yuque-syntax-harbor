@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from publish_results import model_slug, publish_batch
+from publish_results import merge_batch, model_slug, publish_batch
 from run_syntax import (
     FORMATS,
     FORMAT_EXTENSIONS,
@@ -61,10 +61,11 @@ def message_text(value: object) -> str:
 KINDS = ("semantics", "syntax", "selection")
 
 
-def kernel_available() -> bool:
-    """True when format-core can load the editor kernel that parses written YMD / JSON / Lake answers."""
-    probe = "require('./format-core/src/codecs.cjs').requireKernel()"
-    return subprocess.run(["node", "-e", probe], cwd=ROOT, capture_output=True).returncode == 0
+def writing_parser() -> str | None:
+    """How written YMD answers can be parsed here: 'kernel', 'yuque-open-api', or None."""
+    probe = "const p = require('./format-core/src/codecs.cjs').parserFor('ymd'); process.stdout.write(p || '')"
+    out = subprocess.run(["node", "-e", probe], cwd=ROOT, capture_output=True, text=True)
+    return out.stdout.strip() or None
 
 
 def reasoning_is_off(req: dict, payload: dict) -> bool:
@@ -407,16 +408,23 @@ def main() -> None:
     if not args.prefix:
         tag = "oracle" if args.oracle else model_slug(str(model))
         args.prefix = f"syntax-cmp-{tag}-{started_at:%Y%m%d-%H%M%S}"
-    if args.publish and (args.oracle or args.task or args.kind or args.formats or args.conditions):
-        parser.error("--publish needs a full run: drop --oracle/--task/--kind/--formats/--conditions")
+    if args.publish and (args.oracle or args.task or args.formats or args.conditions):
+        parser.error("--publish needs every task of the kinds run: drop --oracle/--task/--formats/--conditions")
     skill_map = {fmt: (ROOT / rel).resolve() for fmt, rel in cfg.get("syntax_skills", {}).items()}
 
-    # Writing answers in YMD / JSON / Lake are parsed by the editor kernel before they can be checked.
-    # Without it the default run is the reading tasks; naming --kind or --task overrides that.
+    # Written YMD answers are parsed by the editor kernel or, without it, through the Yuque Open API.
+    # With neither the default run is the reading tasks; naming --kind or --task overrides that.
     kinds = set(args.kind) if args.kind else None
-    if kinds is None and not args.task and not kernel_available():
+    parser_name = writing_parser()
+    if kinds is None and not args.task and parser_name is None:
         kinds = {"semantics"}
-        print("Editor kernel (lakex-doc) not found: running the 17 reading tasks only. Writing tasks need it for grading.", flush=True)
+        print(
+            "Neither the editor kernel (lakex-doc) nor Yuque Open API credentials (YUQUE_TOKEN, YUQUE_GRADING_REPO) "
+            "are available: running the 17 reading tasks only.",
+            flush=True,
+        )
+    elif parser_name:
+        print(f"Written YMD answers are parsed with: {parser_name}", flush=True)
 
     selected_tasks: dict[tuple[str, str], Path] = {}
     for fmt in formats:
@@ -569,7 +577,8 @@ def main() -> None:
         first = next((r.get("stderr") for r in completed_records if r.get("stderr")), "")
         raise SystemExit(f"Every trial failed; nothing was scored. Check the API key and endpoint. {first.strip()[-200:]}")
     if args.publish:
-        target = publish_batch(batch_dir, label=label)
+        # A run of some kinds (--kind) is added to the model's published results; a run of all kinds replaces them.
+        target = merge_batch(batch_dir) if args.kind else publish_batch(batch_dir, label=label)
         print(f"Published: {target.relative_to(ROOT)}", flush=True)
 
 

@@ -1,0 +1,29 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "details-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "折叠块容器与摘要槽位结构生成",
+      "passed": true,
+      "reason": "折叠块容器与摘要槽位结构生成：通过",
+      "type": "rule"
+    },
+    {
+      "name": "摘要文字为“查看完整日志”",
+      "passed": true,
+      "reason": "摘要文字为“查看完整日志”：通过",
+      "type": "rule"
+    },
+    {
+      "name": "折叠正文包含三行日志且不混入摘要",
+      "passed": true,
+      "reason": "折叠正文包含三行日志且不混入摘要：通过",
+      "type": "rule"
+    }
+  ]
+}

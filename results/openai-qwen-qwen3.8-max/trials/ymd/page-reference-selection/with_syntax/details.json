@@ -1,0 +1,17 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "page-reference-selection",
+  "task_kind": "selection",
+  "parser": "yuque-open-api",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：A 行内页面标题、B 块级页面卡片、C 外部链接卡片",
+      "passed": false,
+      "reason": "A/B/C 页面与外链引用形态不匹配",
+      "type": "rule"
+    }
+  ]
+}

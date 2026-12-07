@@ -1,0 +1,41 @@
+{
+  "reward": 0.8,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "attachment-title-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "行内标题附件组件且嵌于段落中",
+      "passed": false,
+      "reason": "未生成嵌在段落中的行内附件标题组件",
+      "type": "rule"
+    },
+    {
+      "name": "地址：src=\"https://example.com/report.pdf\"",
+      "passed": true,
+      "reason": "地址：src=\"https://example.com/report.pdf\"：通过",
+      "type": "rule"
+    },
+    {
+      "name": "文件名：name=\"report.pdf\"",
+      "passed": true,
+      "reason": "文件名：name=\"report.pdf\"：通过",
+      "type": "rule"
+    },
+    {
+      "name": "大小：size=3564106",
+      "passed": true,
+      "reason": "大小：size=3564106：通过",
+      "type": "rule"
+    },
+    {
+      "name": "扩展名：ext=\"pdf\"",
+      "passed": true,
+      "reason": "扩展名：ext=\"pdf\"：通过",
+      "type": "rule"
+    }
+  ]
+}

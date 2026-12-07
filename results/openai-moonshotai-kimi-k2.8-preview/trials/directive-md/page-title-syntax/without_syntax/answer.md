@@ -1,0 +1,1 @@
+请按照[操作指南](https://www.yuque.com/team/repo/doc-a)中的步骤完成配置。

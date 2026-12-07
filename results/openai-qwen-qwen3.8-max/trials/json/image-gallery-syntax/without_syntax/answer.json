@@ -1,0 +1,1 @@
+{"type":"root","children":[{"type":"image-gallery","data":{"layout":"carousel","images":[{"src":"https://example.com/a.jpg","caption":"开幕"},{"src":"b.jpg","caption":"分享"},{"src":"c.jpg","caption":"合影"}]}}]}

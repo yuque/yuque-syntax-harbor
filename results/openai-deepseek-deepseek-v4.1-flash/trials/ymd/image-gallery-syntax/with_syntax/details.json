@@ -1,0 +1,35 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "image-gallery-syntax",
+  "task_kind": "syntax",
+  "parser": "yuque-open-api",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "三张图片地址与顺序正确 (a.jpg / b.jpg / c.jpg)",
+      "passed": true,
+      "reason": "三张图片地址与顺序正确 (a.jpg / b.jpg / c.jpg)：通过",
+      "type": "rule"
+    },
+    {
+      "name": "三张图片标题对应“开幕”“分享”“合影”",
+      "passed": true,
+      "reason": "三张图片标题对应“开幕”“分享”“合影”：通过",
+      "type": "rule"
+    },
+    {
+      "name": "图集容器组件生成且包含 3 个子图项",
+      "passed": true,
+      "reason": "图集容器组件生成且包含 3 个子图项：通过",
+      "type": "rule"
+    },
+    {
+      "name": "轮播模式：showType=\"carousel\"",
+      "passed": true,
+      "reason": "轮播模式：showType=\"carousel\"：通过",
+      "type": "rule"
+    }
+  ]
+}

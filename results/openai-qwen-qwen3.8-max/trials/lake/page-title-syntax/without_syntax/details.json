@@ -1,0 +1,29 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "page-title-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "行内语雀页面标题引用嵌在句子中",
+      "passed": false,
+      "reason": "未生成嵌在段落中的行内语雀页面引用组件",
+      "type": "rule"
+    },
+    {
+      "name": "地址：src=\"https://www.yuque.com/team/repo/doc-a\"",
+      "passed": false,
+      "reason": "实际 src=无",
+      "type": "rule"
+    },
+    {
+      "name": "标题：title=\"操作指南\"",
+      "passed": false,
+      "reason": "实际 title=无",
+      "type": "rule"
+    }
+  ]
+}

@@ -5,16 +5,24 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { parseCandidate, needsKernel, requireKernel } = require('./codecs.cjs');
+const { parseCandidate, needsKernel, parserFor, prefetchYmd, KernelUnavailableError } = require('./codecs.cjs');
+const { hasOuterCodeFence } = require('./directive-md.cjs');
 const { SYNTAX_TASK_GRADERS } = require('./checks-syntax.cjs');
-const { SELECTION_TASK_GRADERS, parseSelectionJson } = require('./checks-selection.cjs');
+const { SELECTION_TASK_GRADERS, parseSelectionJson, choiceSourcesForSelection } = require('./checks-selection.cjs');
 const { judge, judgeConfig, JudgeInfraError } = require('./judge.cjs');
 
 async function evaluateAnswer(answer, spec, context = {}) {
   const { format, task_name: taskName, task_kind: taskKind } = spec;
 
-  // Fail loudly instead of scoring 0 when a written answer cannot be parsed for lack of the kernel.
-  if (taskKind !== 'semantics' && needsKernel(format)) requireKernel();
+  // Fail loudly instead of scoring 0 when a written answer cannot be parsed in this environment.
+  if (taskKind !== 'semantics' && needsKernel(format)) {
+    throw new KernelUnavailableError(
+      'Written YMD answers need the lakex-doc editor kernel, or Yuque Open API credentials (YUQUE_TOKEN and YUQUE_GRADING_REPO) to parse them'
+    );
+  }
+  const parser = taskKind === 'semantics' ? undefined : parserFor(format);
+  if (format === 'ymd' && taskKind === 'syntax' && !hasOuterCodeFence(answer, taskName === 'text-diagram-syntax')) await prefetchYmd([answer]);
+  if (format === 'ymd' && taskKind === 'selection') await prefetchYmd(choiceSourcesForSelection(answer, spec.selection_keys || ['A', 'B', 'C']));
 
   if (taskKind === 'syntax') {
     const grader = SYNTAX_TASK_GRADERS[taskName];
@@ -39,6 +47,7 @@ async function evaluateAnswer(answer, spec, context = {}) {
         format,
         task_name: taskName,
         task_kind: taskKind,
+        parser,
         oracle_ceiling: spec.oracle_ceiling ?? 1,
         checks,
       };
@@ -52,6 +61,7 @@ async function evaluateAnswer(answer, spec, context = {}) {
       format,
       task_name: taskName,
       task_kind: taskKind,
+      parser,
       oracle_ceiling: spec.oracle_ceiling ?? 1,
       checks,
     };
@@ -73,6 +83,7 @@ async function evaluateAnswer(answer, spec, context = {}) {
       format,
       task_name: taskName,
       task_kind: taskKind,
+      parser,
       oracle_ceiling: spec.oracle_ceiling ?? 1,
       checks,
     };

@@ -1,0 +1,18 @@
+{
+  "A": {
+    "label": "{\"type\":\"text\",\"text\":\"建议：使用语雀编辑器时，定期保存文档，避免因意外关闭导致内容丢失。\"}",
+    "reason": "普通的使用建议，以纯文本形式表达即可，简洁明了。"
+  },
+  "B": {
+    "label": "{\"type\":\"callout\",\"attrs\":{\"type\":\"warning\"},\"content\":[{\"type\":\"text\",\"text\":\"警告：删除文档或清空回收站将导致数据永久丢失，请谨慎操作。\"}]}",
+    "reason": "数据丢失操作需要强调风险，使用警告类型的 callout 能引起注意。"
+  },
+  "C": {
+    "label": "{\"type\":\"bullet_list\",\"content\":[{\"type\":\"list_item\",\"content\":[{\"type\":\"text\",\"text\":\"检查网络连接\"}]},{\"type\":\"list_item\",\"content\":[{\"type\":\"text\",\"text\":\"准备演示文稿\"}]},{\"type\":\"list_item\",\"content\":[{\"type\":\"text\",\"text\":\"测试设备\"}]}]}",
+    "reason": "发布会前注意事项通常为多项检查点，使用无序列表清晰列出。"
+  },
+  "D": {
+    "label": "{\"type\":\"text\",\"text\":\"小技巧：使用快捷键 Ctrl+S 快速保存文档，提升编辑效率。\"}",
+    "reason": "提升效率的小技巧适合用简短文本直接说明，便于快速阅读。"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "calendar-selection",
+  "task_kind": "selection",
+  "parser": "yuque-open-api",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：日历、日期卡片与不支持提醒",
+      "passed": true,
+      "reason": "能力选择：日历、日期卡片与不支持提醒：通过",
+      "type": "rule"
+    }
+  ]
+}
