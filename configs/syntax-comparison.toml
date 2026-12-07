@@ -1,3 +1,6 @@
+# Default model under test. Run the suite once per model to compare models:
+#   --model <provider>/<model-id>, where <provider> is `deepseek` (DEEPSEEK_API_KEY) or
+#   `openai` (any OpenAI-compatible endpoint via OPENAI_API_KEY + OPENAI_BASE_URL).
 model = "deepseek/deepseek-chat"
 formats = ["ymd", "directive-md", "json", "lake"]
 conditions = ["without_syntax", "with_syntax"]
@@ -14,3 +17,11 @@ provider = "deepseek"
 model = "deepseek-chat"
 # The official API currently returns this model ID for the requested alias.
 response_model = "deepseek-flash"
+
+# List prices per 1M tokens, used only for the "Cost / 1k Tasks" column. A model without an
+# entry is still scored and timed; its cost column stays empty.
+[pricing."deepseek/deepseek-chat"]
+currency = "CNY"
+cache_hit_input_per_1m = 0.5
+uncached_input_per_1m = 2.0
+output_per_1m = 8.0
