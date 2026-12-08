@@ -1,0 +1,9 @@
+1. `image-gallery-card` 表示图集卡片，是包含若干图片项的容器；`image-gallery-item` 表示图集中的单个图片项。
+
+2. 各字段作用：
+   - `showType`：图集的展示形态，写在 `image-gallery-card` 上；`carouselWithThumb` 表示带缩略图的轮播展示方式。
+   - `src`：图片资源地址，写在 `image-gallery-item` 上。
+   - `title`：图片标题，写在 `image-gallery-item` 上。
+   - `link`：图片的跳转链接，写在 `image-gallery-item` 上。
+
+3. 包含关系与数量：`image-gallery-card` 通过子标签 `image-gallery-item` 包含图片，本例中有 2 个图片项。`showType="carouselWithThumb"` 作用于整个图集，决定所有图片以带缩略图的轮播方式展示；`src`、`title`、`link` 分别只作用于各自所在的单个 `image-gallery-item`。第二项未设置 `link`，表示该图片没有配置跳转链接。

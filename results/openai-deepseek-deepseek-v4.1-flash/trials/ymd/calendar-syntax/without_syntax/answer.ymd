@@ -1,0 +1,5 @@
+<card type="calendar" title="2026 年 11 月" theme="blue">
+<calendar month="2026-11">
+<event date="2026-11-10" title="评测集评审" color="blue" />
+</calendar>
+</card>

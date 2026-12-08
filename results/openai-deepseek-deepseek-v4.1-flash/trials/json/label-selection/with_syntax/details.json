@@ -1,0 +1,17 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "json",
+  "task_name": "label-selection",
+  "task_kind": "selection",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：A标签、B提示块、C加粗",
+      "passed": true,
+      "reason": "能力选择：A标签、B提示块、C加粗：通过",
+      "type": "rule"
+    }
+  ]
+}

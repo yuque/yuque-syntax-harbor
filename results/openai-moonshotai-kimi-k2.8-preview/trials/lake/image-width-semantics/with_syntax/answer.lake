@@ -1,0 +1,36 @@
+这是一个**行内图片卡片（image card）**。
+
+## 1. 元素/组件表示什么
+
+该 `<card>` 是一个嵌入在段落 `<p>` 中的**行内图片组件**（`type="inline" name="image"`）。它通过 `value="data:..."` 携带一段经 URL 编码的 JSON 配置，描述图片的来源、展示尺寸、裁剪状态、替代文本等信息。外层 `<p data-lake-id="ub7851645" id="ub7851645">` 是语雀 Lake 格式中的标准段落容器，`data-lake-id` 与 `id` 用于编辑器内部定位和锚点引用。
+
+解码后的 JSON 配置核心字段如下：
+
+```json
+{
+  "src": "https://example.com/login.png",
+  "originalType": "binary",
+  "width": 320,
+  "linkTarget": "",
+  "ratio": 1,
+  "status": "done",
+  "style": "none",
+  "showTitle": false,
+  "alt": "登录页",
+  "title": "新版登录页",
+  "rotation": 0,
+  "crop": [0, 0, 1, 1],
+  "id": "yfm-generated-image-1"
+}
+```
+
+## 2. 关键字段语义
+
+| 字段 | 值 | 作用 |
+|------|-----|------|
+| **`src`** | `https://example.com/login.png` | **图片资源地址**。浏览器实际加载和渲染的图片 URL。 |
+| **`alt`** | `登录页` | **替代文本**。当图片加载失败、无法显示，或被屏幕阅读器（无障碍访问）读取时展示的文本；同时也有助于搜索引擎理解图片内容。 |
+| **`title`** | `新版登录页` | **图片标题**。通常作为鼠标悬停（hover）时的提示文本（tooltip）。当前配置中 `showTitle: false`，表示该标题**不会在图片下方以标题栏形式展示**，仅保留在数据层。 |
+| **`width`** | `320` | **显示宽度**。图片在文档中渲染的宽度为 **320 像素**（px），用于控制图片的展示尺寸。 |
+
+其余字段补充说明：`status: "done"` 表示图片已上传完成；`ratio: 1` 表示宽高比为 1:1；`rotation: 0` 和 `crop: [0,0,1,1]` 表示未旋转、未裁剪；`originalType: "binary"` 表明源数据为二进制图片；`style: "none"` 表示无额外边框/阴影样式；`linkTarget: ""` 表示图片未包裹超链接。

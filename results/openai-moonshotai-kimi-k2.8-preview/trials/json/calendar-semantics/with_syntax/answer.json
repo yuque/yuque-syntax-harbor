@@ -1,0 +1,22 @@
+1. 外层容器与内部日程项的含义
+- 外层容器：最外层是 `#root` 文档根节点；其下 `hole` 是块级卡片的槽位包装节点；`hole` 内的 `calendar` 卡片（`cardType: "block"`）表示一个日历块级卡片，是日历整体的容器。
+- 内部日程项：`calendar` 的 `attrs.value.schedules` 是按日期分组的日程映射，键为日期（如 `20261110`），值为该日期下的日程数组；数组中的对象（如 `yfm-calendar-event-1`）表示具体日程事件。
+
+2. 字段作用
+- `currentDate: 20261101`：日历卡片当前展示的月份，使用 `YYYYMM01` 整数表示（此处为 2026 年 11 月）。
+- `colorIndex: 0`（`value` 层）：日历卡片整体的主题配色索引，用于确定日历的配色主题。
+- `schedules`：日程集合，结构为 `{ "YYYYMMDD": [事件, ...] }`，表示某日期下有哪些事件。
+- `start: 20261110` / `end: 20261112`：事件的起止日期，使用 `YYYYMMDD` 整数表示；此处表示事件从 2026-11-10 到 2026-11-12。
+- `title: "评审"`：事件标题，用于在日历中展示该日程的名称。
+- `colorIndex: 0`（事件层）：单个日程事件自身的颜色索引，用于区分或标识事件。
+- `id`：节点或事件的唯一标识；`cardType: "block"` 表明该卡片是块级卡片。
+- `__spacing: "both"`：卡片布局相关属性，表示该日历卡片在文档中的间距/排版方式（属于卡片展示层属性，不影响日程数据语义）。
+
+3. 日历容器与日程事件的包含关系及属性归属
+- 包含关系：`#root` → `hole`（块级卡片槽位）→ `calendar`（日历块级卡片）→ `attrs.value`（日历数据）→ `schedules`（按日期分组的日程表）→ 日期键（如 `20261110`）→ 日程事件对象（如 `yfm-calendar-event-1`）。
+- 属性归属：
+  - 文档/排版层：`#root.attrs.meta`（如 `viewport`、`typography`、`paragraphSpacing`）属于整个文档的排版与视口设置。
+  - 卡片容器层：`hole` 仅作为块级卡片的槽位包装，不承担日程语义。
+  - 日历整体层：`calendar.attrs.value.currentDate`、`calendar.attrs.value.colorIndex`、`calendar.attrs.value.__spacing` 归属于日历卡片整体，分别控制展示月份、主题配色和卡片间距。
+  - 日程集合层：`calendar.attrs.value.schedules` 归属于日历数据层，用于按日期组织事件。
+  - 日程事件层：`id`、`start`、`end`、`colorIndex`、`title` 归属于 `schedules` 内的事件对象，分别表示事件标识、开始日期、结束日期、事件颜色和事件标题。

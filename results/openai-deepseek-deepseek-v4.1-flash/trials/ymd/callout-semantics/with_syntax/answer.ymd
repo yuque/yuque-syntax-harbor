@@ -1,0 +1,5 @@
+1. `callout` 是提示块（callout）的专用标签，用于把一段内容呈现为独立的提示块。
+
+2. `kind` 属性指定提示块的类型，决定其展示样式。`kind` 支持 `info`、`success`、`warning`、`danger`、`tips`、`color1` 到 `color5`；`danger` 是其中一种取值，表示危险类提示。
+
+3. 内部文字写在 `<callout kind="danger">` 与 `</callout>` 之间，作为该提示块的内容。提示块可以包含普通块内容，但按嵌套限制，提示块中不能再嵌套引用块或提示块。

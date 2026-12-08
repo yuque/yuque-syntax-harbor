@@ -1,0 +1,2 @@
+<card type="inline" name="link" value="data:%7B%22href%22%3A%22https%3A%2F%2Fexample.com%2Frelease%22%2C%22title%22%3A%22%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E%22%7D"></card>
+<card type="block" name="link" value="data:%7B%22href%22%3A%22https%3A%2F%2Fexample.com%2Frelease%22%2C%22title%22%3A%22%E5%8F%91%E5%B8%83%E8%AF%B4%E6%98%8E%22%7D"></card>

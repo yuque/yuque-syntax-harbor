@@ -1,0 +1,3 @@
+1. `details` 表示折叠块，`summary` 表示折叠块的标题。折叠时只显示 `summary` 标题，展开时显示标题及其正文内容。
+
+2. `summary` 是 `details` 的标题部分，后续正文是 `details` 的正文部分，二者是同一 `details` 内的标题与正文关系。正文不属于 `summary` 内部，而是位于 `summary` 之后、`details` 之内。

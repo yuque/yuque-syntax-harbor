@@ -1,0 +1,11 @@
+这段源码里出现了两种外部链接组件：
+
+1. **形态与层级**
+   - `bookmarkInline`（`type="inline"`）：行内卡片，嵌在 `<p>` 段落内部，夹在“相关资料见”和“。”两段文字之间，作为句子中的行内元素出现，展示为标题形式（`mode: "title"`）。
+   - `bookmarklink`（`type="block"`）：块级卡片，独立位于顶层、不包裹在 `<p>` 内，独占一行/一块，展示为卡片形式（`mode: "card"`），并带有上下间距（`margin.top/bottom` 为 true）。
+
+2. **字段作用**
+   - `src`：目标地址，即该链接组件指向的实际 URL（行内为 `https://example.com/a`，块级为 `https://example.com/b`），是卡片跳转/引用的来源。
+   - `detail.title`：展示标题，即卡片上呈现给用户的标题文字（“A 文档”“B 文档”）。
+   - `detail.url`：展示标题所对应的链接地址，通常与 `src` 一致，用于标题点击跳转。
+   - 另有 `text` 字段保存原始 URL 文本，`mode` 决定展示形态（`title` 为行内标题、`card` 为块级卡片），`id` 为组件标识。

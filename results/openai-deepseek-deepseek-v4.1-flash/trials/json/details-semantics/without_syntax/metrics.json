@@ -1,0 +1,31 @@
+{
+  "format": "json",
+  "outputFile": "answer.json",
+  "llmCalls": 1,
+  "stopReason": "stop",
+  "usage": {
+    "input": 557,
+    "output": 166,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reasoning": 0,
+    "totalTokens": 723,
+    "cost": {
+      "input": 0,
+      "output": 0,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "total": 0,
+      "totalFromProvider": false
+    }
+  },
+  "ttftMs": 1467,
+  "ttfrMs": 1467,
+  "renderLagMs": 0,
+  "firstRenderableChars": 1,
+  "decodeMs": 1152,
+  "tpotMs": 6.98,
+  "elapsedMs": 2619,
+  "piVersion": "1.5.2",
+  "toolCalls": 0
+}

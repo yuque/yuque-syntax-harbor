@@ -1,0 +1,9 @@
+1. `h2` 是二级标题；`p` 是段落；`ul` 是无序列表容器；`li` 是列表项。
+
+2. `id` 用于给标题设置锚点标识；`style` 用于设置块级文本样式。示例中：
+   - `text-align:center` 表示标题文字居中；
+   - `text-align:right` 表示段落文字右对齐；
+   - `text-indent:2em` 表示段落首行缩进 2em；
+   - `margin-left:2em` 表示列表整体缩进 2em，每 2em 对应一个现有列表层级。
+
+3. `id` 和 `style` 写在 `h2` 上；`text-align`、`text-indent` 写在 `p` 的 `style` 中；`margin-left` 写在 `ul` 上。`ul` 包含 `li`，`li` 是 `ul` 的子项。

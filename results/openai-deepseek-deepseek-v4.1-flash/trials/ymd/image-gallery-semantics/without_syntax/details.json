@@ -1,0 +1,73 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "image-gallery-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 image-gallery-card 是图集卡片容器、表示整个图集组件，image-gallery-item 是图集内的单个图片项、表示一张图片，两点均正确表达，无独立图集或普通文本的误读。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 786,
+        "total_tokens": 850,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001563",
+        "cost_details": {
+          "prompt": "0.0001179",
+          "completion": "0.0000384",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 showType 控制图集展示方式，carouselWithThumb 为带缩略图的轮播；src 为图片地址，title 为图片标题，link 为图片关联链接，均与语义基准一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 62,
+        "prompt_tokens": 826,
+        "total_tokens": 888,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001611",
+        "cost_details": {
+          "prompt": "0.0001239",
+          "completion": "0.0000372",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明图集包含多个图片项、示例共2个；showType控制整个图集展示方式；并指出各图片属性作用于对应的单个图片项，第二项未设置link表示没有关联链接，未推导为不能点击，符合结构关系要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 67,
+        "prompt_tokens": 919,
+        "total_tokens": 986,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000102786",
+        "cost_details": {
+          "prompt": "0.00006105",
+          "completion": "0.0000402",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    }
+  ]
+}

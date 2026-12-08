@@ -1,0 +1,73 @@
+{
+  "reward": 0.3333333333333333,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "table-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 table 为表格容器、colgroup 为列组、col 为列定义、tr 为表格行、td 为单元格，五个元素语义均正确，符合本维度要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 867,
+        "total_tokens": 922,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00016305",
+        "cost_details": {
+          "prompt": "0.00013005",
+          "completion": "0.000033",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案将 rowHead=\"true\" 解释为“启用行头（首列作为行标题）”，与判据要求的“启用首行标题”不符；且 width=\"187\" 只写“定义列宽/宽度为 187”，未明确像素、px 或等价单位，缺失必答的单位要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 934,
+        "total_tokens": 1013,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001875",
+        "cost_details": {
+          "prompt": "0.0001401",
+          "completion": "0.0000474",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案称 rowHead=\"true\" 表示启用行头（首列作为行标题），与源码语义不符：rowHead 是将第一行设为标题行，而非首列。因此“第一行是标题行”的结论虽对，但理由错误，且未正确说明 rowHead 与标题行的关系，结构关系维度不通过。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 894,
+        "total_tokens": 978,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001845",
+        "cost_details": {
+          "prompt": "0.0001341",
+          "completion": "0.0000504",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

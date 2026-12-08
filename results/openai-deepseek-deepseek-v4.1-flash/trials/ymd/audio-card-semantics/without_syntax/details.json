@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "audio-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 audio-card 是音频卡片组件标签，属于块级卡片（block-level card），不是行内内容，符合块级音频卡片的语义要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 532,
+        "total_tokens": 578,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001074",
+        "cost_details": {
+          "prompt": "0.0000798",
+          "completion": "0.0000276",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 src 指定音频资源来源路径（定位标识），name 指定音频文件显示名称（文件名），size 指定文件大小且单位为字节，三个属性语义与单位均正确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 578,
+        "total_tokens": 630,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001179",
+        "cost_details": {
+          "prompt": "0.0000867",
+          "completion": "0.0000312",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

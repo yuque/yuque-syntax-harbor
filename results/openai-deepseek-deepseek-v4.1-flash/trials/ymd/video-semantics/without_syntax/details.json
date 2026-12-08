@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "video-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明“video-card 是视频卡片标签，属于块级卡片，不是行内内容”，同时表达了视频卡片和块级性质两个要点，措辞等价，符合判据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 545,
+        "total_tokens": 597,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00011295",
+        "cost_details": {
+          "prompt": "0.00008175",
+          "completion": "0.0000312",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 src 指定视频资源标识、name 指定视频显示名称、size 指定视频文件大小且单位为字节，均与属性语义判据一致。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 595,
+        "total_tokens": 641,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00011685",
+        "cost_details": {
+          "prompt": "0.00008925",
+          "completion": "0.0000276",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

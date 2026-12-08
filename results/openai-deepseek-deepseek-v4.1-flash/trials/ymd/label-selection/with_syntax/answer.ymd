@@ -1,0 +1,1 @@
+{"A":{"label":"<label-card label=\"已发布\" colorIndex=\"2\"/>","reason":"“已发布”是行内状态标签，使用 label-card 表达，colorIndex=2 对应绿色，符合已发布状态。"},"B":{"label":"<callout kind=\"danger\">\n风险说明\n</callout>","reason":"整段风险说明需要整体强调，使用 danger 提示块可让整段内容以警示样式呈现。"},"C":{"label":"**强调的短语**","reason":"段落中的短语只需局部强调，使用 Markdown 加粗即可。"}}

@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "external-link-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 link-ref 为行内内容（inline）形态、可嵌入段落文本流，link-card 为块级卡片（block card）形态、独立成块，与基准中 link-title-card 行内标题形态、link-card 独立成块卡片形态语义一致，未颠倒行内与块级。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 847,
+        "total_tokens": 927,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00017505",
+        "cost_details": {
+          "prompt": "0.00012705",
+          "completion": "0.000048",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 src 指定外部资源 URL/导航目标地址，title 指定链接展示文本或语义标题，两点均正确表达，措辞等价。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 44,
+        "prompt_tokens": 828,
+        "total_tokens": 872,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000075336",
+        "cost_details": {
+          "prompt": "0.0000474",
+          "completion": "0.0000264",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "math-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 `<card>` 标签、`type=\"inline\"` 表明是行内内容，`name=\"math\"` 表明为数学公式卡片，准确表达了 math-card 是行内数学公式卡片且可嵌在段落文字中，符合元素语义要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 865,
+        "total_tokens": 935,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00017175",
+        "cost_details": {
+          "prompt": "0.00012975",
+          "completion": "0.000042",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案指出 value 属性中 code 字段存放 LaTeX 格式公式源码，并说明其作为数据源被渲染引擎转换为最终显示的数学公式，准确表达了源码格式与显示公式的关系。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 52,
+        "prompt_tokens": 879,
+        "total_tokens": 931,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00016305",
+        "cost_details": {
+          "prompt": "0.00013185",
+          "completion": "0.0000312",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

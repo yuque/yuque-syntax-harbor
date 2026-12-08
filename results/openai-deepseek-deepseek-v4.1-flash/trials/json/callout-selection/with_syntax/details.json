@@ -1,0 +1,23 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "json",
+  "task_name": "callout-selection",
+  "task_kind": "selection",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "语法选择：四项均选择 callout 提示块",
+      "passed": false,
+      "reason": "存在未选择 callout 提示块的场景",
+      "type": "rule"
+    },
+    {
+      "name": "类型选择：info、danger、warning、tips 对应正确",
+      "passed": false,
+      "reason": "实际类型=[null,\"danger\",\"warning\",\"tips\"]",
+      "type": "rule"
+    }
+  ]
+}

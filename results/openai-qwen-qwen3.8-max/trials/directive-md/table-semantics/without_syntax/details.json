@@ -1,0 +1,73 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "table-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 0.3333,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型答案称源码中不存在列宽定义、colspan、背景色等，但参考答案明确这些属性存在；且模型将第二行解释为分隔行，未识别其作为标题行及跨列合并的语义，与文档结构不符。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 1281,
+        "total_tokens": 1344,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00022995",
+        "cost_details": {
+          "prompt": "0.00019215",
+          "completion": "0.0000378",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型答案声称源码中不存在列宽定义、rowHead、colspan=2、backgroundColor 等属性，未解释 rowHead=true 启用首行标题、width=187 像素列宽、colspan=2 横跨两列、backgroundColor 设置背景色，缺失全部必答要点，与评分维度要求矛盾。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 81,
+        "prompt_tokens": 1348,
+        "total_tokens": 1429,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0002508",
+        "cost_details": {
+          "prompt": "0.0002022",
+          "completion": "0.0000486",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型答案称源码中不存在列宽定义、colspan=2、背景色及第二行单单元格覆盖两列，与参考答案中colgroup两列各宽187、第二行colspan=2横跨两列、backgroundColor设置背景色的结构语义相矛盾；且将第二行误判为分隔行，未识别标题行与覆盖关系。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 86,
+        "prompt_tokens": 1308,
+        "total_tokens": 1394,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "cost": "0.000097272",
+        "cost_details": {
+          "prompt": "0.0000426",
+          "completion": "0.0000516",
+          "input_cache_read": "0.000003072"
+        }
+      }
+    }
+  ]
+}

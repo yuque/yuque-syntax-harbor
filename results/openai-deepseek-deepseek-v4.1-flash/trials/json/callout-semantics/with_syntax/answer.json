@@ -1,0 +1,5 @@
+1. 外层 `alertHole` 是提示块（`alert`）的容器槽位，包裹一个 `alert` 元素，即文档中的提示/警告块组件。
+
+2. `alert.attrs.type` 决定提示块的语义类型；当前取值 `danger` 表示“危险/严重警告”类提示块。
+
+3. 文字归属关系为：`#root` → `alertHole` → `alert` → `p` → `#text`。即文本节点 `#text`（data 为“此操作不可撤销，请先备份数据。”）位于段落 `p` 内，该段落是 `alert` 提示块的子节点，`alert` 又挂在 `alertHole` 槽位下。

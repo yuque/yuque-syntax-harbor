@@ -1,0 +1,51 @@
+{
+  "type": "element",
+  "id": "root-1",
+  "name": "#root",
+  "attrs": {},
+  "children": [
+    {
+      "type": "element",
+      "id": "sec-1",
+      "name": "h2",
+      "attrs": {},
+      "children": [
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {},
+          "data": "渐变色"
+        }
+      ]
+    },
+    {
+      "type": "element",
+      "name": "p",
+      "attrs": {},
+      "children": [
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {},
+          "data": "文档将在"
+        },
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {
+            "underline": true,
+            "color": "#1677ff",
+            "bgColor": "#fff566"
+          },
+          "data": "今天 18:00"
+        },
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {},
+          "data": " 恢复编辑。"
+        }
+      ]
+    }
+  ]
+}

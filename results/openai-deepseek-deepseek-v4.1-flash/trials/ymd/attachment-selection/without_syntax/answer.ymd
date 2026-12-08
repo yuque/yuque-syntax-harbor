@@ -1,0 +1,1 @@
+{"A":{"label":"详见附件 PDF：[项目结项报告.pdf](attachments/项目结项报告.pdf)","reason":"正文中用 Markdown 链接语法引用附件 PDF，链接文字为“详见附件 PDF”，符合正文提一句并指向附件的要求。"},"B":{"label":"::: card\n[项目结项报告.pdf](attachments/项目结项报告.pdf)\n:::","reason":"使用 YMD 的 card 块语法将附件独立成块展示，形成附件卡片，满足独立成块展示附件卡片的要求。"},"C":{"label":"![项目结项报告预览](attachments/项目结项报告.pdf)","reason":"使用 Markdown 图片语法内嵌附件 PDF 预览，满足附件内嵌预览的要求。"}}

@@ -1,0 +1,46 @@
+{
+  "type": "element",
+  "id": "root-1",
+  "name": "#root",
+  "attrs": {},
+  "children": [
+    {
+      "type": "element",
+      "name": "p",
+      "attrs": {},
+      "children": [
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {},
+          "data": "请阅读这篇"
+        },
+        {
+          "type": "card",
+          "name": "inline",
+          "attrs": {
+            "cardType": "inline",
+            "value": {
+              "cardName": "yuqueInline",
+              "cardValue": {
+                "mode": "title",
+                "src": "https://www.yuque.com/team/repo/doc-a",
+                "detail": {
+                  "title": "操作指南",
+                  "type": "doc",
+                  "url": "https://www.yuque.com/team/repo/doc-a"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "name": "#text",
+          "attrs": {},
+          "data": "了解详细步骤。"
+        }
+      ]
+    }
+  ]
+}

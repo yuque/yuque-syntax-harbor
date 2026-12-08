@@ -1,0 +1,42 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "NOT_LAKE_MARKUP: Lake 格式必须以合法 HTML/Lake 标签开头和结尾",
+  "format": "lake",
+  "task_name": "audio-card-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "音频卡片组件生成",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    },
+    {
+      "name": "位置：块级音频卡片独占块级位置",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    },
+    {
+      "name": "地址：src=\"audio_inputs/2026/sample.wav\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    },
+    {
+      "name": "文件名：name=\"sample-audio.wav\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    },
+    {
+      "name": "大小：size=441233",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (NOT_LAKE_MARKUP): Lake 格式必须以合法 HTML/Lake 标签开头和结尾"
+    }
+  ]
+}

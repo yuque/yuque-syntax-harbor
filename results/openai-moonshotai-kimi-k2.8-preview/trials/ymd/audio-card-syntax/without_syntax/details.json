@@ -1,0 +1,41 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "audio-card-syntax",
+  "task_kind": "syntax",
+  "parser": "yuque-open-api",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "音频卡片组件生成",
+      "passed": false,
+      "reason": "未解析出音频卡片组件",
+      "type": "rule"
+    },
+    {
+      "name": "位置：块级音频卡片独占块级位置",
+      "passed": false,
+      "reason": "音频卡片未作为独立块级节点存在",
+      "type": "rule"
+    },
+    {
+      "name": "地址：src=\"audio_inputs/2026/sample.wav\"",
+      "passed": false,
+      "reason": "实际 src=无",
+      "type": "rule"
+    },
+    {
+      "name": "文件名：name=\"sample-audio.wav\"",
+      "passed": false,
+      "reason": "实际 name=无",
+      "type": "rule"
+    },
+    {
+      "name": "大小：size=441233",
+      "passed": false,
+      "reason": "实际 size=无",
+      "type": "rule"
+    }
+  ]
+}

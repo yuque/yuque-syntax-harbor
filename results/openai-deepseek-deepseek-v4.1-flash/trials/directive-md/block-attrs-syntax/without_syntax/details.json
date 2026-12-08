@@ -1,0 +1,42 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "UNCLOSED_DIRECTIVE: 存在未正确闭合的容器指令围栏: :::",
+  "format": "directive-md",
+  "task_name": "block-attrs-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 0.2,
+  "checks": [
+    {
+      "name": "基础结构与正文：包含二级标题“背景”、段落与列表项正文",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::"
+    },
+    {
+      "name": "锚点：二级标题 id=\"sec-1\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::"
+    },
+    {
+      "name": "对齐：二级标题居中对齐 (center)",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::"
+    },
+    {
+      "name": "首行缩进：段落开启首行缩进 (2em)",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::"
+    },
+    {
+      "name": "列表独立缩进：列表项无父项独立缩进一级 (level=1)",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNCLOSED_DIRECTIVE): 存在未正确闭合的容器指令围栏: :::"
+    }
+  ]
+}

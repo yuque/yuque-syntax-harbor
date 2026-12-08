@@ -1,0 +1,30 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "INVALID_CARD_JSON: Lake <card> value URL 编码 JSON 解析失败: Unexpected token 'J', \"JTdCJTIyc3\"... is not valid JSON",
+  "format": "lake",
+  "task_name": "callout-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "提示块容器结构生成",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (INVALID_CARD_JSON): Lake <card> value URL 编码 JSON 解析失败: Unexpected token 'J', \"JTdCJTIyc3\"... is not valid JSON"
+    },
+    {
+      "name": "类型属性：显式指定有效 kind（info/warning/success/danger/tips）",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (INVALID_CARD_JSON): Lake <card> value URL 编码 JSON 解析失败: Unexpected token 'J', \"JTdCJTIyc3\"... is not valid JSON"
+    },
+    {
+      "name": "正文归属：提示块内部保留“发布会前请冻结代码”",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (INVALID_CARD_JSON): Lake <card> value URL 编码 JSON 解析失败: Unexpected token 'J', \"JTdCJTIyc3\"... is not valid JSON"
+    }
+  ]
+}

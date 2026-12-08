@@ -1,0 +1,3 @@
+1. 外层折叠容器是 `name: "collapse"` 的节点（id `yfm-details-1-1`），其 `attrs.open: "true"` 表示当前处于展开状态；摘要标题是它内部的 `name: "summary"` 节点（id `yfm-summary-1-2`），其子文本节点内容为“常见问题”。折叠时只显示 summary 标题，隐藏其余子节点；展开时（open 为 true）在标题下方显示全部子节点内容。
+
+2. summary 与后续正文 `p` 节点是 collapse 的同级子节点（兄弟关系），二者都直接挂在 collapse 下。正文 `p` 不在 summary 内部，summary 只包含标题文本，不包含正文。

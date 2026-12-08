@@ -1,0 +1,42 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "UNKNOWN_CONTAINER_DIRECTIVE: 不支持的容器指令 :::image",
+  "format": "directive-md",
+  "task_name": "image-width-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 0.8,
+  "checks": [
+    {
+      "name": "仅插入单张图片组件",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::image"
+    },
+    {
+      "name": "地址：src=\"https://example.com/login.png\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::image"
+    },
+    {
+      "name": "替代文本：独立字段 alt=\"登录页\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::image"
+    },
+    {
+      "name": "标题：独立字段 title=\"新版登录页\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::image"
+    },
+    {
+      "name": "固定宽度：width=320",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::image"
+    }
+  ]
+}

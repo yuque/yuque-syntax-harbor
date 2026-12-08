@@ -1,0 +1,1 @@
+{"type":"root","children":[{"type":"card","name":"alert","data":{"value":{"type":"info","content":[{"type":"paragraph","children":[{"type":"text","text":"注意","marks":[{"type":"bold"}]}]},{"type":"paragraph","children":[{"type":"text","text":"发布会前请冻结代码。"}]}]}}}]}

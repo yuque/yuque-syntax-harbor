@@ -1,0 +1,1 @@
+{"root":{"type":"root","children":[{"type":"p","children":[{"type":"text","value":"在句子中插入一个数学公式卡片，LaTeX 源码是 "},{"type":"inlineMath","attrs":{"latex":"\\sum_{i=0}^n i^2"},"children":[{"type":"text","value":"\\sum_{i=0}^n i^2"}]},{"type":"text","value":"，要求嵌在文字里，不单独成块。"}]}]}}

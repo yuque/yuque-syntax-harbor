@@ -1,0 +1,52 @@
+{
+  "reward": 0.5,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "date-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确指出该 card 的 type=\"inline\"、name=\"dateCard\"，属于行内日期卡片，并说明其嵌套在 <p> 段落内部、位于两个 span 文本节点之间，是句子中的行内内容而非块级元素，完整表达了行内日期卡片及可嵌入段落文字的含义。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 78,
+        "prompt_tokens": 989,
+        "total_tokens": 1067,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00019515",
+        "cost_details": {
+          "prompt": "0.00014835",
+          "completion": "0.0000468",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案将 date 解释为毫秒时间戳并按东八区换算为具体时刻（2026年11月13日00:00:00），未说明其格式为 YYYY-MM-DD 的宿主本地日历日期；虽提到日期粒度，但整体解释成 UTC 时间戳/具体时分秒，违反评分维度判据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 85,
+        "prompt_tokens": 1006,
+        "total_tokens": 1091,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0002019",
+        "cost_details": {
+          "prompt": "0.0001509",
+          "completion": "0.000051",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

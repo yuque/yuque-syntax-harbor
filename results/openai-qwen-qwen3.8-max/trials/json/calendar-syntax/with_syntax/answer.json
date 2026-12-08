@@ -1,0 +1,1 @@
+{"type":"element","id":"root-1","name":"#root","attrs":{},"children":[{"type":"element","name":"hole","attrs":{},"children":[{"type":"card","name":"calendar","attrs":{"cardType":"block","value":{"currentDate":20261101,"colorIndex":0,"schedules":{"20261110":[{"id":"ev-1","start":20261110,"end":20261110,"colorIndex":0,"title":"评测集评审"}]}}}}]}]}

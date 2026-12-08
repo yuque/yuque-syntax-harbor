@@ -437,4 +437,15 @@ const SELECTION_TASK_GRADERS = {
   },
 };
 
-module.exports = { SELECTION_TASK_GRADERS, parseSelectionJson, inspectChoice };
+// The YMD fragments inspectChoice() will parse for this answer, so they can be parsed through the
+// Yuque Open API ahead of (synchronous) grading. Mirrors inspectChoice's own preprocessing.
+function choiceSourcesForSelection(answer, keys) {
+  const entries = parseSelectionJson(answer, keys);
+  if (!entries) return [];
+  const unsupportedRe = /不支持|无对应|不适用|无法直接|不能表达|没有对应|^none$|^n\/a$/i;
+  return Object.values(entries)
+    .map(e => stripInlineBackticks(e.label))
+    .filter(label => label && !unsupportedRe.test(label));
+}
+
+module.exports = { SELECTION_TASK_GRADERS, parseSelectionJson, inspectChoice, choiceSourcesForSelection };

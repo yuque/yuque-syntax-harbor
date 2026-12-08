@@ -1,7 +1,8 @@
 # Default model under test. Run the suite once per model to compare models:
 #   --model <provider>/<model-id>, where <provider> is `deepseek` (DEEPSEEK_API_KEY) or
 #   `openai` (any OpenAI-compatible endpoint via OPENAI_API_KEY + OPENAI_BASE_URL).
-model = "deepseek/deepseek-chat"
+# Through a gateway such as ZenMux the model ID keeps its vendor prefix: openai/<vendor>/<model>.
+model = "openai/deepseek/deepseek-v4.1-flash"
 formats = ["ymd", "directive-md", "json", "lake"]
 conditions = ["without_syntax", "with_syntax"]
 workers = 4
@@ -12,11 +13,12 @@ directive-md = "agents/pi-syntax/skills/directive-md-syntax"
 json = "agents/pi-syntax/skills/json-syntax"
 lake = "agents/pi-syntax/skills/lake-syntax"
 
+# The judge is called on the same OpenAI-compatible endpoint (OPENAI_API_KEY + OPENAI_BASE_URL),
+# with JUDGE_REASONING_EFFORT=none in the environment. `provider = "deepseek"` with
+# `model = "deepseek-chat"` uses the official DeepSeek API (DEEPSEEK_API_KEY) instead.
 [judge]
-provider = "deepseek"
-model = "deepseek-chat"
-# The official API currently returns this model ID for the requested alias.
-response_model = "deepseek-flash"
+provider = "openai"
+model = "deepseek/deepseek-v4.1-flash"
 
 # Optional per-model settings, keyed by the --model value:
 #   label           display name in the README (default: the model ID)
@@ -35,3 +37,31 @@ currency = "CNY"
 cache_hit_input_per_1m = 0.5
 uncached_input_per_1m = 2.0
 output_per_1m = 8.0
+
+[models."openai/deepseek/deepseek-v4.1-flash"]
+label = "DeepSeek V4.1 Flash"
+
+[models."openai/qwen/qwen3.8-max"]
+label = "Qwen 3.8 Max"
+
+[models."openai/moonshotai/kimi-k2.8-preview"]
+label = "Kimi K2.8 Preview"
+
+# ZenMux list prices in USD (first pricing tier of GET /api/v1/models, 2026-12-08).
+[pricing."openai/deepseek/deepseek-v4.1-flash"]
+currency = "USD"
+cache_hit_input_per_1m = 0.0015
+uncached_input_per_1m = 0.075
+output_per_1m = 0.3
+
+[pricing."openai/qwen/qwen3.8-max"]
+currency = "USD"
+cache_hit_input_per_1m = 0.17
+uncached_input_per_1m = 2
+output_per_1m = 6
+
+[pricing."openai/moonshotai/kimi-k2.8-preview"]
+currency = "USD"
+cache_hit_input_per_1m = 0.25
+uncached_input_per_1m = 1
+output_per_1m = 4

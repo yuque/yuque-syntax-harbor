@@ -1,0 +1,52 @@
+{
+  "reward": 0.5,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "audio-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型将 ::audio 指令判定为行内内容，并称块级卡片应使用三冒号容器语法，未识别 audio-card 是块级音频卡片，与评分维度要求的块级形态相矛盾。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 57,
+        "prompt_tokens": 743,
+        "total_tokens": 800,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "cost": "0.000108018",
+        "cost_details": {
+          "prompt": "0.00007305",
+          "completion": "0.0000342",
+          "input_cache_read": "0.000000768"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 src 指定音频文件路径或来源地址用于定位加载，name 为文件名，size 为文件大小且单位为字节（Bytes），三个字段语义与单位均正确，符合判据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 55,
+        "prompt_tokens": 789,
+        "total_tokens": 844,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000076086",
+        "cost_details": {
+          "prompt": "0.00004155",
+          "completion": "0.000033",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    }
+  ]
+}

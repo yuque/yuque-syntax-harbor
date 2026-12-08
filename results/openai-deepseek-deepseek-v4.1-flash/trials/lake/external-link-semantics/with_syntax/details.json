@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "external-link-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明两者都是外部链接组件：bookmarkInline(type=inline)为行内标题形态、嵌在段落内；bookmarklink(type=block)为独立块级卡片形态，未颠倒或误述。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 58,
+        "prompt_tokens": 1416,
+        "total_tokens": 1474,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0002472",
+        "cost_details": {
+          "prompt": "0.0002124",
+          "completion": "0.0000348",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 src 是目标地址（指向的实际 URL），detail.title 是展示标题（卡片上呈现给用户的标题文字），两点均正确表达，措辞等价。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 48,
+        "prompt_tokens": 1397,
+        "total_tokens": 1445,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00023835",
+        "cost_details": {
+          "prompt": "0.00020955",
+          "completion": "0.0000288",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

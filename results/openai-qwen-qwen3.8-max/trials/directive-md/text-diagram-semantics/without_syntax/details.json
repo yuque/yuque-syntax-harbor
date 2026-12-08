@@ -1,0 +1,52 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "text-diagram-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案称该 Mermaid 语法“未使用代码块围栏包裹”，与源码中 ```mermaid 围栏事实矛盾；且未说明 mermaid 是围栏语言标记、该块为 Mermaid 文本图，也未正确说明普通代码块主要展示源码的对比，必答要点缺失并含错误。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 80,
+        "prompt_tokens": 838,
+        "total_tokens": 918,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001737",
+        "cost_details": {
+          "prompt": "0.0001257",
+          "completion": "0.000048",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型称该 Mermaid 语法“未使用代码块围栏包裹”，并说结构在第三行末尾隐式结束，未说明末尾独立一行三个反引号结束该块，与源码中围栏包裹的事实矛盾，缺失结束边界要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 839,
+        "total_tokens": 904,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000089586",
+        "cost_details": {
+          "prompt": "0.00004905",
+          "completion": "0.000039",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    }
+  ]
+}

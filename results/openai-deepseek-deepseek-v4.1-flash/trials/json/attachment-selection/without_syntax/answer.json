@@ -1,0 +1,14 @@
+{
+  "A": {
+    "label": "{\"type\":\"text\",\"text\":\"详见附件 PDF\"}",
+    "reason": "正文中插入一句纯文本引用附件，符合 A 场景要求。"
+  },
+  "B": {
+    "label": "{\"type\":\"attachment\",\"name\":\"附件.pdf\",\"url\":\"https://example.com/附件.pdf\"}",
+    "reason": "使用附件卡片节点独立成块展示附件，符合 B 场景要求。"
+  },
+  "C": {
+    "label": "{\"type\":\"attachment\",\"name\":\"附件.pdf\",\"url\":\"https://example.com/附件.pdf\",\"preview\":true}",
+    "reason": "在附件卡片节点中启用 preview 属性实现内嵌预览，符合 C 场景要求。"
+  }
+}

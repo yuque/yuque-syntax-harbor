@@ -1,0 +1,52 @@
+{
+  "reward": 0.5,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "attachment-card-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型答案未提及 attachment-title-card，且将行内附件写成 :attachment-ref，未说明 attachment-title-card 是行内标题附件；虽正确指出两个 ::attachment 为块级，但缺少必答要点 attachment-title-card 的行内标题附件语义，故不通过。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 1542,
+        "total_tokens": 1613,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000198636",
+        "cost_details": {
+          "prompt": "0.0001545",
+          "completion": "0.0000426",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案准确解释了三种附件元素：行内 attachment-ref、块级 card 与 embed；正确说明 src/name/size/ext 作用及 size 为字节；明确 mode 控制展示方式，card 为卡片展示、embed 为内容内嵌展示，符合语义判据。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 72,
+        "prompt_tokens": 1570,
+        "total_tokens": 1642,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "cost": "0.000203436",
+        "cost_details": {
+          "prompt": "0.0001587",
+          "completion": "0.0000432",
+          "input_cache_read": "0.000001536"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "MISSING_ROOT: 顶层节点 name 必须为 \"#root\"",
+  "format": "json",
+  "task_name": "page-title-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "行内语雀页面标题引用嵌在句子中",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "地址：src=\"https://www.yuque.com/team/repo/doc-a\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "标题：title=\"操作指南\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    }
+  ]
+}

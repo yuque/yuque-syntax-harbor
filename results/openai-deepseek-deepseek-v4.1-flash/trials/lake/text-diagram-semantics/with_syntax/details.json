@@ -1,0 +1,52 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "text-diagram-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型将源码判定为普通段落而非 Mermaid 文本图，未说明围栏语言标记 mermaid 标识 Mermaid 文本图、阅读时呈现渲染图，也未对比普通代码块主要展示源码，反而称其不会被渲染成图形，与必答要点矛盾。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 1160,
+        "total_tokens": 1230,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.000216",
+        "cost_details": {
+          "prompt": "0.000174",
+          "completion": "0.000042",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型将源码判为普通段落，称其不是 Mermaid 文本图，未说明围栏（```mermaid）之间内容整体作为图形描述源码供渲染，也未指出末尾独立一行三个反引号结束该块；反而称结构结束于 </span> 与 </p>，与 Lake 文本图围栏语义矛盾。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 84,
+        "prompt_tokens": 1161,
+        "total_tokens": 1245,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00022455",
+        "cost_details": {
+          "prompt": "0.00017415",
+          "completion": "0.0000504",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

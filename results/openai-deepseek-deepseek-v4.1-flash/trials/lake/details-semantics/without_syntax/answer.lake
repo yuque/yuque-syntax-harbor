@@ -1,0 +1,3 @@
+1. 外层折叠容器是 `<details class="lake-collapse" open="true">`，表示一个可折叠区块；`open="true"` 表示当前处于展开状态。摘要标题部分是 `<summary class="lake-summary">`，其中包含标题文本“常见问题”，作为折叠区块的标题/摘要。折叠时只显示摘要标题，展开时显示摘要标题及其后续正文内容。
+
+2. 摘要标题 `<summary>` 与后续展开正文 `<p>` 是外层 `<details>` 容器内的同级子元素关系，正文不是位于摘要内部，而是位于 `<summary>` 之后、仍在外层 `<details>` 容器之内。

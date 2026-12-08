@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "json",
+  "task_name": "external-link-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 bookmarkInline 为行内标题外链卡片、嵌在段落 p 的 children 中与文本混排，bookmark 为块级外链卡片、通过 hole 独立成块，两者均为外部链接展示形式，行内/块级区分正确。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 1358,
+        "total_tokens": 1429,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0002463",
+        "cost_details": {
+          "prompt": "0.0002037",
+          "completion": "0.0000426",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 value.src 表示链接实际指向的 URL，value.detail.title 是卡片对外展示的标题文本，符合 src 指定目标地址、title 指定展示标题的语义要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 1339,
+        "total_tokens": 1392,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "cost": "0.000119754",
+        "cost_details": {
+          "prompt": "0.00008565",
+          "completion": "0.0000318",
+          "input_cache_read": "0.000002304"
+        }
+      }
+    }
+  ]
+}

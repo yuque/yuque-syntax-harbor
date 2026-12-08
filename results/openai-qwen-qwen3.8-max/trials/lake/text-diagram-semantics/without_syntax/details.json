@@ -1,0 +1,52 @@
+{
+  "reward": 0,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "text-diagram-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": false,
+      "reason": "答案未提及围栏语言标记 mermaid，也未说明阅读时呈现渲染后的图、普通代码块主要展示源码这一展示差异；仅称其为 Mermaid 文本图并描述 p/span 容器结构，缺少本维度必答要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 885,
+        "total_tokens": 949,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00017115",
+        "cost_details": {
+          "prompt": "0.00013275",
+          "completion": "0.0000384",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": false,
+      "reason": "模型答案将结构解释为<p>和<span>容器，未说明起始与结束围栏（三个反引号）之间内容为描述源码、末尾独立一行三个反引号结束该块，缺失结束边界必答要点；且源码为Lake格式，未按真实节点语义解释围栏。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 886,
+        "total_tokens": 962,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001785",
+        "cost_details": {
+          "prompt": "0.0001329",
+          "completion": "0.0000456",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

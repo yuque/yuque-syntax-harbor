@@ -1,0 +1,1 @@
+{"type":"element","id":"root-1","name":"#root","attrs":{},"children":[{"type":"element","name":"p","attrs":{},"children":[{"type":"card","name":"image","attrs":{"cardType":"inline","value":{"src":"https://example.com/login.png","alt":"登录页","title":"新版登录页","width":320}}}]}]}

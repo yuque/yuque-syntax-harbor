@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "page-reference-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确将 :page-ref 判为行内页面引用，两个 ::page-card 判为块级页面引用，并指出这些结构只是页面引用、未内联包含被引用页面正文，符合元素语义要点。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 1049,
+        "total_tokens": 1108,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00019275",
+        "cost_details": {
+          "prompt": "0.00015735",
+          "completion": "0.0000354",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 src 为目标页面地址、title 为展示标题、mode 仅块级使用且 card 为卡片展示、embed 为内嵌展示，字段语义与差异全部正确，无错配或混淆。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 59,
+        "prompt_tokens": 1029,
+        "total_tokens": 1088,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00018975",
+        "cost_details": {
+          "prompt": "0.00015435",
+          "completion": "0.0000354",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

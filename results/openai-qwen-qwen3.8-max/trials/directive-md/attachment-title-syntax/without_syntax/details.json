@@ -1,0 +1,42 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "UNKNOWN_CONTAINER_DIRECTIVE: 不支持的容器指令 :::attachment-card",
+  "format": "directive-md",
+  "task_name": "attachment-title-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "行内标题附件组件且嵌于段落中",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::attachment-card"
+    },
+    {
+      "name": "地址：src=\"https://example.com/report.pdf\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::attachment-card"
+    },
+    {
+      "name": "文件名：name=\"report.pdf\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::attachment-card"
+    },
+    {
+      "name": "大小：size=3564106",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::attachment-card"
+    },
+    {
+      "name": "扩展名：ext=\"pdf\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (UNKNOWN_CONTAINER_DIRECTIVE): 不支持的容器指令 :::attachment-card"
+    }
+  ]
+}

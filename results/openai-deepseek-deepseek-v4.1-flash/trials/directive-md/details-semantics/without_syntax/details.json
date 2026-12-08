@@ -1,0 +1,52 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "details-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 :::details 是可折叠详情区块，[常见问题] 是摘要标题；并说明折叠时只显示摘要标题、展开时显示标题及正文，正确区分了折叠与展开状态，符合元素语义要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 762,
+        "total_tokens": 823,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.0001509",
+        "cost_details": {
+          "prompt": "0.0001143",
+          "completion": "0.0000366",
+          "input_cache_read": "0"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明摘要标题属于 :::details 容器，正文位于该容器内部、摘要标题之后，且正文不在摘要标题内部，与摘要同属外层折叠容器，符合结构关系要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 53,
+        "prompt_tokens": 757,
+        "total_tokens": 810,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "cost": "0.00014535",
+        "cost_details": {
+          "prompt": "0.00011355",
+          "completion": "0.0000318",
+          "input_cache_read": "0"
+        }
+      }
+    }
+  ]
+}

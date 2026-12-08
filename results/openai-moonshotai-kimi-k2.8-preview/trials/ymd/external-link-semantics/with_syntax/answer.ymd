@@ -1,0 +1,9 @@
+### 1. `link-title-card` 与 `link-card` 的含义与位置
+
+- `link-title-card`：表示**行内**的外部链接引用，可嵌在文字中。
+- `link-card`：表示**块级**的外部链接卡片，需要单独成块。
+
+### 2. `src` 与 `title` 的作用
+
+- `src`：外部链接地址，必须是 HTTP(S) 地址。
+- `title`：可选的展示标题。

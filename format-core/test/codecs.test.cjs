@@ -6,6 +6,16 @@ const { createServer } = require('node:http');
 const { parseCandidate, deriveFormatsFromYmd } = require('../src/codecs.cjs');
 const { evaluateAnswer } = require('../src/verifier.cjs');
 
+// Tests that parse YMD / JSON / Lake need the lakex-doc bundle; they are skipped without it.
+const KERNEL = (() => {
+  try {
+    require('../src/codecs.cjs').requireKernel();
+    return {};
+  } catch {
+    return { skip: 'needs the lakex-doc bundle (see README)' };
+  }
+})();
+
 test('Directive Markdown strictly blocks raw HTML tags to prevent bypassing format limits', () => {
   assert.throws(
     () => parseCandidate('directive-md', '<callout kind="warning">不允许</callout>'),
@@ -24,7 +34,7 @@ test('Directive Markdown rejects unclosed container directive fences', () => {
   );
 });
 
-test('JSON codec rejects invalid JSON, missing #root, and unknown schema node names', () => {
+test('JSON codec rejects invalid JSON, missing #root, and unknown schema node names', KERNEL, () => {
   assert.throws(
     () => parseCandidate('json', '{"type":"element"'),
     err => err.code === 'JSON_SYNTAX_ERROR'
@@ -58,7 +68,7 @@ test('Lake codec rejects malformed card data URL JSON and unclosed tags', () => 
   );
 });
 
-test('Outer code fences are rejected across all formats except diagram fence in text-diagram-syntax', async () => {
+test('Outer code fences are rejected across all formats except diagram fence in text-diagram-syntax', KERNEL, async () => {
   const d = deriveFormatsFromYmd('<callout kind="warning">\n注意：发布会前请冻结代码。\n</callout>');
   for (const fmt of ['ymd', 'directive-md', 'json', 'lake']) {
     const fenced = `\`\`\`${fmt}\n${d[fmt]}\n\`\`\``;

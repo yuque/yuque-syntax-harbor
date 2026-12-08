@@ -1,0 +1,6 @@
+1. 该节点是 `audio` 卡片（`type: "card"`，`name: "audio"`，`attrs.cardType: "block"`），挂在 `#root` 下的 `hole` 槽位中，表示**块级音频卡片**，属于块级卡片而非行内内容。
+
+2. 三个核心字段均位于 `attrs.value.audioInfo` 内：
+- `id`：音频资源标识（存储路径/资源 ID，如 `audio_inputs/2026/sample.wav`），用于定位实际音频文件。
+- `fileName`：音频文件名（如 `sample-audio.wav`），用于展示与识别。
+- `fileSize`：音频文件大小，数值类型，单位为**字节（byte）**（如 `441233` 表示约 441 KB）。

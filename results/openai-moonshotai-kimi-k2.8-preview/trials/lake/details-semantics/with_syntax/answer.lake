@@ -1,0 +1,14 @@
+1. 外层折叠容器与摘要标题的含义及显示方式
+
+- 外层折叠容器是 `<details data-lake-id="yfm-details-1-1" id="yfm-details-1-1" open="true" class="lake-collapse">`。  
+  其中 `class="lake-collapse"` 表示这是一个 Lake 折叠块；`open="true"` 表示该折叠块当前处于展开状态。  
+  折叠时，通常只显示摘要标题部分，正文内容被隐藏；展开时，摘要标题仍然保留，同时正文内容显示出来。
+
+- 摘要标题部分是 `<summary data-lake-id="yfm-summary-1-2" id="yfm-summary-1-2" class="lake-summary">` 中的 `常见问题`。  
+  `class="lake-summary"` 表示这是折叠块的摘要行，也就是折叠块在折叠状态下仍然可见的标题内容。
+
+2. 摘要标题与后续展开正文在外层容器中的关系
+
+- 摘要标题 `<summary>` 和后续正文 `<p>` 都是外层 `<details>` 折叠容器的直接子节点，二者是并列关系。
+- 正文 `<p>` 不位于 `<summary>` 内部；它不是摘要标题的一部分，而是 `<summary>` 之外、`<details>` 之内的展开内容。
+- 因此，这段源码的结构语义是：外层折叠容器包含一个摘要标题 `常见问题`，以及一个独立正文段落，段落里通过 `<br />` 分成两行问答内容。

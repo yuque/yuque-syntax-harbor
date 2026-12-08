@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Run and audit the 4-format × 2-condition horizontal syntax benchmark suite."""
+"""Run and audit the benchmark, one model per run: 17 reading tasks × 4 formats × 2 conditions,
+plus the 34 writing tasks when the editor kernel that grades them is installed."""
 
 from __future__ import annotations
 
@@ -19,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from publish_results import model_slug, publish_batch
+from publish_results import merge_batch, model_slug, publish_batch
 from run_syntax import (
     FORMATS,
     FORMAT_EXTENSIONS,
@@ -55,6 +56,16 @@ def message_text(value: object) -> str:
     if isinstance(value, list):
         return "".join(part.get("text", "") for part in value if isinstance(part, dict) and part.get("type") == "text")
     return ""
+
+
+KINDS = ("semantics", "syntax", "selection")
+
+
+def writing_parser() -> str | None:
+    """How written YMD answers can be parsed here: 'kernel', 'yuque-open-api', or None."""
+    probe = "const p = require('./format-core/src/codecs.cjs').parserFor('ymd'); process.stdout.write(p || '')"
+    out = subprocess.run(["node", "-e", probe], cwd=ROOT, capture_output=True, text=True)
+    return out.stdout.strip() or None
 
 
 def reasoning_is_off(req: dict, payload: dict) -> bool:
@@ -119,6 +130,9 @@ def audit_trial(root: Path, item: dict, task_dir: Path, expected_model: str | No
             }
             errors.extend(k for k, ok in checks.items() if not ok)
             usage = metrics.get("usage", {})
+            # Asking for no reasoning is not enough: some models reason regardless.
+            if usage.get("reasoning"):
+                errors.append("reasoning tokens in response")
             cached_input_tokens = usage.get("cacheRead") or 0
             uncached_input_tokens = (usage.get("input") or 0) + (usage.get("cacheWrite") or 0)
             input_tokens = uncached_input_tokens + cached_input_tokens
@@ -284,7 +298,7 @@ def build_cross_format_comparison(
         for cond in conditions:
             runs = [r for r in audit if r["format"] == fmt and r["condition"] == cond and r.get("passed") and r.get("score") is not None]
             by_kind = {}
-            for kind in ("syntax", "semantics", "selection"):
+            for kind in KINDS:
                 k_runs = [r for r in runs if r.get("task_kind") == kind]
                 if not k_runs:
                     by_kind[kind] = None
@@ -311,18 +325,14 @@ def build_cross_format_comparison(
     if "ymd" in matrix:
         for cond in conditions:
             ymd_m = matrix["ymd"].get(cond) or {}
-            ymd_sem_in = (ymd_m.get("by_kind", {}).get("semantics") or {}).get("mean_dynamic_input_tokens")
-            ymd_syn_out = (ymd_m.get("by_kind", {}).get("syntax") or {}).get("mean_output_tokens")
+            ymd_in = ymd_m.get("mean_dynamic_input_tokens")
             ymd_out = ymd_m.get("mean_output_tokens")
             ymd_dyn_cost = ymd_m.get("dynamic_cost_per_1k")
             for fmt in formats:
                 m = matrix[fmt].get(cond)
                 if not m:
                     continue
-                sem_in = (m.get("by_kind", {}).get("semantics") or {}).get("mean_dynamic_input_tokens")
-                syn_out = (m.get("by_kind", {}).get("syntax") or {}).get("mean_output_tokens")
-                m["read_bloat_vs_ymd"] = round(sem_in / ymd_sem_in, 2) if sem_in and ymd_sem_in else None
-                m["write_bloat_vs_ymd"] = round(syn_out / ymd_syn_out, 2) if syn_out and ymd_syn_out else None
+                m["input_bloat_vs_ymd"] = round(m["mean_dynamic_input_tokens"] / ymd_in, 2) if m.get("mean_dynamic_input_tokens") and ymd_in else None
                 m["output_bloat_vs_ymd"] = round(m["mean_output_tokens"] / ymd_out, 2) if m.get("mean_output_tokens") and ymd_out else None
                 m["dynamic_cost_ratio_vs_ymd"] = round(m["dynamic_cost_per_1k"] / ymd_dyn_cost, 2) if m.get("dynamic_cost_per_1k") and ymd_dyn_cost else None
 
@@ -366,7 +376,7 @@ def main() -> None:
     parser.add_argument("--formats", nargs="+", choices=FORMATS)
     parser.add_argument("--conditions", nargs="+", choices=CONDITIONS)
     parser.add_argument("--task", action="append", help="Filter to specific base task name(s), repeatable")
-    parser.add_argument("--kind", choices=("syntax", "semantics", "selection"), help="Filter by task kind")
+    parser.add_argument("--kind", action="append", choices=KINDS, help="Task kind(s) to run, repeatable. Default: reading (semantics), plus the writing kinds when the editor kernel is installed")
     parser.add_argument("--oracle", action="store_true", help="Run reference answers across selected formats")
     parser.add_argument("--check", action="store_true", help="Dry-run configuration check")
     parser.add_argument("--workers", type=int)
@@ -398,23 +408,37 @@ def main() -> None:
     if not args.prefix:
         tag = "oracle" if args.oracle else model_slug(str(model))
         args.prefix = f"syntax-cmp-{tag}-{started_at:%Y%m%d-%H%M%S}"
-    if args.publish and (args.oracle or args.task or args.kind or args.formats or args.conditions):
-        parser.error("--publish needs a full run: drop --oracle/--task/--kind/--formats/--conditions")
+    if args.publish and (args.oracle or args.task or args.formats or args.conditions):
+        parser.error("--publish needs every task of the kinds run: drop --oracle/--task/--formats/--conditions")
     skill_map = {fmt: (ROOT / rel).resolve() for fmt, rel in cfg.get("syntax_skills", {}).items()}
+
+    # Written YMD answers are parsed by the editor kernel or, without it, through the Yuque Open API.
+    # With neither the default run is the reading tasks; naming --kind or --task overrides that.
+    kinds = set(args.kind) if args.kind else None
+    parser_name = writing_parser()
+    if kinds is None and not args.task and parser_name is None:
+        kinds = {"semantics"}
+        print(
+            "Neither the editor kernel (lakex-doc) nor Yuque Open API credentials (YUQUE_TOKEN, YUQUE_GRADING_REPO) "
+            "are available: running the 17 reading tasks only.",
+            flush=True,
+        )
+    elif parser_name:
+        print(f"Written YMD answers are parsed with: {parser_name}", flush=True)
 
     selected_tasks: dict[tuple[str, str], Path] = {}
     for fmt in formats:
         for (f, t_name), path in discover_tasks(fmt).items():
             if args.task and t_name not in args.task:
                 continue
-            if args.kind:
+            if kinds is not None:
                 spec = json.loads((path / "tests/spec.json").read_text(encoding="utf-8"))
-                if spec.get("task_kind") != args.kind:
+                if spec.get("task_kind") not in kinds:
                     continue
             selected_tasks[(f, t_name)] = path
 
     if not selected_tasks:
-        parser.error("No matching tasks found (did you run `node scripts/materialize_tasks.mjs`?)")
+        parser.error("No matching tasks found under tasks/")
 
     backend = args.backend
     if backend == "auto":
@@ -549,8 +573,12 @@ def main() -> None:
     failed = [r for r in audit if not r.get("passed")]
     if failed:
         print(f"WARNING: {len(failed)} of {len(audit)} trials failed the audit and are excluded from the means; see audit.json", file=sys.stderr, flush=True)
+    if audit and len(failed) == len(audit):
+        first = next((r.get("stderr") for r in completed_records if r.get("stderr")), "")
+        raise SystemExit(f"Every trial failed; nothing was scored. Check the API key and endpoint. {first.strip()[-200:]}")
     if args.publish:
-        target = publish_batch(batch_dir, label=label)
+        # A run of some kinds (--kind) is added to the model's published results; a run of all kinds replaces them.
+        target = merge_batch(batch_dir) if args.kind else publish_batch(batch_dir, label=label)
         print(f"Published: {target.relative_to(ROOT)}", flush=True)
 
 

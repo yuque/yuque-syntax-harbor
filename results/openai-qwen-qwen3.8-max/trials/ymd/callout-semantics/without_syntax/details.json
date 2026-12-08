@@ -1,0 +1,73 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "ymd",
+  "task_name": "callout-semantics",
+  "task_kind": "semantics",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "元素语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 callout 是“自定义块级组件标签，用于渲染一个醒目的提示框/标注块”，其中“提示框/标注块”与“提示块”等价，符合元素语义要求。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 56,
+        "prompt_tokens": 605,
+        "total_tokens": 661,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "cost": "0.000086718",
+        "cost_details": {
+          "prompt": "0.00005235",
+          "completion": "0.0000336",
+          "input_cache_read": "0.000000768"
+        }
+      }
+    },
+    {
+      "name": "属性语义",
+      "type": "llm",
+      "passed": true,
+      "reason": "答案明确说明 kind 用于指定提示框的样式类型或语义级别，并指出 danger 表示危险/警告级别的提示，两点均正确表达。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 43,
+        "prompt_tokens": 543,
+        "total_tokens": 586,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "cost": "0.000069618",
+        "cost_details": {
+          "prompt": "0.00004305",
+          "completion": "0.0000258",
+          "input_cache_read": "0.000000768"
+        }
+      }
+    },
+    {
+      "name": "结构关系",
+      "type": "llm",
+      "passed": true,
+      "reason": "模型答案第3点明确说明“内部文字是<callout>标签的子节点内容，在结构上作为该组件的内部文本被包裹和渲染”，正确表达了被包裹文字是该提示块的正文/内部内容这一归属关系。",
+      "judge_model": "deepseek/deepseek-v4.1-flash",
+      "judge_usage": {
+        "completion_tokens": 61,
+        "prompt_tokens": 543,
+        "total_tokens": 604,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "cost": "0.000080418",
+        "cost_details": {
+          "prompt": "0.00004305",
+          "completion": "0.0000366",
+          "input_cache_read": "0.000000768"
+        }
+      }
+    }
+  ]
+}

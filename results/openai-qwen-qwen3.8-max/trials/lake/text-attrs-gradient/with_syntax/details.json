@@ -1,0 +1,17 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "lake",
+  "task_name": "text-attrs-gradient",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "双色连续文字渐变：同一文本节点携带 #1677ff, #ff77ff",
+      "passed": true,
+      "reason": "双色连续文字渐变：同一文本节点携带 #1677ff, #ff77ff：通过",
+      "type": "rule"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "reward": 1,
+  "parse_passed": true,
+  "format": "directive-md",
+  "task_name": "page-reference-selection",
+  "task_kind": "selection",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "能力选择：A 行内页面标题、B 块级页面卡片、C 外部链接卡片",
+      "passed": true,
+      "reason": "能力选择：A 行内页面标题、B 块级页面卡片、C 外部链接卡片：通过",
+      "type": "rule"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 'use strict';
 
-// LLM judge reused from yuque-harbor, generalized for multi-format semantics evaluation.
+// LLM judge for the reading tasks: one pass/fail verdict per rubric criterion.
 // Credentials come from the verifier environment only; exits 76 on infrastructure errors.
 
 const DEFAULT_BASE_URL = 'https://api.deepseek.com';
@@ -29,6 +29,8 @@ function judgeConfig(env = process.env) {
     url: `${baseUrl}/chat/completions`,
     model: env.JUDGE_MODEL || DEFAULT_MODEL,
     timeoutMs: Number(env.JUDGE_TIMEOUT_MS || DEFAULT_TIMEOUT_MS),
+    // Optional: endpoints that serve reasoning models need an explicit "none" to judge without reasoning.
+    reasoningEffort: env.JUDGE_REASONING_EFFORT || null,
   };
 }
 
@@ -77,6 +79,7 @@ async function requestVerdict(prompt, config) {
         ],
         temperature: 0,
         max_tokens: 1024,
+        ...(config.reasoningEffort ? { reasoning_effort: config.reasoningEffort } : {}),
       }),
       signal: controller.signal,
     });

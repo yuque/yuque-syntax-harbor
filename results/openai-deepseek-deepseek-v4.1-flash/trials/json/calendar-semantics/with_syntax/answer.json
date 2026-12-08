@@ -1,0 +1,17 @@
+1. 外层容器是 `hole` 槽位下的 `calendar` 块级卡片（`cardType: "block"`），表示一个日历组件；内部 `schedules` 中按日期键 `"20261110"` 存放的数组元素是日程事件项，表示该日历上的一个事件。
+
+2. 字段作用：
+- `currentDate: 20261101`：日历展示的月份，格式为 `YYYYMM01` 整数，即 2026 年 11 月。
+- `colorIndex: 0`：日历主题配色索引，0 对应已确认的蓝色主题。
+- `schedules`：以 `YYYYMMDD` 日期字符串为键的日程映射，键 `"20261110"` 表示事件所在日期分组。
+- 事件 `start: 20261110` / `end: 20261112`：事件开始与结束日期，格式为 `YYYYMMDD` 整数。
+- 事件 `title: "评审"`：事件标题。
+- 事件 `id: "yfm-calendar-event-1"`：事件唯一标识。
+- 事件 `colorIndex: 0`：该事件自身的配色索引。
+- `__spacing: "both"`：卡片上下间距设置。
+
+3. 包含关系与归属层级：
+- `#root` → `hole`（槽位元素）→ `calendar` 卡片（`type: "card"`，`name: "calendar"`，`attrs.cardType: "block"`）。
+- 日历级属性 `currentDate`、`colorIndex`、`schedules`、`__spacing` 均位于 `calendar.attrs.value` 内。
+- 日程事件对象位于 `calendar.attrs.value.schedules["20261110"]` 数组内，其 `id`、`start`、`end`、`colorIndex`、`title` 均归属于事件对象这一层，而非日历顶层。
+- `cardType: "block"` 同时出现在 `attrs` 内与卡片节点上，表示该卡片为块级卡片。

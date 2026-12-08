@@ -1,0 +1,42 @@
+{
+  "reward": 0,
+  "parse_passed": false,
+  "parse_error": "MISSING_ROOT: 顶层节点 name 必须为 \"#root\"",
+  "format": "json",
+  "task_name": "audio-card-syntax",
+  "task_kind": "syntax",
+  "parser": "local",
+  "oracle_ceiling": 1,
+  "checks": [
+    {
+      "name": "音频卡片组件生成",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "位置：块级音频卡片独占块级位置",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "地址：src=\"audio_inputs/2026/sample.wav\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "文件名：name=\"sample-audio.wav\"",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    },
+    {
+      "name": "大小：size=441233",
+      "type": "rule",
+      "passed": false,
+      "reason": "格式语法解析失败 (MISSING_ROOT): 顶层节点 name 必须为 \"#root\""
+    }
+  ]
+}
