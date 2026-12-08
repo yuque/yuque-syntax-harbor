@@ -58,6 +58,8 @@ Writing score, Zero-Shot → With Spec (rule-graded; best With Spec per model in
 | **`JSON`** | 0.0 → 82.4 | 0.0 → 67.6 | 0.0 → 82.4 |
 | **`Directive MD`** | 8.1 → 61.0 | 0.0 → 57.2 | 2.9 → 57.4 |
 
+> **Grading leans slightly in favour of Lake and JSON.** Without Yuque's editor kernel, written Lake and JSON are checked for well-formedness only, not against the editor's schema (an unknown node or attribute is not a parse failure, it just matches no criterion), while written YMD is parsed strictly by the Yuque Open API and a malformed answer scores 0. Read the writing gaps between YMD and Lake / JSON with this in mind (see Methodology).
+
 <details open>
 <summary><b><code>DeepSeek V4.1 Flash</code></b></summary>
 
@@ -99,6 +101,8 @@ Rule-graded, no judge: written YMD is parsed by the Yuque Open API, Lake / JSON 
 | **`Lake`** | 2.9 | **85.3** | 100.0 (18 / 18) | 68.8 (11 / 16) | 100.0 |
 | **`JSON`** | 0.0 | 82.4 | 100.0 (18 / 18) | 62.5 (10 / 16) | 100.0 |
 | **`Directive MD`** | 8.1 | 61.0 | 81.9 (13 / 18) | 37.5 (6 / 16) | 76.5 |
+
+> **Grading leans slightly in favour of Lake and JSON.** Without Yuque's editor kernel, written Lake and JSON are checked for well-formedness only, not against the editor's schema (an unknown node or attribute is not a parse failure, it just matches no criterion), while written YMD is parsed strictly by the Yuque Open API and a malformed answer scores 0. Read the writing gaps between YMD and Lake / JSON with this in mind (see Methodology).
 
 </details>
 
@@ -144,6 +148,8 @@ Rule-graded, no judge: written YMD is parsed by the Yuque Open API, Lake / JSON 
 | **`JSON`** | 0.0 | 67.6 | 94.4 (17 / 18) | 37.5 (6 / 16) | 100.0 |
 | **`Directive MD`** | 0.0 | 57.2 | 83.1 (14 / 18) | 28.1 (4 / 16) | 76.5 |
 
+> **Grading leans slightly in favour of Lake and JSON.** Without Yuque's editor kernel, written Lake and JSON are checked for well-formedness only, not against the editor's schema (an unknown node or attribute is not a parse failure, it just matches no criterion), while written YMD is parsed strictly by the Yuque Open API and a malformed answer scores 0. Read the writing gaps between YMD and Lake / JSON with this in mind (see Methodology).
+
 </details>
 
 <details>
@@ -187,6 +193,8 @@ Rule-graded, no judge: written YMD is parsed by the Yuque Open API, Lake / JSON 
 | **`Lake`** | 2.2 | 82.4 | 94.4 (17 / 18) | 68.8 (11 / 16) | 100.0 |
 | **`JSON`** | 0.0 | 82.4 | 100.0 (18 / 18) | 62.5 (10 / 16) | 100.0 |
 | **`Directive MD`** | 2.9 | 57.4 | 77.8 (12 / 18) | 34.4 (5 / 16) | 76.5 |
+
+> **Grading leans slightly in favour of Lake and JSON.** Without Yuque's editor kernel, written Lake and JSON are checked for well-formedness only, not against the editor's schema (an unknown node or attribute is not a parse failure, it just matches no criterion), while written YMD is parsed strictly by the Yuque Open API and a malformed answer scores 0. Read the writing gaps between YMD and Lake / JSON with this in mind (see Methodology).
 
 </details>
 <!-- results:end -->

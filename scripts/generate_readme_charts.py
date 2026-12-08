@@ -493,6 +493,7 @@ README_I18N = {
         "h_cap": "### 1. Reading Accuracy",
         "intro_write": "> Evaluated with {count} models ({models}), {trials} streaming trials each (**{n_read} reading + {n_write} writing tasks × 4 formats**, comparing **Zero-Shot** and **With Spec** conditions). Charts show the reading tasks; writing scores are in their own tables.",
         "across_write": "Writing score, Zero-Shot → With Spec (rule-graded; best With Spec per model in bold):",
+        "write_caveat": "> **Grading leans slightly in favour of Lake and JSON.** Without Yuque's editor kernel, written Lake and JSON are checked for well-formedness only, not against the editor's schema (an unknown node or attribute is not a parse failure, it just matches no criterion), while written YMD is parsed strictly by the Yuque Open API and a malformed answer scores 0. Read the writing gaps between YMD and Lake / JSON with this in mind (see Methodology).",
         "h_write": "### 3. Writing",
         "write_note": "Rule-graded, no judge: written YMD is parsed by the Yuque Open API, Lake / JSON / Directive MD locally (see Methodology). The last two columns split With Spec into its two task kinds: mean score (fully correct / tasks).",
         "write_head": "| Format | Zero-Shot | With Spec ↑ | Write the syntax | Choose the right element | Ceiling |",
@@ -515,6 +516,7 @@ README_I18N = {
         "h_cap": "### 1. 阅读理解准确率",
         "intro_write": "> 基于 {count} 个模型（{models}）各完成 {trials} 轮流式评测（**{n_read} 道阅读理解题 + {n_write} 道写作题 × 4 种格式**，对比**零样本**与**提供语法说明**双条件）。图表展示阅读理解题，写作成绩单独成表。",
         "across_write": "写作得分，零样本 → 有说明（按规则判分；各模型有说明最高分加粗）：",
+        "write_caveat": "> **判分口径对 Lake 和 JSON 略为有利。** 没有语雀编辑器内核时，Lake 和 JSON 的写作答案只检查结构是否完整，不按编辑器的规则校验（未知的节点或属性不算解析失败，只是匹配不到判据）；而 YMD 由语雀开放 API 严格解析，格式错误直接计 0 分。比较 YMD 与 Lake / JSON 的写作差距时请考虑这一点（见“评测方法”）。",
         "h_write": "### 3. 写作",
         "write_note": "按规则判分，不经过判分模型：YMD 答案由语雀开放 API 解析，Lake / JSON / Directive MD 在本地解析（见“评测方法”）。最后两列把有说明条件按两类题拆开：平均分（全项通过 / 题数）。",
         "write_head": "| 格式 | 零样本基线 | 有说明得分 ↑ | 写对语法 | 选对元素 | 理论上限 |",
@@ -639,7 +641,7 @@ def across_section(models: list[dict], lang: str) -> list[str]:
     wstats = [writing_stats(m) for m in models]
     if all(wstats):
         stats[:] = wstats
-        lines += ["", s["across_write"], "", *table(score_cell)]
+        lines += ["", s["across_write"], "", *table(score_cell), "", s["write_caveat"]]
     return lines
 
 
@@ -721,7 +723,7 @@ def writing_section(model: dict, lang: str) -> list[str]:
         zero = _bold(f"{v['zero']:.1f}", f in best["zero"])
         spec = _bold(f"{v['spec']:.1f}", f in best["spec"])
         rows.append(f"| {fmt_label(f)} | {zero} | {spec} | {cell(v['syntax'])} | {cell(v['selection'])} | {v['ceiling']:.1f} |")
-    return ["", s["h_write"], "", s["write_note"], "", s["write_head"], "| :--- | :---: | :---: | :---: | :---: | :---: |", *rows]
+    return ["", s["h_write"], "", s["write_note"], "", s["write_head"], "| :--- | :---: | :---: | :---: | :---: | :---: |", *rows, "", s["write_caveat"]]
 
 
 def load_published() -> list[dict]:
