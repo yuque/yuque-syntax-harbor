@@ -1,1 +1,0 @@
-<card type="block" name="diagram" value="data:%7B%22type%22%3A%22mermaid%22%2C%22code%22%3A%22graph%20TD%5Cn%20%20A%5B%E5%BC%80%E5%A7%8B%5D%20--%3E%20B%5B%E6%94%B6%E9%9B%86%E9%9C%80%E6%B1%82%5D%5Cn%20%20B%20--%3E%20C%5B%E8%AF%84%E5%AE%A1%5D%5Cn%20%20C%20--%3E%20D%5B%E7%BB%93%E6%9D%9F%5D%22%7D"></card>

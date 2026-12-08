@@ -1,5 +1,0 @@
-1. 外层 `containerHole` 是容器槽位包装节点，用于承载 `columns` 分栏容器；`columns` 是分栏容器元素，其子节点为若干 `column` 分栏子项，每个 `column` 通过 `attrs.width` 表示该栏宽度占比。
-
-2. 示例包含 3 栏（3 个 `column`，`width` 均为约 0.3333）。外层与各栏之间是父子包含关系：`#root` → `containerHole` → `columns` → 各 `column`。各栏之间是同级兄弟关系，依次并列于 `columns.children` 中。
-
-3. 每个分栏子项内部的 `p` 段落及其 `#text` 文本节点归属于该 `column` 的 `children`，即内容归属各自所在的分栏子项，不跨栏共享。

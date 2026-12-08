@@ -1,1 +1,0 @@
-<p data-lake-id="p1" id="p1"><span>在句子中插入一个数学公式卡片：<card type="inline" name="math" value="data:%7B%22code%22%3A%22%5C%5Csum_%7Bi%3D0%7D%5En%20i%5E2%22%7D"></card>，它嵌在文字里而不单独成块。</span></p>

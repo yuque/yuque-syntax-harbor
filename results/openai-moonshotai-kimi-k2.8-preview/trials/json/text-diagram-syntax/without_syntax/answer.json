@@ -1,1 +1,0 @@
-{"type":"root","children":[{"type":"flowChart","attrs":{"text":"flowchart LR\n    A[开始] --> B[收集需求]\n    B --> C[评审]\n    C --> D[结束]"}}]}

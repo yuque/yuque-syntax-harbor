@@ -1,5 +1,0 @@
-1. 外层是块级图集卡片（`type="block" name="imageGallery"`），承载整组图片；内部每个 `imageList` 元素是一个单图项，包含该图的 `id`、`src`、`original`、`status`、`name`、`title`，第一项还带 `link`。
-
-2. `showType: "carouselWithThumb"` 指定展示形态为带缩略图的轮播；`src` 是单图地址；`title`（及同值的 `name`）是图片标题；`link` 是点击图片的跳转链接。
-
-3. 图集与图片项是包含关系：`imageList` 数组内共 2 个图片项（`yfm-image-gallery-item-1`、`-2`）。第二张图没有 `link` 字段，表示该图不设置跳转链接，点击不跳转。

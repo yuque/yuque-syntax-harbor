@@ -1,1 +1,0 @@
-{"id":"root","type":"root","data":{},"nodes":[{"type":"paragraph","data":{},"nodes":[{"type":"text","leaves":[{"type":"leaf","text":"在句子中插入一个附件标题卡片，指向 https://example.com/report.pdf 附件名称为 report.pdf，大小为 3564106 字节，扩展名为 pdf。"}]}]},{"type":"card","name":"attachment","data":{"src":"https://example.com/report.pdf","name":"report.pdf","size":3564106,"ext":"pdf"}}]}

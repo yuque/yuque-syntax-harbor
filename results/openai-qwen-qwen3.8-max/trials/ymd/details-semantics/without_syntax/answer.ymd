@@ -1,9 +1,0 @@
-1. **`details` 和 `summary` 的含义及显示方式**
-   - `details`：表示一个可折叠/展开的交互区块容器。
-   - `summary`：表示该折叠区块的标题或摘要，始终可见，作为用户点击触发折叠/展开的控件。
-   - **折叠时**：仅显示 `summary` 中的内容（即“常见问题”），`details` 内 `summary` 之后的正文被隐藏。
-   - **展开时**：显示 `summary` 的内容，同时显示 `summary` 之后 `details` 内部的所有正文内容。
-
-2. **`summary` 与后续正文的关系**
-   - `summary` 与后续正文是 `details` 容器下的**同级兄弟关系**。
-   - 正文**不属于** `summary` 内部。`summary` 标签闭合后，后续的问答正文直接位于 `details` 中，与 `summary` 并列存在。

@@ -1,3 +1,0 @@
-1. 该结构表示一个 Mermaid 文本图（`textDiagram`，`value.type` 为 `"mermaid"`），其图形描述源码为 `graph LR\n  A[草稿] --> B[评审] --> C[发布]`，即从左到右的流程图。与普通源码代码块（`codeblock`，`value.mode` 为语言标识、`value.code` 为代码文本）不同：文本图组件以 `type` 字段声明绘图引擎（`mermaid`/`puml`/`flowchart`/`graphviz`），由编辑器渲染为图形；代码块仅按 `mode` 做语法高亮展示源码，不渲染为图。
-
-2. 内部图形描述源码存放在 `textDiagram` 卡片的 `value.code` 字段中，是卡片数据的一部分，而非独立的子节点；整个文本图组件是一个 `type: "card"`、`name: "textDiagram"`、`attrs.cardType: "block"` 的块级卡片，作为独立块挂在 `#root` 下的 `hole` 槽位中。结构在卡片节点的 `value` 对象闭合处结束（`code` 字符串结束、`value` 与卡片节点闭合），其后不再有该组件的子节点。

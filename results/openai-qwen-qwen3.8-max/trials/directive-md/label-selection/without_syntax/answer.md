@@ -1,1 +1,0 @@
-{"A":{"label":"一句话里的状态词:published[已发布]。","reason":"使用行内指令（Inline Directive）`:name[text]` 可为短语附加语义角色，适合标记行内状态词。"},"B":{"label":":::warning\n这是一段需要整体强调的风险说明，请注意相关事项。\n:::","reason":"使用容器指令（Container Directive）`:::name ... :::` 可将整段内容包裹为特定语义块（如警告/风险），实现段落级整体强调。"},"C":{"label":"这是段落中一个:emphasis[需要强调的短语]。","reason":"使用行内指令（Inline Directive）`:name[text]` 可精准标记段落中的特定短语并赋予强调语义。"}}

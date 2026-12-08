@@ -1,5 +1,0 @@
-1. 外层图集组件是 `cardName: "imageGallery"` 的 `card` 节点（`yfm-imageGallery-1-1`），表示一个可包含多张图片的图片集卡片；内部单个图片项是 `imageList` / `editImageList` 数组中的元素（如 `yfm-image-gallery-item-1`），表示图集中的一张图片及其元数据。
-
-2. `showType`（及编辑态 `editShowType`）为 `carouselWithThumb`，表示图集以“带缩略图的轮播”形态展示；`src` / `original.url` 是单图地址；`title`（及 `name`）是图片标题；`link` 是点击该图时的跳转链接。
-
-3. 包含关系：外层 `imageGallery` 卡片通过 `imageList`（展示数据）和 `editImageList`（编辑数据）包含图片项，两个数组各含 2 个图片项，图片数量为 2。第二张图（`yfm-image-gallery-item-2`）未设置 `link` 字段，表示该图片没有配置跳转链接，点击时不发生链接跳转。

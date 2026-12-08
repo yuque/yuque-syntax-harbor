@@ -1,1 +1,0 @@
-{"A":{"label":"[audio](https://example.com/interview.mp3)","reason":"YMD 使用标准 Markdown 链接语法插入音频资源，页面内可播放。"},"B":{"label":"[video](https://example.com/demo.mp4)","reason":"YMD 使用标准 Markdown 链接语法插入视频资源，页面内可播放。"},"C":{"label":"[下载音频](https://example.com/audio.mp3)","reason":"仅提供下载地址，使用带描述文字的普通链接即可，不嵌入播放器。"}}

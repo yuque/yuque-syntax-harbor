@@ -6,13 +6,11 @@ One directory per model under test, written by `scripts/publish_results.py` (or 
 results/
   index.json
   <model-slug>/
-    summary.json      # model, judge, pricing, git commit, timestamps, task file hashes
-    audit.json        # one row per trial: score, tokens, latency, audit checks
+    summary.json      # model, judge, pricing, git commit, timestamps; batches merged in later
     comparison.json   # aggregated matrix; the source of every README number
-    trials/<format>/<task>/<condition>/
-      answer.*        # the model's answer exactly as returned
-      details.json    # judge verdict and reason for every criterion
-      metrics.json    # token usage and streaming timings
+    scores.jsonl      # one line per trial: score, parse result, audit result, tokens, latency
 ```
+
+Only conclusions are committed. Answers, judge verdicts and stream logs are run artifacts; they stay in `jobs/` so the repository does not grow with every run. `run_syntax_suite.py --kind ... --publish` adds a batch of some task kinds to a model's results, rebuilding `comparison.json` from `scores.jsonl`.
 
 `python3 scripts/generate_readme_charts.py` regenerates the SVG charts and the README result tables from these files.

@@ -1,6 +1,0 @@
-1. 该节点是 `name="audio"`、`type="inline"` 的卡片，表示行内音频组件，属于行内内容，不是块级卡片。
-
-2. 核心字段：
-- `audioId`：音频资源标识，指向已上传音频的存储路径/唯一标识（示例为 `audio_inputs/2026/sample.wav`）。
-- `fileName`：音频文件名，用于展示或下载时的名称（示例为 `sample-audio.wav`）。
-- `fileSize`：音频文件大小，单位为字节（示例 `441233` 即约 441 KB）。
