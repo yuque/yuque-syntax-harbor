@@ -1,1 +1,0 @@
-{"type":"element","id":"root-1","name":"#root","attrs":{},"children":[{"type":"element","id":"p-1","name":"p","attrs":{},"children":[{"type":"text","name":"#text","attrs":{},"data":"本次发布"},{"type":"card","name":"label","attrs":{"cardType":"inline","value":{"label":"新增","colorIndex":1}}},{"type":"text","name":"#text","attrs":{},"data":"标签。"}]}]}

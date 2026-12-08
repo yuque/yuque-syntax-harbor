@@ -1,1 +1,0 @@
-{"A":{"label":"<math-card code=\"x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\"/>","reason":"二次方程求根公式是数学表达式，YMD 使用 math-card 卡片并通过 code 属性表达 LaTeX 源码。"},"B":{"label":"`x`","reason":"代码中的变量名属于行内代码，YMD 使用反引号包裹的 inline code 语法表达。"},"C":{"label":"这是一段解释公式含义的文字。","reason":"解释性文字属于普通段落文本，YMD 中直接使用 plain text 即可表达。"}}

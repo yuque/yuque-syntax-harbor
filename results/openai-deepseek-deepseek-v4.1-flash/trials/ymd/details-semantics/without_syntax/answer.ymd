@@ -1,3 +1,0 @@
-1. `details` 是折叠容器，`summary` 是它的折叠标题/触发项。折叠时只显示 `summary` 内容，展开时显示 `summary` 与正文。
-
-2. `summary` 与后续正文是 `details` 内的同级子元素关系；正文不属于 `summary` 内部，而是位于 `summary` 之后。

@@ -1,9 +1,0 @@
-1. 该节点表示**音频卡片**（`name: "audio"`），是一个**块级卡片**（`attrs.cardType: "block"`）。它位于 `#root` 下的 `hole` 槽位节点中，作为独立成块的媒体组件存在，而非段落内的行内内容。
-
-2. 三个核心字段的语义：
-
-- **`audioInfo.id`**（`"audio_inputs/2026/sample.wav"`）：音频资源的**唯一标识/存储路径**，用于在系统中定位和引用该音频资源（对应 `audio://` 协议中的资源 ID）。
-- **`audioInfo.fileName`**（`"sample-audio.wav"`）：**原始文件名**，即用户上传时的音频文件名称，用于展示和下载时的默认命名。
-- **`audioInfo.fileSize`**（`441233`）：**文件大小**，单位为**字节（Bytes）**，约 431 KB。
-
-补充说明：`status: "uploaded"` 表示资源已上传完成；`allowDownloadInViewer: false` 表示在查看器中不允许下载；`__spacing: "both"` 表示卡片上下均有间距。

@@ -1,1 +1,0 @@
-{"A":{"label":":math{code=\"x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\"}","reason":"二次方程求根公式是数学公式，使用行内数学公式指令 :math 并通过 code 字段存放原始 LaTeX 公式源码。"},"B":{"label":"`x`","reason":"代码中的变量名属于行内代码，使用 CommonMark 基础语法的反引号包裹即可。"},"C":{"label":"该公式表示二次方程 ax² + bx + c = 0 的求根解，其中 b² - 4ac 为判别式。","reason":"解释公式含义的文字属于普通段落文本，直接使用 CommonMark 基础语法的普通文本段落表达即可。"}}

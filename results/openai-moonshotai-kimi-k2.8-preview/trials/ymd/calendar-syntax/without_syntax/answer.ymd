@@ -1,9 +1,0 @@
-:::calendar
-{
-  "month": "2026-11",
-  "theme": "blue",
-  "events": [
-    { "date": "2026-11-10", "title": "评测集评审" }
-  ]
-}
-:::

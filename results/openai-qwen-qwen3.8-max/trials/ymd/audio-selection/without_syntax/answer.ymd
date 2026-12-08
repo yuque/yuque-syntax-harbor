@@ -1,1 +1,0 @@
-{"A":{"label":"<audio src=\"访谈录音地址\" controls></audio>","reason":"需要在页面内直接播放音频，使用 YMD 支持的 HTML audio 标签并添加 controls 属性可实现内嵌播放器。"},"B":{"label":"<video src=\"产品演示视频地址\" controls></video>","reason":"展示产品演示视频需要页面内嵌播放，使用 YMD 支持的 HTML video 标签并添加 controls 属性可提供完整的视频播放体验。"},"C":{"label":"[下载音频](音频文件下载地址)","reason":"只需提供音频下载地址而无需页面内播放，使用标准 Markdown 链接语法即可生成可点击的下载链接。"}}

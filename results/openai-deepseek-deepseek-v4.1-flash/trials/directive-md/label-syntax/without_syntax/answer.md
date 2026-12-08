@@ -1,1 +1,0 @@
-本次发布 :badge[新增]{variant="warning"} 标签。

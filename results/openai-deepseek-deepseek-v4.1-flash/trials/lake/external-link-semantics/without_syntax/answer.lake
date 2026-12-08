@@ -1,7 +1,0 @@
-1. 两种外部链接组件形态：
-- `<card type="inline" name="bookmarkInline" ...>`：行内书签链接，嵌在段落文字之间（位于“相关资料见”和“。”之间），属于行内内容。
-- `<card type="block" name="bookmarklink" ...>`：块级书签卡片，独立于段落之外，属于块级卡片。
-
-2. 字段作用：
-- `src`：目标地址，记录链接指向的 URL（示例中分别为 `https://example.com/a` 和 `https://example.com/b`），是链接的实际跳转目标。
-- `detail.title`：展示标题，记录该链接在文档中显示的名称（示例中分别为“A 文档”和“B 文档”），用于呈现给读者的可读标题。

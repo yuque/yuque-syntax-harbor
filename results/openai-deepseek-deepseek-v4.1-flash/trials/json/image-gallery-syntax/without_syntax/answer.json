@@ -1,1 +1,0 @@
-{"type":"doc","attrs":{"version":1,"schemaVersion":1},"content":[{"type":"imageGallery","attrs":{"layout":"carousel","images":[{"src":"https://example.com/a.jpg","title":"开幕"},{"src":"https://example.com/b.jpg","title":"分享"},{"src":"https://example.com/c.jpg","title":"合影"}]}}]}

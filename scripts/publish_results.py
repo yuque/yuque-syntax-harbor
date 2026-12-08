@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Publish a finished batch from jobs/ (git-ignored) into results/<model-slug>/ (committed).
 
-Copies the batch summary, per-trial audit and cross-format comparison, plus each trial's
-exact answer, verifier verdict and stream metrics, so every README number can be re-derived
-and every score inspected without re-running the model.
+Only the conclusions are committed: the aggregated scores (comparison.json), one line per trial
+with its score, tokens and timings (scores.jsonl), and the run's settings (summary.json). Answers,
+judge verdicts and stream logs stay in jobs/; they are run artifacts and would grow the repository
+with every run.
 """
 
 from __future__ import annotations
@@ -17,7 +18,18 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = ROOT / "results"
 INDEX_FILE = RESULTS_DIR / "index.json"
-TRIAL_FILES = ("verifier/details.json", "agent/metrics.json")
+
+# Per-trial fields kept in scores.jsonl: everything the aggregation reads, no paths into jobs/.
+SCORE_FIELDS = (
+    "format", "task", "condition", "task_kind", "oracle_ceiling", "passed", "errors", "score", "parse_passed",
+    "input_tokens", "cached_input_tokens", "uncached_input_tokens", "output_tokens",
+    "ttft_ms", "ttfr_ms", "render_lag_ms", "first_renderable_chars", "decode_ms", "tpot_ms", "elapsed_ms",
+)
+# Run settings kept in summary.json (the batch's per-run log and task file hashes are left out).
+SUMMARY_FIELDS = (
+    "prefix", "backend", "model", "judge", "pricing", "thinking_format", "git_commit",
+    "started_at", "finished_at", "formats", "conditions", "total_runs", "completed_runs",
+)
 
 
 def model_slug(model: str) -> str:
@@ -38,20 +50,29 @@ def _write_json(path: Path, value: object) -> None:
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def _copy_trials(audit: list[dict], jobs_root: Path, target: Path) -> None:
-    for row in audit:
-        if not row.get("trial"):
-            continue
-        trial = jobs_root / row["trial"]
-        dest = target / "trials" / row["format"] / row["task"] / row["condition"]
-        if dest.exists():
-            shutil.rmtree(dest)
-        dest.mkdir(parents=True)
-        for answer in (trial / "artifacts/output").glob("answer.*"):
-            shutil.copy2(answer, dest / answer.name)
-        for rel in TRIAL_FILES:
-            if (trial / rel).is_file():
-                shutil.copy2(trial / rel, dest / Path(rel).name)
+def _score_rows(audit: list[dict]) -> list[dict]:
+    rows = [{k: r.get(k) for k in SCORE_FIELDS} for r in audit]
+    return sorted(rows, key=lambda r: (r["format"], r["task"], r["condition"]))
+
+
+def read_scores(target: Path) -> list[dict]:
+    lines = (target / "scores.jsonl").read_text(encoding="utf-8").splitlines()
+    return [json.loads(line) for line in lines if line.strip()]
+
+
+def _write_results(target: Path, rows: list[dict], summary: dict, model: str) -> None:
+    from run_syntax_suite import build_cross_format_comparison  # noqa: PLC0415 (circular at import time)
+
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "scores.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
+    comparison = build_cross_format_comparison(rows, summary["formats"], summary["conditions"], summary.get("pricing"), model)
+    comparison.pop("tasks", None)  # per-trial results are in scores.jsonl
+    _write_json(target / "comparison.json", comparison)
+    _write_json(target / "summary.json", summary)
+
+
+def _kinds(rows: list[dict]) -> list[str]:
+    return sorted({r.get("task_kind") or "" for r in rows})
 
 
 def merge_batch(batch_dir: Path) -> Path:
@@ -59,10 +80,8 @@ def merge_batch(batch_dir: Path) -> Path:
 
     The published trials of the kinds the batch ran are replaced; the others (e.g. the reading
     tasks) are kept as they are, so adding writing scores does not re-run or change reading scores.
-    The comparison is rebuilt from the combined audit.
+    The comparison is rebuilt from the combined per-trial scores.
     """
-    from run_syntax_suite import build_cross_format_comparison  # noqa: PLC0415 (circular at import time)
-
     summary = json.loads((batch_dir / "summary.json").read_text(encoding="utf-8"))
     audit = json.loads((batch_dir / "audit.json").read_text(encoding="utf-8"))
     model = summary.get("model")
@@ -70,28 +89,25 @@ def merge_batch(batch_dir: Path) -> Path:
         raise SystemExit("Only a complete model batch can be merged")
     slug = model_slug(model)
     target = RESULTS_DIR / slug
-    if not (target / "audit.json").is_file():
+    if not (target / "scores.jsonl").is_file():
         raise SystemExit(f"Nothing published for {model} yet; publish a full run first")
     old_summary = json.loads((target / "summary.json").read_text(encoding="utf-8"))
-    if old_summary.get("pricing") != summary.get("pricing") or old_summary.get("formats") != summary.get("formats") or old_summary.get("conditions") != summary.get("conditions"):
+    if any(old_summary.get(k) != summary.get(k) for k in ("pricing", "formats", "conditions")):
         raise SystemExit("The batch's pricing, formats or conditions differ from the published run")
 
-    new_keys = {(r["format"], r["task"], r["condition"]) for r in audit}
-    kept = [r for r in json.loads((target / "audit.json").read_text(encoding="utf-8")) if (r["format"], r["task"], r["condition"]) not in new_keys]
-    combined = sorted(kept + audit, key=lambda r: (r["format"], r["task"], r["condition"]))
-    _copy_trials(audit, batch_dir.parent.parent, target)
-    _write_json(target / "audit.json", combined)
-    _write_json(target / "comparison.json", build_cross_format_comparison(combined, summary["formats"], summary["conditions"], summary.get("pricing"), model))
+    new_rows = _score_rows(audit)
+    new_keys = {(r["format"], r["task"], r["condition"]) for r in new_rows}
+    kept = [r for r in read_scores(target) if (r["format"], r["task"], r["condition"]) not in new_keys]
+    combined = sorted(kept + new_rows, key=lambda r: (r["format"], r["task"], r["condition"]))
 
     merged = {k: v for k, v in old_summary.items() if k != "merged_batches"}
-    # A batch whose trials are all replaced by this one is no longer part of the published results.
-    covered = set(summary.get("task_hashes") or {})
-    merged["merged_batches"] = [b for b in old_summary.get("merged_batches", []) if not set(b.get("task_hashes") or {}) <= covered] + [
-        {k: summary.get(k) for k in ("prefix", "judge", "git_commit", "started_at", "finished_at", "total_runs", "task_hashes")}
+    # A batch of the same task kinds as this one is replaced by it.
+    kinds = _kinds(new_rows)
+    merged["merged_batches"] = [b for b in old_summary.get("merged_batches", []) if b.get("kinds") != kinds] + [
+        {**{k: summary.get(k) for k in ("prefix", "judge", "git_commit", "started_at", "finished_at", "total_runs")}, "kinds": kinds}
     ]
-    merged["total_runs"] = len(combined)
-    merged["completed_runs"] = len(combined)
-    _write_json(target / "summary.json", merged)
+    merged["total_runs"] = merged["completed_runs"] = len(combined)
+    _write_results(target, combined, merged, model)
 
     models = load_index()
     for m in models:
@@ -119,11 +135,7 @@ def publish_batch(batch_dir: Path, label: str | None = None, primary: bool = Fal
     target = RESULTS_DIR / slug
     if target.exists():
         shutil.rmtree(target)
-    target.mkdir(parents=True)
-    for name in ("summary.json", "audit.json", "comparison.json"):
-        shutil.copy2(batch_dir / name, target / name)
-
-    _copy_trials(audit, batch_dir.parent.parent, target)
+    _write_results(target, _score_rows(audit), {k: summary.get(k) for k in SUMMARY_FIELDS} | {"model": model}, model)
 
     entry = {
         "slug": slug,

@@ -1,1 +1,0 @@
-在句子中插入一个<card type="inline" name="attachment" value="data:&#123;&quot;src&quot;:&quot;https://example.com/report.pdf&quot;,&quot;name&quot;:&quot;report.pdf&quot;,&quot;size&quot;:3564106,&quot;ext&quot;:&quot;pdf&quot;&#125;" />附件标题卡片，指向 https://example.com/report.pdf

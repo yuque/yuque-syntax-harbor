@@ -1,1 +1,0 @@
-{"A":{"label":"详见[操作指南](https://example.com/guide)","reason":"段落内提及时使用内联链接，将“操作指南”作为锚文本嵌入句子中，保持行文连贯。"},"B":{"label":":::iframe{src=\"https://example.com/design-doc\"}\n:::\n","reason":"独立块展示设计文档时使用 iframe 容器块，可将整篇文档以嵌入页面形式呈现，与正文隔离。"},"C":{"label":"[网页标题](https://example.com)","reason":"引用外部网页时使用标准内联链接语法，简洁地指向目标页面。"}}

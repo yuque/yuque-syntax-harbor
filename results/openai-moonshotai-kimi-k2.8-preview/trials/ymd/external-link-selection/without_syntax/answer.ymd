@@ -1,1 +1,0 @@
-{"A":{"label":"[card](https://example.com/blog-post)","reason":"YMD 使用 [card](url) 语法生成块级卡片，适合引用外部博客，以卡片形式展示链接标题、描述和封面，视觉上独立成块。"},"B":{"label":"[《语雀页面标题》](https://www.yuque.com/yourname/doc-slug)","reason":"语雀页面引用使用 [《标题》](url) 语法，行内展示且带书名号，符合语雀内部文档的引用习惯，保持段落连贯性。"},"C":{"label":"[示例网站](https://example.com)","reason":"标准 Markdown 行内链接 [文字](url) 适合段落中顺带提及外部地址，不中断阅读流程，简洁自然。"}}

@@ -1,5 +1,0 @@
-1. 外层容器是一个提示块（alert / callout）组件，由 `<blockquote class="lake-alert lake-alert-danger">` 表示，`data-lake-id` 与 `id` 为其持久化标识。
-
-2. 类型字段指 `class` 中的 `lake-alert-danger` 后缀，用于指定提示块的语义类型（可选 `info`、`warning`、`success`、`danger`、`tips`）。当前 `danger` 表示危险/警示级别，通常用于强调高风险或不可逆操作的提醒样式。
-
-3. 内部文字位于 `<p>` 段落中，`<p>` 直接嵌套在 `<blockquote>` 提示块容器内，属于该提示块的正文内容；文字本身再由 `<span>` 包裹，形成「提示块容器 → 段落 → 行内文本」的层级归属关系。

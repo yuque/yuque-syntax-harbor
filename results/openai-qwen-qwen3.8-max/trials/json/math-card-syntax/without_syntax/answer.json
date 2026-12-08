@@ -1,1 +1,0 @@
-{"type":"root","children":[{"type":"paragraph","children":[{"type":"text","text":"这是一个包含行内公式 "},{"type":"inline-card","name":"inline-math","data":{"latex":"\\sum_{i=0}^n i^2"}},{"type":"text","text":" 的句子。"}]}]}

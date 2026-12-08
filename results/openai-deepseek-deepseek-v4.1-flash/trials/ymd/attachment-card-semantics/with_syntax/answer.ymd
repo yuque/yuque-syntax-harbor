@@ -1,5 +1,0 @@
-1. `attachment-title-card` 是标题附件，可嵌在文字中，属于行内内容；`attachment-card` 是附件卡片，需要单独成块，属于块级内容。两者都只承诺附件定位与展示所需的稳定字段。
-
-2. `src` 用于定位附件资源；`name` 表示附件文件名；`size` 表示附件字节数，单位为 byte；`ext` 表示附件扩展名。
-
-3. `mode` 用于指定 `attachment-card` 的展示形态。`mode="card"` 以卡片形式展示；`mode="embed"` 以内嵌形式展示。

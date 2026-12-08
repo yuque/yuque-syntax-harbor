@@ -1,1 +1,0 @@
-{"type":"element","id":"root-1","name":"#root","attrs":{},"children":[{"type":"element","name":"p","attrs":{},"children":[{"type":"text","name":"#text","attrs":{},"data":"评测集将在 "},{"type":"card","name":"dateCard","attrs":{"cardType":"inline","value":{"date":"2026-11-10"}}},{"type":"text","name":"#text","attrs":{},"data":" 发布。"}]}]}

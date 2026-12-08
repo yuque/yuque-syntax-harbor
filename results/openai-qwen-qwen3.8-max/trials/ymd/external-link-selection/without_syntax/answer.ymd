@@ -1,1 +1,0 @@
-{"A":{"label":"[外部博客](https://example.com/blog \"card\")","reason":"在语雀中，通过在链接的 title 属性中指定 card 可将外部链接渲染为块级卡片样式，适合独立展示引用的外部博客。"},"B":{"label":"[语雀页面标题](/yuque-page-slug \"inline\")","reason":"在语雀中，通过在链接的 title 属性中指定 inline 可将内部页面引用渲染为行内标题样式，使其与周围文字自然衔接。"},"C":{"label":"[外部地址](https://example.com)","reason":"普通 Markdown 行内链接语法，不带特殊 title 参数，默认以普通超链接形式嵌入段落文本中，适合顺带提及外部地址。"}}

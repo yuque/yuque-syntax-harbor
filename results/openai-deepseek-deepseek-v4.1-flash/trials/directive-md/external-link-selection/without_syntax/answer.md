@@ -1,1 +1,0 @@
-{"A":{"label":":::card{type=\"blog\" url=\"https://example.com/blog/post\"}\n外部博客标题\n:::\n","reason":"块级卡片适合展示外部博客的标题、链接与摘要，使用 :::card 容器保持块级语义且不依赖原生 HTML。"},"B":{"label":"[语雀页面标题](https://www.yuque.com/example/page)\n","reason":"行内标题通过 Markdown 链接语法在行内呈现语雀页面标题，符合行内引用需求。"},"C":{"label":"更多内容可参见 https://example.com/resource 。\n","reason":"段落中顺带提及外部地址时直接使用裸链接，保持行文自然且不打断段落。"}}

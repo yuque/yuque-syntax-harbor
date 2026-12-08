@@ -1,5 +1,0 @@
-1. `table` 表示表格容器；`colgroup` 表示列组，用于组织列定义；`col` 表示列定义；`tr` 表示表格行；`td` 表示单元格。
-
-2. `rowHead="true"` 表示启用行头（首列作为行标题）；`width` 定义列宽；`colspan` 定义单元格横向跨列数；`backgroundColor` 定义单元格背景色。示例中：`rowHead="true"` 使第一列作为行头；两个 `col` 的 `width="187"` 分别定义两列宽度为 187；第二行 `td` 的 `colspan="2"` 表示该单元格横跨两列；`backgroundColor="#f5f5f5"` 表示该单元格背景为 `#f5f5f5`。
-
-3. 包含关系为：`table` 包含 `colgroup` 和 `tr`；`colgroup` 包含 `col`；`tr` 包含 `td`。第一行是标题行，因为其中两个 `td` 分别对应两列并作为表头内容；第二行只有一个 `td`，因为它通过 `colspan="2"` 横跨两列，所以只需一个单元格。

@@ -223,7 +223,7 @@ Without Yuque credentials or the kernel, the suite runs the reading tasks only. 
 
 - **Zero-Shot / With Spec**: mean score over the 17 tasks in that condition. The other columns are With Spec.
 - **Full Pass**: number of tasks with every criterion passed.
-- **Ceiling**: the highest score the format allows. It is 100 for the three lossless formats. Directive MD cannot express some components and attributes, so the information needed for some criteria is absent from its source; its ceiling is 77.5 and its results should be read against that. The ceiling is the score of a reference answer written from the Directive MD source alone, not a hard cap: the task's question names the fields it asks about, so a model can pass a criterion by describing a field the source no longer shows (see the calendar task in the published trials).
+- **Ceiling**: the highest score the format allows. It is 100 for the three lossless formats. Directive MD cannot express some components and attributes, so the information needed for some criteria is absent from its source; its ceiling is 77.5 and its results should be read against that. The ceiling is the score of a reference answer written from the Directive MD source alone, not a hard cap: the task's question names the fields it asks about, so a model can pass a criterion by describing a field the source no longer shows (the calendar task: DeepSeek scores above the Directive MD ceiling there, see its line in `results/<model>/scores.jsonl`).
 - **Dynamic Tokens**: input tokens of the task itself (excluding the syntax reference, which is a fixed, cacheable prefix) plus output tokens. Answers are prose in every format, but not equally long: models write more when explaining the more verbose formats, so both input and output contribute to the gap.
 - **First Visible**: time until the stream contains displayable content. **Mean Response Time** runs from request to end of stream.
 - **Cost / 1k Tasks**: dynamic tokens at the model's list price on the gateway.
@@ -236,9 +236,9 @@ Without Yuque credentials or the kernel, the suite runs the reading tasks only. 
 - The 17 tasks are a public subset of a larger internal Yuque evaluation. Figures quoted elsewhere from the internal set use different tasks and are not comparable with this table.
 - Each trial runs once. One task is worth about 6 points of a 17-task mean, so small gaps are within noise.
 - The snippets are short and isolate one component each; whole documents amplify the size differences between formats.
-- Scores depend on an LLM judge. Every verdict and its stated reason are kept with the results.
+- Scores depend on an LLM judge. The judge's verdicts and reasons are kept in the run's `jobs/` directory, not in the repository.
 
-**Reproducing.** [`results/`](./results) holds, per model, the run summary, the per-trial audit, the aggregated `comparison.json`, and each trial's answer, judge verdicts and stream metrics. `scripts/generate_readme_charts.py` regenerates every chart and every number in the Benchmark Results section from those files.
+**Reproducing.** [`results/`](./results) holds, per model, the run settings (`summary.json`), the aggregated scores (`comparison.json`) and one line per trial with its score, tokens and timings (`scores.jsonl`). Answers, judge verdicts and stream logs are run artifacts: they stay in the git-ignored `jobs/` directory and are not committed, so the repository does not grow with every run; rerun a model to see them. `scripts/generate_readme_charts.py` regenerates every chart and every number in the Benchmark Results section from those files.
 
 ## Quick Start
 

@@ -1,7 +1,0 @@
-1. 两种外部链接组件的形态与级别
-- `bookmarkInline`：行内标题外链卡片，`type: "card"` 且 `cardType: "inline"`，直接挂在段落 `p` 的 `children` 中，与前后 `#text` 文本混排，表示“行内内容”。
-- `bookmark`：块级外链卡片，`type: "card"` 且 `cardType: "block"`，通过 `hole` 容器挂在 `#root.children` 下，独立成块，表示“块级卡片”。
-
-2. 目标地址与展示标题字段的作用
-- 目标地址：核心跳转字段是 `value.src`，表示链接实际指向的 URL；`value.detail.url` 是详情信息中的地址副本，用于卡片详情展示或数据冗余。
-- 展示标题：`value.detail.title` 是卡片对外展示的标题文本（如“A 文档”“B 文档”）；`value.text` 是该卡片节点上记录的链接文本/原始地址字符串；`value.mode` 表示展示形态（如 `title` 或 `card`），影响编辑器内如何渲染该链接卡片。

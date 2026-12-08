@@ -484,7 +484,7 @@ README_I18N = {
     "en": {
         "intro_one": "> Evaluated with {models} across {trials} streaming trials (**{n_read} reading tasks × 4 formats**, comparing **Zero-Shot** and **With Spec** conditions).",
         "intro_many": "> Evaluated with {count} models ({models}), {trials} streaming trials each (**{n_read} reading tasks × 4 formats**, comparing **Zero-Shot** and **With Spec** conditions).",
-        "excluded": "> `{label}`: {n} of {total} trials failed the run audit (infrastructure errors) and are excluded from the means; see `results/{slug}/audit.json`.",
+        "excluded": "> `{label}`: {n} of {total} trials failed the run audit (infrastructure errors) and are excluded from the means; see `results/{slug}/scores.jsonl`.",
         "across": "### Across Models",
         "across_alt": "Reading Score and Tokens per Task by Model",
         "across_score": "Reading score, Zero-Shot → With Spec (best With Spec per model in bold):",
@@ -507,7 +507,7 @@ README_I18N = {
     "zh-CN": {
         "intro_one": "> 基于 {models} 完成 {trials} 轮流式评测（**{n_read} 道阅读理解题 × 4 种格式**，对比**零样本**与**提供语法说明**双条件）。",
         "intro_many": "> 基于 {count} 个模型（{models}）各完成 {trials} 轮流式评测（**{n_read} 道阅读理解题 × 4 种格式**，对比**零样本**与**提供语法说明**双条件）。",
-        "excluded": "> `{label}`：{total} 轮中有 {n} 轮未通过运行审计（基础设施错误），未计入均值，详见 `results/{slug}/audit.json`。",
+        "excluded": "> `{label}`：{total} 轮中有 {n} 轮未通过运行审计（基础设施错误），未计入均值，详见 `results/{slug}/scores.jsonl`。",
         "across": "### 多模型对比",
         "across_alt": "各模型阅读理解得分与单题 Token 消耗",
         "across_score": "阅读理解得分，零样本 → 有说明（各模型有说明最高分加粗）：",

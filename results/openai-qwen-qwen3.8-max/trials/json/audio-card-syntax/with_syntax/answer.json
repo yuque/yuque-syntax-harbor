@@ -1,1 +1,0 @@
-{"type":"element","id":"root-1","name":"#root","attrs":{},"children":[{"type":"element","name":"hole","attrs":{},"children":[{"type":"card","name":"audio","attrs":{"cardType":"block","value":{"status":"uploaded","audioInfo":{"id":"audio_inputs/2026/sample.wav","fileName":"sample-audio.wav","fileSize":441233}}}}]}]}

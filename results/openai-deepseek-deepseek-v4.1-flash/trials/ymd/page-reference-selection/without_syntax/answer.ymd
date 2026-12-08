@@ -1,1 +1,0 @@
-{"A":{"label":"详见[操作指南](https://example.com/guide)。","reason":"行内链接适合在段落中引用另一篇文档或页面，保持句子连贯。"},"B":{"label":":::embed\n[设计文档](https://example.com/design)\n:::","reason":"embed 块可将独立文档作为块级内容嵌入展示，适合引用整篇设计文档。"},"C":{"label":"[外部网页](https://example.com)","reason":"普通 Markdown 链接即可引用外部网页，简洁且通用。"}}

@@ -1,6 +1,0 @@
-<card type="block" name="heading2" >
-<element><text>渐变色</text></element>
-</card>
-<card type="block" name="paragraph" >
-<element><text>文档将在</text><text style="text-decoration: underline; color: #1677ff; background-color: #fff566;">今天 18:00</text><text> 恢复编辑。</text></element>
-</card>

@@ -1,1 +1,0 @@
-{"A":{"label":"详见[操作指南](https://example.com/guide)","reason":"段落中的行内链接使用 Markdown link 语法，表达链接文字与目标地址。"},"B":{"label":"<page-card src=\"page://design-doc-id\" mode=\"card\" title=\"设计文档\"/>","reason":"语雀页面作为独立块展示时使用 page-card，需要单独成块并指定显示形态。"},"C":{"label":"<link-card src=\"https://example.com/article\" title=\"外部网页标题\"/>","reason":"外部网页的块级引用使用 link-card，只承诺 HTTP(S) 地址和可选展示标题。"}}
