@@ -4,7 +4,7 @@
 
 <h1>Yuque Syntax Harbor</h1>
 
-Evaluating rich-text document formats for AI agents on [Yuque (语雀)](https://www.yuque.com/)<br>17 reading tasks × 4 formats · Comparing comprehension accuracy, token overhead, and streaming latency.
+Evaluating rich-text document formats for AI agents on [Yuque (语雀)](https://www.yuque.com/)<br>51 tasks (17 reading + 34 writing) × 4 formats · Comparing comprehension, writing accuracy, token overhead, and streaming latency.
 
 [Formats](#evaluated-formats) · [Results](#benchmark-results) · [Methodology](#methodology) · [Quick Start](#quick-start) · [中文文档](./README.zh-CN.md)
 
@@ -201,7 +201,7 @@ Rule-graded, no judge: written YMD is parsed by the Yuque Open API, Lake / JSON 
 
 ## Methodology
 
-**Tasks.** 17 reading tasks cover Yuque components such as callouts, tables, columns, attachments, calendars, math and text diagrams. Each task shows the model a short document snippet and asks it to explain what the elements, attributes and nesting mean. The same snippet is given in each of the four formats, so the 68 reading format-tasks under [`tasks/`](./tasks) (`*-semantics`) differ only in the format of the source the model reads. The snippets were authored in YMD and converted once to the other formats with Yuque's editor; the converted sources are frozen in this repository, so running the reading tasks needs nothing beyond API keys.
+**Reading tasks.** 17 reading tasks cover Yuque components such as callouts, tables, columns, attachments, calendars, math and text diagrams. Each task shows the model a short document snippet and asks it to explain what the elements, attributes and nesting mean. The same snippet is given in each of the four formats, so the 68 reading format-tasks under [`tasks/`](./tasks) (`*-semantics`) differ only in the format of the source the model reads. The snippets were authored in YMD and converted once to the other formats with Yuque's editor; the converted sources are frozen in this repository, so running the reading tasks needs nothing beyond API keys.
 
 **Writing tasks.** Each format also has 34 writing tasks: 18 ask the model to write a component (`*-syntax`), 16 to choose the right element for a need (`*-selection`). They are graded by rules, not by the judge: the answer is parsed into a document tree and the tree is checked for the required nodes, attributes and text (`tests/spec.json`).
 
@@ -221,7 +221,7 @@ Without Yuque credentials or the kernel, the suite runs the reading tasks only. 
 
 **Reading the tables.**
 
-- **Zero-Shot / With Spec**: mean score over the 17 tasks in that condition. The other columns are With Spec.
+- **Zero-Shot / With Spec**: mean score over the tasks in that condition (17 reading tasks in the reading tables; 34 writing tasks in the writing tables). The other columns in the reading efficiency and detail tables are With Spec.
 - **Full Pass**: number of tasks with every criterion passed.
 - **Ceiling**: the highest score the format allows. It is 100 for the three lossless formats. Directive MD cannot express some components and attributes, so the information needed for some criteria is absent from its source; its ceiling is 77.5 and its results should be read against that. The ceiling is the score of a reference answer written from the Directive MD source alone, not a hard cap: the task's question names the fields it asks about, so a model can pass a criterion by describing a field the source no longer shows (the calendar task: DeepSeek scores above the Directive MD ceiling there, see its line in `results/<model>/scores.jsonl`).
 - **Dynamic Tokens**: input tokens of the task itself (excluding the syntax reference, which is a fixed, cacheable prefix) plus output tokens. Answers are prose in every format, but not equally long: models write more when explaining the more verbose formats, so both input and output contribute to the gap.
@@ -233,8 +233,8 @@ Without Yuque credentials or the kernel, the suite runs the reading tasks only. 
 **Scope and limits.**
 
 - Reading and writing are reported separately. Writing scores come from rule graders and are not on the same scale as the judge's reading scores.
-- The 17 tasks are a public subset of a larger internal Yuque evaluation. Figures quoted elsewhere from the internal set use different tasks and are not comparable with this table.
-- Each trial runs once. One task is worth about 6 points of a 17-task mean, so small gaps are within noise.
+- The 51 tasks are a public subset of a larger internal Yuque evaluation. Figures quoted elsewhere from the internal set use different tasks and are not comparable with these tables.
+- Each trial runs once. One reading task is worth about 6 points of a 17-task mean (one writing task about 3 points of a 34-task mean), so small gaps are within noise.
 - The snippets are short and isolate one component each; whole documents amplify the size differences between formats.
 - Scores depend on an LLM judge. The judge's verdicts and reasons are kept in the run's `jobs/` directory, not in the repository.
 
